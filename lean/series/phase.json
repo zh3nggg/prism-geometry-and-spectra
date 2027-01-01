@@ -1,0 +1,532 @@
+{
+  "entry": "Gpt.FlatDomainPhaseOrders",
+  "toolchain": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": 45,
+  "lines": 5238,
+  "queries": [
+    "FlatContainers.Phase.Bridge.conclusion",
+    "FlatContainers.Phase.Cells.reverse",
+    "FlatContainers.Phase.Cells.forward",
+    "FlatContainers.Phase.Cells.connect",
+    "FlatContainers.Phase.Scalar.cheeger",
+    "FlatContainers.Phase.Scalar.scalar_lower",
+    "FlatContainers.Phase.bridge",
+    "FlatContainers.Phase.comparison",
+    "FlatContainers.Phase.realized",
+    "FlatContainers.Phase.Matrix.exact_min",
+    "FlatContainers.Phase.Matrix.includes",
+    "FlatContainers.Phase.Matrix.optimum",
+    "FlatContainers.Phase.Matrix.global",
+    "FlatContainers.Phase.Matrix.simultaneous"
+  ],
+  "sources": [
+    {
+      "module": "Gpt.FlatDomainPhaseBook",
+      "path": "Gpt/FlatDomainPhaseBook.lean",
+      "sha256": "94F49A77AC85DFA533C835952764BA5FAE0C56B65BE334FB83F9C4B761731952",
+      "lines": 215,
+      "imports": [
+        "Mathlib.Analysis.Convex.SpecificFunctions.Pow",
+        "Mathlib.Analysis.Convex.Slope",
+        "Mathlib.Analysis.Convex.Jensen",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseCaps",
+      "path": "Gpt/FlatDomainPhaseCaps.lean",
+      "sha256": "233E45955DC85225E02225841311996659AAAA4F8EE3B4A8D718F649E14D8CF3",
+      "lines": 200,
+      "imports": [
+        "Gpt.FlatDomainPhaseBook",
+        "Mathlib.Data.Finset.Max"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhasePower",
+      "path": "Gpt/FlatDomainPhasePower.lean",
+      "sha256": "018D5357B6640C5C176E87ABFF74D09E04CD50B0B79CC12E2FCDDFE1DABA3FA1",
+      "lines": 178,
+      "imports": [
+        "Gpt.FlatDomainPhaseCaps"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseFraction",
+      "path": "Gpt/FlatDomainPhaseFraction.lean",
+      "sha256": "46A12F508663AC15460C2B53CCB978AB174F32281142289DADDCD4A6138337DB",
+      "lines": 70,
+      "imports": [
+        "Gpt.FlatDomainPhasePower"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseRecord",
+      "path": "Gpt/FlatDomainPhaseRecord.lean",
+      "sha256": "CCBE0E2C0EBFC039E771906CC0A8E1DF72A19EABAD3869316C07C23829EAD9E6",
+      "lines": 100,
+      "imports": [
+        "Gpt.FlatDomainPhasePower"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseMarks",
+      "path": "Gpt/FlatDomainPhaseMarks.lean",
+      "sha256": "8C1D20300F2B50468244B91F87F963329B96F5707D7BAC20849AD758C810B755",
+      "lines": 186,
+      "imports": [
+        "Gpt.FlatDomainPhaseRecord"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseBlocks",
+      "path": "Gpt/FlatDomainPhaseBlocks.lean",
+      "sha256": "426E1646B50E052327E8D87B840024ACAA24BD35E41A5FB660454A8F7000626C",
+      "lines": 107,
+      "imports": [
+        "Gpt.FlatDomainPhaseMarks"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseRate",
+      "path": "Gpt/FlatDomainPhaseRate.lean",
+      "sha256": "8C6B2E07A78A67B7C1B043E0E4D4257EF540DDF8EF42E8AA373EFF511DA9A0AB",
+      "lines": 197,
+      "imports": [
+        "Gpt.FlatDomainPhaseFraction",
+        "Gpt.FlatDomainPhaseBlocks"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseHigh",
+      "path": "Gpt/FlatDomainPhaseHigh.lean",
+      "sha256": "9CFAF709A24D526D72BE86075028B3A0CE817B1752E4561692BD29C21B97252C",
+      "lines": 79,
+      "imports": [
+        "Gpt.FlatDomainPhaseRate"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhasePrefix",
+      "path": "Gpt/FlatDomainPhasePrefix.lean",
+      "sha256": "36AEF72CA50EFA55B7F07D337FD8AEDD1FF96CAB8E72B73E3AA878E05BE3D022",
+      "lines": 101,
+      "imports": [
+        "Gpt.FlatDomainPhaseRate"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseEntropy",
+      "path": "Gpt/FlatDomainPhaseEntropy.lean",
+      "sha256": "B6505100698F33B98587BA83E752B0FF9A013E8125D289AFD28081A9208FF05A",
+      "lines": 90,
+      "imports": [
+        "Gpt.FlatDomainPhaseBook"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseCubic",
+      "path": "Gpt/FlatDomainPhaseCubic.lean",
+      "sha256": "E3387FB97912A087B8D8F6C38EB0F1E9CFB42AD5D59C0755DB98B3D45C4502E0",
+      "lines": 89,
+      "imports": [
+        "Gpt.FlatDomainPhaseEntropy"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseMid",
+      "path": "Gpt/FlatDomainPhaseMid.lean",
+      "sha256": "ADE6FBF9F7FB9549CA00D37675E7FDD0AD5E500D58C0832375B916B8D3A12753",
+      "lines": 59,
+      "imports": [
+        "Gpt.FlatDomainPhaseCubic",
+        "Gpt.FlatDomainPhasePrefix"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseConclusion",
+      "path": "Gpt/FlatDomainPhaseConclusion.lean",
+      "sha256": "BBA0F8BEF7E5B3D24640F46E821D6B6BA2F2B27E540F185D1A1506319FEA03A1",
+      "lines": 206,
+      "imports": [
+        "Gpt.FlatDomainPhaseMid",
+        "Gpt.FlatDomainPhaseHigh",
+        "Mathlib.Tactic.IntervalCases"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Bridge.conclusion"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseMeter",
+      "path": "Gpt/FlatDomainPhaseMeter.lean",
+      "sha256": "B8088E823A3C70558D1C1B3BB4756A12452F679B156BA0C3FECA26F23E18618F",
+      "lines": 90,
+      "imports": [
+        "Gpt.FlatDomainPhaseBook",
+        "Gpt.FlatDomainCylRows",
+        "Gpt.FlatDomainSobPhysical"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseWindow",
+      "path": "Gpt/FlatDomainPhaseWindow.lean",
+      "sha256": "20C5856C5FC8084BCC074B3D4026E8970F99A4A1749CAFF779FDF686EB2ABA21",
+      "lines": 84,
+      "imports": [
+        "Gpt.FlatDomainPhaseConclusion",
+        "Gpt.FlatDomainPhaseMeter",
+        "Gpt.FlatDomainTightQuota"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseGauge",
+      "path": "Gpt/FlatDomainPhaseGauge.lean",
+      "sha256": "6FB8AE5212F0968C4C412CF13A7AB7D2D68F90FBAC827FC9501D100C61E417CC",
+      "lines": 141,
+      "imports": [
+        "Gpt.FlatDomainPhaseMeter",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseTwist",
+      "path": "Gpt/FlatDomainPhaseTwist.lean",
+      "sha256": "DC8A47440F57E16FBD7A33EE125FE520A24803C013CB31951D48A5FF98087C7F",
+      "lines": 127,
+      "imports": [
+        "Gpt.FlatDomainPhaseGauge"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhasePair",
+      "path": "Gpt/FlatDomainPhasePair.lean",
+      "sha256": "F4992E81B9BEF269DEA4FF5D79876D621878B6A4700C2AE984872E1BB1C4D862",
+      "lines": 153,
+      "imports": [
+        "Gpt.FlatDomainPhaseTwist",
+        "Gpt.FlatDomainPhaseWindow",
+        "Mathlib.Algebra.Order.Chebyshev",
+        "Mathlib.Topology.Order.IsLUB"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseTrace",
+      "path": "Gpt/FlatDomainPhaseTrace.lean",
+      "sha256": "1AA5BF9C427D9AE5E646AB7F106A12A4DFCE25430BB824FE57F5981CD01C190F",
+      "lines": 117,
+      "imports": [
+        "Gpt.FlatDomainPhaseMeter"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseGrid",
+      "path": "Gpt/FlatDomainPhaseGrid.lean",
+      "sha256": "A2ABBC7A9927B669C18BD4BE756A32B1F402223F08C46C058CAF8E12D4EE3710",
+      "lines": 132,
+      "imports": [
+        "Gpt.FlatDomainPhasePair",
+        "Mathlib.RingTheory.RootsOfUnity.Complex"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseCells",
+      "path": "Gpt/FlatDomainPhaseCells.lean",
+      "sha256": "491AC19516305E1F8823398A8A3D436DCD51952452636F67F773353A17F1D533",
+      "lines": 162,
+      "imports": [
+        "Gpt.FlatDomainPhaseMeter"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseRead",
+      "path": "Gpt/FlatDomainPhaseRead.lean",
+      "sha256": "2E8BBAF2B95936250A41415C9D3BE5D5FBFB560468D6629067BF8AB8E22D2A46",
+      "lines": 118,
+      "imports": [
+        "Gpt.FlatDomainPhaseCells",
+        "Gpt.FlatDomainPhaseGrid"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseSeam",
+      "path": "Gpt/FlatDomainPhaseSeam.lean",
+      "sha256": "058AB72F3B88D40A96B96EC206BA5C5C6B4B9FA146F38170FCBE38F3C90F2013",
+      "lines": 153,
+      "imports": [
+        "Gpt.FlatDomainPhaseRead"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseReverse",
+      "path": "Gpt/FlatDomainPhaseReverse.lean",
+      "sha256": "4487FF6D4272ADE98ED2E5764A9F9F20CBA7DE9AA98FA8A52C7E7AF559AC02B5",
+      "lines": 92,
+      "imports": [
+        "Gpt.FlatDomainPhaseSeam",
+        "Gpt.FlatDomainPhaseTrace"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Cells.reverse"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseMask",
+      "path": "Gpt/FlatDomainPhaseMask.lean",
+      "sha256": "711DEFD28878B5FEBE9986AE5793115C52C9BB3AC9DBF038A692C50D936B8DCC",
+      "lines": 125,
+      "imports": [
+        "Gpt.FlatDomainPhaseRead",
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhasePatch",
+      "path": "Gpt/FlatDomainPhasePatch.lean",
+      "sha256": "192139F81EE0872280C2F1D2118F3E15E72B62F8BCD19B25EA59B155B461AFB6",
+      "lines": 93,
+      "imports": [
+        "Gpt.FlatDomainPhaseMask"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseSpread",
+      "path": "Gpt/FlatDomainPhaseSpread.lean",
+      "sha256": "00ABAB4A6D783FC6F1A0289EBD2AD61938581A89FB56359BA01C17B7B23A5E2E",
+      "lines": 127,
+      "imports": [
+        "Gpt.FlatDomainPhasePatch",
+        "Gpt.FlatDomainPhaseSeam"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseSignals",
+      "path": "Gpt/FlatDomainPhaseSignals.lean",
+      "sha256": "E7DA1B893293815CCE10B47F99F1ACAC4DCE02A2B3016FA3FE237266A962DF41",
+      "lines": 97,
+      "imports": [
+        "Gpt.FlatDomainPhaseSpread",
+        "Gpt.FlatDomainPhaseReverse"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseBudget",
+      "path": "Gpt/FlatDomainPhaseBudget.lean",
+      "sha256": "FCC5B4208DFDC2B94A6B800BBCD57E56874B873345A3CF6C9BF45D6C4E4BDE3A",
+      "lines": 79,
+      "imports": [
+        "Gpt.FlatDomainPhaseSignals"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseForward",
+      "path": "Gpt/FlatDomainPhaseForward.lean",
+      "sha256": "DC760399508BE9A6BB66FAF89D8EEC7262243C4E8FAB6BFAB3EBBB25847AF204",
+      "lines": 72,
+      "imports": [
+        "Gpt.FlatDomainPhaseBudget"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Cells.forward"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainPhasePlanar",
+      "path": "Gpt/FlatDomainPhasePlanar.lean",
+      "sha256": "D7C30C4418BE80516D3ED74658095C1DC2A398233B9E6E082489E17ABA996EFF",
+      "lines": 137,
+      "imports": [
+        "Gpt.FlatDomainPhaseMeter"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhasePass",
+      "path": "Gpt/FlatDomainPhasePass.lean",
+      "sha256": "E618FACF496751DB7F71A71FA5561CF2C59D2E1DCF52348B5911A491C7340E28",
+      "lines": 123,
+      "imports": [
+        "Gpt.FlatDomainPhasePlanar",
+        "Gpt.FlatDomainPhaseForward"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseLimit",
+      "path": "Gpt/FlatDomainPhaseLimit.lean",
+      "sha256": "FB72E9AB85EC99C2828239EC2B2B3DF9B0FBA394BD8A1FFB009EB23007FF7DB9",
+      "lines": 95,
+      "imports": [
+        "Gpt.FlatDomainPhasePass"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Cells.connect"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseDisk",
+      "path": "Gpt/FlatDomainPhaseDisk.lean",
+      "sha256": "30C5C8EE7CC9AE410A3FE663D62ED44B95BDDAC99A58B39888DEA7B29337F918",
+      "lines": 114,
+      "imports": [
+        "Gpt.FlatDomainPhasePlanar",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Inverse"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseWidth",
+      "path": "Gpt/FlatDomainPhaseWidth.lean",
+      "sha256": "C902A96AA44E2A83F4CABD965786776DBA77E28E50C6A2043A1C68449CA0856C",
+      "lines": 96,
+      "imports": [
+        "Gpt.FlatDomainPhaseCells",
+        "Gpt.FlatDomainPhaseDisk",
+        "Mathlib.Topology.UrysohnsLemma"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseArc",
+      "path": "Gpt/FlatDomainPhaseArc.lean",
+      "sha256": "63EB93D901946CC3FE1C1F5604D41BD0EF6FDAE940E959924FA70D869FA76FB5",
+      "lines": 99,
+      "imports": [
+        "Gpt.FlatDomainPhaseWidth"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseFiber",
+      "path": "Gpt/FlatDomainPhaseFiber.lean",
+      "sha256": "E6F52FF7058723D398E1B707AE2C4C78C1BAC15C5F466AAE3086B80F0FAF14B4",
+      "lines": 122,
+      "imports": [
+        "Gpt.FlatDomainPhaseArc"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseFlux",
+      "path": "Gpt/FlatDomainPhaseFlux.lean",
+      "sha256": "6FB4E1870374501B62FE6DEEB23883443AF7D321CCBF4F572CC0A80A3FCC38FB",
+      "lines": 120,
+      "imports": [
+        "Gpt.FlatDomainPhaseFiber"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseCheeger",
+      "path": "Gpt/FlatDomainPhaseCheeger.lean",
+      "sha256": "FF52C3444FC397FD25A262289B0D036181F1BDFB1E8E4E903704F190C8042EFC",
+      "lines": 88,
+      "imports": [
+        "Gpt.FlatDomainPhaseFlux"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Scalar.cheeger"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseLoss",
+      "path": "Gpt/FlatDomainPhaseLoss.lean",
+      "sha256": "4AD6F53D66087EAA83F08AA635167FCFB5798ACDB3AFE265958BCEE23037F340",
+      "lines": 96,
+      "imports": [
+        "Gpt.FlatDomainPhaseCheeger"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Scalar.scalar_lower"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseMain",
+      "path": "Gpt/FlatDomainPhaseMain.lean",
+      "sha256": "57712146D37948E14E254625DF949ECC12AFFF0CAE98BD41ACB92E5388FC5027",
+      "lines": 47,
+      "imports": [
+        "Gpt.FlatDomainPhaseLoss",
+        "Gpt.FlatDomainPhaseLimit"
+      ],
+      "queries": [
+        "FlatContainers.Phase.bridge",
+        "FlatContainers.Phase.comparison"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseRealize",
+      "path": "Gpt/FlatDomainPhaseRealize.lean",
+      "sha256": "596312570A875C24A60F3A88ECD3B9A688B1862BB4CD975DD1CA7545E296BC05",
+      "lines": 57,
+      "imports": [
+        "Gpt.FlatDomainPhasePair"
+      ],
+      "queries": [
+        "FlatContainers.Phase.realized"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseMatrix",
+      "path": "Gpt/FlatDomainPhaseMatrix.lean",
+      "sha256": "D1CD143BDE93FF9FAF9EA8C0C20999D473780945229CF5D1B47732D00CB77F08",
+      "lines": 98,
+      "imports": [
+        "Gpt.FlatDomainPhaseRealize",
+        "Gpt.FlatDomainCylHolonomy"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Matrix.exact_min",
+        "FlatContainers.Phase.Matrix.includes"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainPhaseOrders",
+      "path": "Gpt/FlatDomainPhaseOrders.lean",
+      "sha256": "D4D1B7A5F9552B52AACD031A5048C460FC67E89834FB665AD9D408AE661C673C",
+      "lines": 107,
+      "imports": [
+        "Gpt.FlatDomainPhaseMatrix",
+        "Gpt.FlatDomainPhaseMain"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Matrix.optimum",
+        "FlatContainers.Phase.Matrix.global",
+        "FlatContainers.Phase.Matrix.simultaneous"
+      ]
+    }
+  ]
+}

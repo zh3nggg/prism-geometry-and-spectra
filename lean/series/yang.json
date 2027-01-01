@@ -1,0 +1,553 @@
+{
+  "entry": "Gpt.YangDimensionFinite",
+  "toolchain": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": 43,
+  "lines": 4826,
+  "queries": [
+    "FlatContainers.Yang.critical_dimension",
+    "FlatContainers.Yang.rigidity",
+    "FlatContainers.Yang.Weight.finite_certificate",
+    "FlatContainers.Yang.Weight.parity",
+    "FlatContainers.Yang.Weight.improve",
+    "FlatContainers.Yang.defect_identity",
+    "FlatContainers.Yang.sharp_weyl",
+    "FlatContainers.Yang.universal_law",
+    "FlatContainers.Yang.unique_best",
+    "FlatContainers.Yang.Energy.Optimal.ordered",
+    "FlatContainers.Yang.Energy.Optimal.unique",
+    "FlatContainers.Yang.Energy.Best.unique",
+    "FlatContainers.Yang.Energy.Feasible.asymptotics",
+    "FlatContainers.Yang.Energy.best_exists",
+    "FlatContainers.Yang.Certificate.effective",
+    "FlatContainers.Yang.Certificate.upper",
+    "FlatContainers.Yang.Certificate.certificate_lower",
+    "FlatContainers.Yang.Certificate.envelope",
+    "FlatContainers.Yang.Window.premium_gt_one",
+    "FlatContainers.Yang.Window.diagonal_limit",
+    "FlatContainers.Yang.Window.diagonal_strict",
+    "FlatContainers.Yang.Window.prefixes_tendsto",
+    "FlatContainers.Yang.Window.Peak.unique",
+    "FlatContainers.Yang.Window.stable",
+    "FlatContainers.Yang.rigidity_with_repetitions",
+    "FlatContainers.Yang.best_has_slack",
+    "FlatContainers.Yang.Fold.mass_nonneg",
+    "FlatContainers.Yang.Realization.order_of_optimization",
+    "FlatContainers.Yang.Realization.member_iff",
+    "FlatContainers.Yang.Realization.prefix_unique",
+    "FlatContainers.Yang.Realization.near",
+    "FlatContainers.Yang.Energy.Optimal.isolated",
+    "FlatContainers.Yang.Energy.Best.unbounded_equalities",
+    "FlatContainers.Yang.Certificate.finite_accuracy",
+    "FlatContainers.Yang.Certificate.finite_sum"
+  ],
+  "sources": [
+    {
+      "module": "Gpt.YangDimensionForm",
+      "path": "Gpt/YangDimensionForm.lean",
+      "sha256": "CBE054A205FF15138FA927917357BED07B075AB9B9633B2B4229C86D92B59219",
+      "lines": 161,
+      "imports": [
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionEnergy",
+      "path": "Gpt/YangDimensionEnergy.lean",
+      "sha256": "C0CD078C19B2C0FC33B2EA787448B2226C8E3AF3C910193482327D022A789FE3",
+      "lines": 103,
+      "imports": [
+        "Gpt.YangDimensionForm"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionScale",
+      "path": "Gpt/YangDimensionScale.lean",
+      "sha256": "9433DCB4DEE1275A721A434CA3010F6D76BDED3D1CD1705E35340161459C6385",
+      "lines": 134,
+      "imports": [
+        "Gpt.YangDimensionEnergy",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Basic"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionLadder",
+      "path": "Gpt/YangDimensionLadder.lean",
+      "sha256": "FB59A95F1F4C00D656DAC9F8E27CDF7E4AB5316D953EB269FEB92FE77172DED4",
+      "lines": 137,
+      "imports": [
+        "Gpt.YangDimensionForm",
+        "Mathlib.Analysis.PSeries"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionDecay",
+      "path": "Gpt/YangDimensionDecay.lean",
+      "sha256": "1EEB3366568FE4D2B4D872A25CD4AACA7B4AF7A435B5620C3910F18AB5CD3AB5",
+      "lines": 112,
+      "imports": [
+        "Gpt.YangDimensionLadder",
+        "Mathlib.Topology.Order.MonotoneConvergence",
+        "Mathlib.Analysis.Real.Sqrt"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionLimits",
+      "path": "Gpt/YangDimensionLimits.lean",
+      "sha256": "D59072EECE7AD4FBB75A4FC9C1D5EB302D4EB77D8B77FC625763A9ACD1510B9B",
+      "lines": 149,
+      "imports": [
+        "Gpt.YangDimensionScale",
+        "Gpt.YangDimensionDecay"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionPositive",
+      "path": "Gpt/YangDimensionPositive.lean",
+      "sha256": "3852D610EA5CD3B1BF0534EBD068A2F2FD229BB1DC5D3097D300F8B4C0BB50A7",
+      "lines": 98,
+      "imports": [
+        "Gpt.YangDimensionLimits"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionClass",
+      "path": "Gpt/YangDimensionClass.lean",
+      "sha256": "6EDE5DAB69BB1BA13EB159351142A657E893319677E17773D0B3368ADBC53AF2",
+      "lines": 104,
+      "imports": [
+        "Gpt.YangDimensionPositive",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionRaw",
+      "path": "Gpt/YangDimensionRaw.lean",
+      "sha256": "49E421DA1CBFCAE32E4B6335636AF145437678F46D1DFAEDB68C2E6A7F03AE14",
+      "lines": 107,
+      "imports": [
+        "Gpt.YangDimensionClass",
+        "Mathlib.Algebra.Order.Chebyshev"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionShift",
+      "path": "Gpt/YangDimensionShift.lean",
+      "sha256": "7DCA7624CF80D2A8A537B88DE0E01F0CEF7E8B91BDBCD0A984DF29781FBB2C72",
+      "lines": 111,
+      "imports": [
+        "Gpt.YangDimensionRaw"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionCut",
+      "path": "Gpt/YangDimensionCut.lean",
+      "sha256": "8391DA9BE9B7AD651568B4B9979BA0E4E1CE8F48DB6222CFF9AFC01947A59DEE",
+      "lines": 106,
+      "imports": [
+        "Gpt.YangDimensionClass"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionCenter",
+      "path": "Gpt/YangDimensionCenter.lean",
+      "sha256": "358BB871983D9462AC9192838B3B18D604F7DA6C39FDA3F9FDA8D2706A5526CB",
+      "lines": 122,
+      "imports": [
+        "Gpt.YangDimensionCut"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionWeight",
+      "path": "Gpt/YangDimensionWeight.lean",
+      "sha256": "B1E7FE58808DCC1DFB1BE35940F485ADACE95968949BF5CE2C68C9C2ADEDD7E6",
+      "lines": 132,
+      "imports": [
+        "Gpt.YangDimensionLadder",
+        "Mathlib.Topology.Order.Compact"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionPotential",
+      "path": "Gpt/YangDimensionPotential.lean",
+      "sha256": "EF0257C73213FEB9720504203E7D6D1ED1730A140CD015AE17509D9D86C57E25",
+      "lines": 121,
+      "imports": [
+        "Gpt.YangDimensionWeight"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionParity",
+      "path": "Gpt/YangDimensionParity.lean",
+      "sha256": "A3CB92FC83C828F6211C6982E8AC99079C04DA99AA7B87AF6935EB53AAB528CE",
+      "lines": 95,
+      "imports": [
+        "Gpt.YangDimensionWeight"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionReversal",
+      "path": "Gpt/YangDimensionReversal.lean",
+      "sha256": "0C9A781FDE31A95D233F47C5E3F76EF5F027FA73E28822616B279D05EF3300F0",
+      "lines": 54,
+      "imports": [
+        "Gpt.YangDimensionPotential",
+        "Gpt.YangDimensionParity"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionDrive",
+      "path": "Gpt/YangDimensionDrive.lean",
+      "sha256": "C631C1421D926CC983AD54346BB1EBFC70DA4BD41C4C7986F7CDD55D27912701",
+      "lines": 115,
+      "imports": [
+        "Gpt.YangDimensionLadder"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionPulse",
+      "path": "Gpt/YangDimensionPulse.lean",
+      "sha256": "2E647A4370C8E8D581ED5A0F985115D1FCF447D823628BFFFA924DAC55B5F6FD",
+      "lines": 191,
+      "imports": [
+        "Gpt.YangDimensionDrive"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionRatio",
+      "path": "Gpt/YangDimensionRatio.lean",
+      "sha256": "9F80C496B42AB40127D0EEB016665CCCC4A404314CBCF36671B0597B60346348",
+      "lines": 115,
+      "imports": [
+        "Gpt.YangDimensionPotential"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionTransition",
+      "path": "Gpt/YangDimensionTransition.lean",
+      "sha256": "D31533B0E21B33499AD8E16C2BE594F9B352455330626AFB6DCB9C53DF504457",
+      "lines": 129,
+      "imports": [
+        "Gpt.YangDimensionReversal",
+        "Gpt.YangDimensionPulse",
+        "Gpt.YangDimensionRatio"
+      ],
+      "queries": [
+        "FlatContainers.Yang.critical_dimension",
+        "FlatContainers.Yang.rigidity",
+        "FlatContainers.Yang.Weight.finite_certificate",
+        "FlatContainers.Yang.Weight.parity",
+        "FlatContainers.Yang.Weight.improve",
+        "FlatContainers.Yang.defect_identity"
+      ]
+    },
+    {
+      "module": "Gpt.YangDimensionExchange",
+      "path": "Gpt/YangDimensionExchange.lean",
+      "sha256": "A1292C17C640ADE5208C5A6F37361CB13E9E9AF39A6D96F470BBFE46D07F7F96",
+      "lines": 97,
+      "imports": [
+        "Gpt.YangDimensionRaw",
+        "Gpt.YangDimensionCut"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionTransfer",
+      "path": "Gpt/YangDimensionTransfer.lean",
+      "sha256": "32378A1926BDB154D52D94E9587F6D79E0CF29560899D05505B9C81271A87C29",
+      "lines": 95,
+      "imports": [
+        "Gpt.YangDimensionClass"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionExtremal",
+      "path": "Gpt/YangDimensionExtremal.lean",
+      "sha256": "699E0B3B7FFE32C622F2238BF2E82A2D3E4DD220054F2986819DFC28445FCED2",
+      "lines": 82,
+      "imports": [
+        "Gpt.YangDimensionRaw"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionMidpoint",
+      "path": "Gpt/YangDimensionMidpoint.lean",
+      "sha256": "BB99FBC3B500380B634AA0D6D973C351580B4055BB7FFEFD19A276145913EC67",
+      "lines": 104,
+      "imports": [
+        "Gpt.YangDimensionExtremal"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionUnique",
+      "path": "Gpt/YangDimensionUnique.lean",
+      "sha256": "C77E4007264CF93EE5217117C80B073229D6AEEDE1BDDEB547223A598690AE00",
+      "lines": 105,
+      "imports": [
+        "Gpt.YangDimensionExchange",
+        "Gpt.YangDimensionTransfer",
+        "Gpt.YangDimensionMidpoint"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionWeyl",
+      "path": "Gpt/YangDimensionWeyl.lean",
+      "sha256": "987B6D24DBCF25842A4EA7E91D57BC0C62B545C1E79A6B2C9A5F02AF1E7BFFF5",
+      "lines": 98,
+      "imports": [
+        "Gpt.YangDimensionTransition",
+        "Gpt.YangDimensionUnique"
+      ],
+      "queries": [
+        "FlatContainers.Yang.sharp_weyl",
+        "FlatContainers.Yang.universal_law",
+        "FlatContainers.Yang.unique_best",
+        "FlatContainers.Yang.Energy.Optimal.ordered",
+        "FlatContainers.Yang.Energy.Optimal.unique",
+        "FlatContainers.Yang.Energy.Best.unique",
+        "FlatContainers.Yang.Energy.Feasible.asymptotics",
+        "FlatContainers.Yang.Energy.best_exists"
+      ]
+    },
+    {
+      "module": "Gpt.YangDimensionLower",
+      "path": "Gpt/YangDimensionLower.lean",
+      "sha256": "9D3A6A09977313B6FC8875F06BB4B26CD3A508A1A01BDAE68D015587045BC495",
+      "lines": 109,
+      "imports": [
+        "Gpt.YangDimensionCenter",
+        "Gpt.YangDimensionWeyl"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionEnvelope",
+      "path": "Gpt/YangDimensionEnvelope.lean",
+      "sha256": "8FC74B55411BD4FDBF9C7EE7A46742F25779A50AE7BAB61DDB882CD99886722E",
+      "lines": 135,
+      "imports": [
+        "Gpt.YangDimensionShift",
+        "Gpt.YangDimensionLower"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionAccuracy",
+      "path": "Gpt/YangDimensionAccuracy.lean",
+      "sha256": "0B2CA1F5101C2EC1E78A93AC3726490AC88C36DE26EDFDCAD9366C822653127D",
+      "lines": 107,
+      "imports": [
+        "Gpt.YangDimensionEnvelope"
+      ],
+      "queries": [
+        "FlatContainers.Yang.Certificate.effective",
+        "FlatContainers.Yang.Certificate.upper",
+        "FlatContainers.Yang.Certificate.certificate_lower",
+        "FlatContainers.Yang.Certificate.envelope"
+      ]
+    },
+    {
+      "module": "Gpt.YangDimensionPeak",
+      "path": "Gpt/YangDimensionPeak.lean",
+      "sha256": "0E6CFEB3E73499250C3FE700215B5FAAEE7B4C63F1B36544134982EB2FA23695",
+      "lines": 105,
+      "imports": [
+        "Gpt.YangDimensionCut",
+        "Gpt.YangDimensionMidpoint"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionMoment",
+      "path": "Gpt/YangDimensionMoment.lean",
+      "sha256": "6EE56674E159E0C9766E026B3C23FC87457F6E379134B3E15095901B44EC0B8D",
+      "lines": 135,
+      "imports": [
+        "Gpt.YangDimensionCut",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionContact",
+      "path": "Gpt/YangDimensionContact.lean",
+      "sha256": "DC0E7DDDB8830ADFDD5820BAD5A01C69A629811061C0648E6D7566F2A04C847E",
+      "lines": 138,
+      "imports": [
+        "Gpt.YangDimensionPeak",
+        "Gpt.YangDimensionMoment"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionKnot",
+      "path": "Gpt/YangDimensionKnot.lean",
+      "sha256": "69E6EC3550007646E8ED8B7690ED405EF699D3AF3A4A2BA1039E496324EDE477",
+      "lines": 97,
+      "imports": [
+        "Gpt.YangDimensionMoment"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionBound",
+      "path": "Gpt/YangDimensionBound.lean",
+      "sha256": "52BE59596FFF1CEB7441CAB96DF6B82754B9C5942EC0D9C9A75D57C3206CB254",
+      "lines": 88,
+      "imports": [
+        "Gpt.YangDimensionKnot",
+        "Gpt.YangDimensionWeyl"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionFamily",
+      "path": "Gpt/YangDimensionFamily.lean",
+      "sha256": "2C02BB59911A4269F30BDF6E52A34C642F61BE11FEE67D0E0E9B69C2DC2A4E73",
+      "lines": 115,
+      "imports": [
+        "Gpt.YangDimensionContact",
+        "Gpt.YangDimensionBound",
+        "Mathlib.Topology.Sequences"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionPremium",
+      "path": "Gpt/YangDimensionPremium.lean",
+      "sha256": "A03F585F6E4C7228142321FF72927EA4872504F466EAEC5B493C037090FC6F72",
+      "lines": 106,
+      "imports": [
+        "Gpt.YangDimensionFamily"
+      ],
+      "queries": [
+        "FlatContainers.Yang.Window.premium_gt_one",
+        "FlatContainers.Yang.Window.diagonal_limit",
+        "FlatContainers.Yang.Window.diagonal_strict",
+        "FlatContainers.Yang.Window.prefixes_tendsto",
+        "FlatContainers.Yang.Window.Peak.unique"
+      ]
+    },
+    {
+      "module": "Gpt.YangDimensionStability",
+      "path": "Gpt/YangDimensionStability.lean",
+      "sha256": "B031FFAB76B9A9B956A1EDCE3971589F01EF18778B29A79B4F168392B9D1C6D6",
+      "lines": 74,
+      "imports": [
+        "Gpt.YangDimensionPremium"
+      ],
+      "queries": [
+        "FlatContainers.Yang.Window.stable"
+      ]
+    },
+    {
+      "module": "Gpt.YangDimensionFold",
+      "path": "Gpt/YangDimensionFold.lean",
+      "sha256": "9108F066F6584DEE3271DAA5D2F7F1214E2350A20053DAEE9980785D70CFA1A5",
+      "lines": 91,
+      "imports": [
+        "Gpt.YangDimensionForm"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionStorage",
+      "path": "Gpt/YangDimensionStorage.lean",
+      "sha256": "CFB111AD861B9463B8A460F7791AD4F7239A942D98E86295315D3BD545CDED13",
+      "lines": 82,
+      "imports": [
+        "Gpt.YangDimensionFold"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionRepeated",
+      "path": "Gpt/YangDimensionRepeated.lean",
+      "sha256": "107716987F45C75AD01026FFB85135898288DCD4CE727457C5B7377E58CD3574",
+      "lines": 116,
+      "imports": [
+        "Gpt.YangDimensionWeyl",
+        "Gpt.YangDimensionStorage"
+      ],
+      "queries": [
+        "FlatContainers.Yang.rigidity_with_repetitions",
+        "FlatContainers.Yang.best_has_slack",
+        "FlatContainers.Yang.Fold.mass_nonneg"
+      ]
+    },
+    {
+      "module": "Gpt.YangDimensionRealization",
+      "path": "Gpt/YangDimensionRealization.lean",
+      "sha256": "FD978B5302EE6D58300E0AA9D9C9296ECBF534F40BC8F02542481994056EC88D",
+      "lines": 148,
+      "imports": [
+        "Gpt.YangDimensionStability",
+        "Gpt.YangDimensionRepeated",
+        "Gpt.FlatDomainRowsExtend"
+      ],
+      "queries": [
+        "FlatContainers.Yang.Realization.order_of_optimization",
+        "FlatContainers.Yang.Realization.member_iff",
+        "FlatContainers.Yang.Realization.prefix_unique",
+        "FlatContainers.Yang.Realization.near"
+      ]
+    },
+    {
+      "module": "Gpt.YangDimensionIsolated",
+      "path": "Gpt/YangDimensionIsolated.lean",
+      "sha256": "014CE5170818A4A866C437B0F1F095DC053BD4CBB192D376A0EB8DBD0E4D37FE",
+      "lines": 123,
+      "imports": [
+        "Gpt.YangDimensionWeyl"
+      ],
+      "queries": [
+        "FlatContainers.Yang.Energy.Optimal.isolated",
+        "FlatContainers.Yang.Energy.Best.unbounded_equalities"
+      ]
+    },
+    {
+      "module": "Gpt.YangDimensionFinite",
+      "path": "Gpt/YangDimensionFinite.lean",
+      "sha256": "FF1D9AAE097FD5F19A7D3A29F3216009FAEEEDA5977E71414F867650387F6E59",
+      "lines": 80,
+      "imports": [
+        "Gpt.YangDimensionAccuracy",
+        "Gpt.YangDimensionRealization",
+        "Gpt.YangDimensionIsolated"
+      ],
+      "queries": [
+        "FlatContainers.Yang.Certificate.finite_accuracy",
+        "FlatContainers.Yang.Certificate.finite_sum"
+      ]
+    }
+  ]
+}

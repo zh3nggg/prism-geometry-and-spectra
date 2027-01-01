@@ -1,0 +1,308 @@
+{
+  "entry": "Gpt.FlatDomainWideMain",
+  "toolchain": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": 23,
+  "lines": 2560,
+  "queries": [
+    "FlatContainers.PlaneCore.realPrice_eq",
+    "FlatContainers.Phase.Wide.trial",
+    "FlatContainers.Phase.Wide.individual",
+    "FlatContainers.Phase.Wide.credit",
+    "FlatContainers.Phase.Wide.ordinary",
+    "FlatContainers.Phase.Wide.forward",
+    "FlatContainers.Phase.Wide.physical",
+    "FlatContainers.PlaneCore.Positive.second",
+    "FlatContainers.Phase.Wide.Control.modest",
+    "FlatContainers.Phase.Wide.opening",
+    "FlatContainers.Phase.Wide.Control.stock",
+    "FlatContainers.Phase.Wide.rectangles",
+    "FlatContainers.Phase.Wide.transfer_caps",
+    "FlatContainers.Phase.Wide.blocks",
+    "FlatContainers.Phase.Wide.comparison",
+    "FlatContainers.Phase.Wide.prefix_bound",
+    "FlatContainers.Phase.Wide.global",
+    "FlatContainers.Phase.Wide.simultaneous"
+  ],
+  "sources": [
+    {
+      "module": "Gpt.FlatDomainPlaneCoreIndex",
+      "path": "Gpt/FlatDomainPlaneCoreIndex.lean",
+      "sha256": "FBFC561780AD9C9E74E14EFA649E7B44EADC3F5F9CCC39B04A2EA20696C7FCCD",
+      "lines": 138,
+      "imports": [
+        "Gpt.FlatDomainForm",
+        "Gpt.FlatDomainSobBarrier"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPlaneCoreExtend",
+      "path": "Gpt/FlatDomainPlaneCoreExtend.lean",
+      "sha256": "ADD610DDB354647AE59D049DD5A4A613840C403C4497FCC231AA90F6E2C648B2",
+      "lines": 79,
+      "imports": [
+        "Gpt.FlatDomainPlaneCoreIndex"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPlaneCoreTest",
+      "path": "Gpt/FlatDomainPlaneCoreTest.lean",
+      "sha256": "31A15840595BD8955F21826B32606B41712608EEEA630C67B06310657C5CCA2E",
+      "lines": 120,
+      "imports": [
+        "Gpt.FlatDomainPlaneCoreExtend",
+        "Gpt.FlatDomainSobTrials"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPlaneCoreNorm",
+      "path": "Gpt/FlatDomainPlaneCoreNorm.lean",
+      "sha256": "6382DDB59AB5700A8CBCF2665C80F47FB241D2490DA449B2DCDEC8AE805921EE",
+      "lines": 73,
+      "imports": [
+        "Gpt.FlatDomainPlaneCoreTest",
+        "Gpt.FlatDomainSobMult"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainPlaneCoreMin",
+      "path": "Gpt/FlatDomainPlaneCoreMin.lean",
+      "sha256": "4D3CAF209E9B60590385F8052AD970A705D7770FA36993977E798F3D30BDBFE8",
+      "lines": 81,
+      "imports": [
+        "Gpt.FlatDomainPlaneCoreNorm"
+      ],
+      "queries": [
+        "FlatContainers.PlaneCore.realPrice_eq"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWideJet",
+      "path": "Gpt/FlatDomainWideJet.lean",
+      "sha256": "A3D87F9C25E2369D4CD13551695BC5677B2024042E3F40C340DF381040F11A33",
+      "lines": 92,
+      "imports": [
+        "Gpt.FlatDomainPhaseOrders"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Wide.trial"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWideDifference",
+      "path": "Gpt/FlatDomainWideDifference.lean",
+      "sha256": "82E6557DA152E14C5F2C7AD22CEF03FC0AD7A2471EFEB182BA1B153574BBB031",
+      "lines": 97,
+      "imports": [
+        "Gpt.FlatDomainWideJet"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainWideCircle",
+      "path": "Gpt/FlatDomainWideCircle.lean",
+      "sha256": "3A2656AAA0F3A058C84889A0947A429EE33EC2E6C53A6C13DADC4802D383ECA6",
+      "lines": 94,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainWideAverage",
+      "path": "Gpt/FlatDomainWideAverage.lean",
+      "sha256": "E67DBB331D85244F2B9CC56099874398C88FC1351A70A7DB088E0B13580642D1",
+      "lines": 76,
+      "imports": [
+        "Gpt.FlatDomainWideDifference",
+        "Gpt.FlatDomainWideCircle"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Wide.individual"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWideGrid",
+      "path": "Gpt/FlatDomainWideGrid.lean",
+      "sha256": "9368BECB1353BD4C75875B6B7B6656F3EA4916EB05D5CA3737E736519235858E",
+      "lines": 112,
+      "imports": [
+        "Gpt.FlatDomainWideAverage"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Wide.credit",
+        "FlatContainers.Phase.Wide.ordinary",
+        "FlatContainers.Phase.Wide.forward"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWideControl",
+      "path": "Gpt/FlatDomainWideControl.lean",
+      "sha256": "99C013B7752B241214815031D351E8AB3D351B437FBB1C5D6B4D4F13F3A2ABDD",
+      "lines": 98,
+      "imports": [
+        "Gpt.FlatDomainWideGrid"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Wide.physical"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWidePositive",
+      "path": "Gpt/FlatDomainWidePositive.lean",
+      "sha256": "A369BAB74BB98295E28D02C61BBF797500D8AF4559DB26B6C694D4E65152624B",
+      "lines": 79,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainWideBalance",
+      "path": "Gpt/FlatDomainWideBalance.lean",
+      "sha256": "59C9587765110341154180C210781C590BE724F0155C275660051B9E16FD8BF6",
+      "lines": 96,
+      "imports": [
+        "Gpt.FlatDomainPlaneCoreMin",
+        "Gpt.FlatDomainSobPlane"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainWideNodal",
+      "path": "Gpt/FlatDomainWideNodal.lean",
+      "sha256": "56DFBA1CF77B619F38C3949BEF50971C28774C22A7D9D57357BE9D525296AD35",
+      "lines": 125,
+      "imports": [
+        "Gpt.FlatDomainWideBalance",
+        "Gpt.FlatDomainWidePositive",
+        "Gpt.FlatDomainFKFirst"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainWideSecond",
+      "path": "Gpt/FlatDomainWideSecond.lean",
+      "sha256": "67972BBEEB98C619C30A149FCECC0FA15744E01E125A92F0864C349CC50BB439",
+      "lines": 99,
+      "imports": [
+        "Gpt.FlatDomainWideNodal"
+      ],
+      "queries": [
+        "FlatContainers.PlaneCore.Positive.second"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWideReserve",
+      "path": "Gpt/FlatDomainWideReserve.lean",
+      "sha256": "99CBFD0F1454677E340A6034FB0BF5B7740EB4432B531744DA06BA7AB0133703",
+      "lines": 165,
+      "imports": [
+        "Gpt.FlatDomainWideControl"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Wide.Control.modest"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWideBase",
+      "path": "Gpt/FlatDomainWideBase.lean",
+      "sha256": "7CFA84DD744C571CD3347FD26EFD60AF6FA95FC24FF1600D79D76700A7228107",
+      "lines": 91,
+      "imports": [
+        "Mathlib.Tactic.IntervalCases",
+        "Gpt.FlatDomainWideSecond",
+        "Gpt.FlatDomainWideReserve"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Wide.opening",
+        "FlatContainers.Phase.Wide.Control.stock"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWideEntropy",
+      "path": "Gpt/FlatDomainWideEntropy.lean",
+      "sha256": "925A8D42CEFF3226759D076C7980C4F3E2B4E5563D64B34C5A8BAEFEFBAA6EA0",
+      "lines": 124,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Wide.rectangles"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWideMid",
+      "path": "Gpt/FlatDomainWideMid.lean",
+      "sha256": "B2AA3A8ED7D8B0DCC7D48F04D3D3D4CD38A4339A949F78EA83F7D43F3019B15A",
+      "lines": 107,
+      "imports": [
+        "Gpt.FlatDomainWideEntropy",
+        "Gpt.FlatDomainPhaseCubic"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainWideRate",
+      "path": "Gpt/FlatDomainWideRate.lean",
+      "sha256": "BC644376A0DB50AD43C9ECFDAE4D57F9EB51742A0F6B029FEEA5BD47950E4D7B",
+      "lines": 173,
+      "imports": [
+        "Gpt.FlatDomainWideBase"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.FlatDomainWideHigh",
+      "path": "Gpt/FlatDomainWideHigh.lean",
+      "sha256": "0B8AE86A7358F03D8B94DFD12BB1BE6BAB680E3845D3E7B9A77BF318145E4513",
+      "lines": 120,
+      "imports": [
+        "Gpt.FlatDomainWideRate"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Wide.transfer_caps"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWideMarks",
+      "path": "Gpt/FlatDomainWideMarks.lean",
+      "sha256": "C7358E24CB29AB8B09F8887B1353FE71DF53F6FDDCB23295DF46773D79BC4098",
+      "lines": 219,
+      "imports": [
+        "Gpt.FlatDomainWideHigh"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Wide.blocks"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainWideMain",
+      "path": "Gpt/FlatDomainWideMain.lean",
+      "sha256": "3D373D019AE8507A26F7FF3D2FB6B413CA48A811BE28EF5FD6837CC308F23DAE",
+      "lines": 102,
+      "imports": [
+        "Gpt.FlatDomainWideMarks",
+        "Gpt.FlatDomainWideMid"
+      ],
+      "queries": [
+        "FlatContainers.Phase.Wide.comparison",
+        "FlatContainers.Phase.Wide.prefix_bound",
+        "FlatContainers.Phase.Wide.global",
+        "FlatContainers.Phase.Wide.simultaneous"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "entry": "Gpt.FlatDomainRowsDual",
+  "toolchain": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": 5,
+  "lines": 1418,
+  "queries": [
+    "FlatContainers.Riesz.Reconstruction.Layers.outgoing",
+    "FlatContainers.Riesz.Reconstruction.Layers.incoming",
+    "FlatContainers.Riesz.Reconstruction.Data.scan",
+    "FlatContainers.Riesz.Reconstruction.converse",
+    "FlatContainers.Riesz.Reconstruction.equivalence",
+    "FlatContainers.Riesz.Reconstruction.Data.required",
+    "FlatContainers.Riesz.Reconstruction.maximal",
+    "FlatContainers.Riesz.Reconstruction.planar",
+    "FlatContainers.Riesz.Ladder.Fixed.same_classes",
+    "FlatContainers.Plane.Dirichlet.Odd.exact_moments",
+    "FlatContainers.Riesz.Reconstruction.Scale.admissible",
+    "FlatContainers.Riesz.Reconstruction.finite_exact",
+    "FlatContainers.Riesz.Reconstruction.finite_weak",
+    "FlatContainers.Riesz.Reconstruction.dual_iff",
+    "FlatContainers.Riesz.Reconstruction.strict_iff"
+  ],
+  "sources": [
+    {
+      "module": "Gpt.FlatDomainRowsFlow",
+      "path": "Gpt/FlatDomainRowsFlow.lean",
+      "sha256": "50F076B5C59C2BFC12003C732A55D4B8FEFAC81B32BB8A054D59DAEC8219FD2E",
+      "lines": 510,
+      "imports": [
+        "Gpt.FlatDomainOddMatrix",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+        "Mathlib.Topology.Order.MonotoneConvergence",
+        "Mathlib.Algebra.BigOperators.Intervals"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Reconstruction.Layers.outgoing",
+        "FlatContainers.Riesz.Reconstruction.Layers.incoming"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainRowsMatrix",
+      "path": "Gpt/FlatDomainRowsMatrix.lean",
+      "sha256": "EC65D49200E349A717AFC442961B48474BF65289600F98CFA9C8C0680C5C2A2F",
+      "lines": 200,
+      "imports": [
+        "Gpt.FlatDomainRowsFlow"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Reconstruction.Data.scan",
+        "FlatContainers.Riesz.Reconstruction.converse",
+        "FlatContainers.Riesz.Reconstruction.equivalence"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainRowsMax",
+      "path": "Gpt/FlatDomainRowsMax.lean",
+      "sha256": "F1204F14077D5B0C8B2A3E4EFBDD12E52662C36E23AE35381439EED09935B08E",
+      "lines": 225,
+      "imports": [
+        "Gpt.FlatDomainRowsMatrix",
+        "Gpt.FlatDomainOddGeometry"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Reconstruction.Data.required",
+        "FlatContainers.Riesz.Reconstruction.maximal",
+        "FlatContainers.Riesz.Reconstruction.planar",
+        "FlatContainers.Riesz.Ladder.Fixed.same_classes",
+        "FlatContainers.Plane.Dirichlet.Odd.exact_moments"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainRowsExtend",
+      "path": "Gpt/FlatDomainRowsExtend.lean",
+      "sha256": "F71D85B6061CFE4CB181836CB6C0CC429532EA7AC660731B572D643773EE0C17",
+      "lines": 266,
+      "imports": [
+        "Gpt.FlatDomainRowsMax"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Reconstruction.Scale.admissible",
+        "FlatContainers.Riesz.Reconstruction.finite_exact",
+        "FlatContainers.Riesz.Reconstruction.finite_weak"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainRowsDual",
+      "path": "Gpt/FlatDomainRowsDual.lean",
+      "sha256": "D29D488CA3861AD9D6B13729D1F7E7A6E902C0D07D1FD509AD4FB4ECACBE231D",
+      "lines": 217,
+      "imports": [
+        "Gpt.FlatDomainRowsExtend"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Reconstruction.dual_iff",
+        "FlatContainers.Riesz.Reconstruction.strict_iff"
+      ]
+    }
+  ]
+}

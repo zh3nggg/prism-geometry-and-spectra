@@ -1,0 +1,85 @@
+{
+  "entry": "Gpt.YangDimensionDigits",
+  "toolchain": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": 6,
+  "lines": 1650,
+  "queries": [
+    "FlatContainers.Yang.Arithmetic.Five.certified",
+    "FlatContainers.Yang.Arithmetic.Five.entries_ok",
+    "FlatContainers.Yang.Arithmetic.Five.upper_ok",
+    "FlatContainers.Yang.Arithmetic.Five.energy_ok",
+    "FlatContainers.Yang.Arithmetic.Five.limit_bounds",
+    "FlatContainers.Yang.Arithmetic.Five.sum_bounds"
+  ],
+  "sources": [
+    {
+      "module": "Gpt.YangDimensionChecks",
+      "path": "Gpt/YangDimensionChecks.lean",
+      "sha256": "DFB6B1BF54398ADD0F40C8CB5870B5673EDE1D98BE185C8B2C6A97D179C65464",
+      "lines": 37,
+      "imports": [
+        "Gpt.YangDimensionRate"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionPrimal",
+      "path": "Gpt/YangDimensionPrimal.lean",
+      "sha256": "D2BD968FB0B6D6CAF56F054CC03FCDE4B1250BBCB78F66AD23807B47A139FC34",
+      "lines": 112,
+      "imports": [
+        "Gpt.YangDimensionChecks"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionDual",
+      "path": "Gpt/YangDimensionDual.lean",
+      "sha256": "8FE885697D1948C54A3CDA2867995E936AEAF1793CB47A25FAE3A0744CBB1797",
+      "lines": 100,
+      "imports": [
+        "Gpt.YangDimensionPrimal"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionArrays",
+      "path": "Gpt/YangDimensionArrays.lean",
+      "sha256": "BB2B908145B5D503188B65BD777C55CB29C7817BE452464F0EF406ADB3A252A9",
+      "lines": 1237,
+      "imports": [
+        "Gpt.YangDimensionChecks"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionFive",
+      "path": "Gpt/YangDimensionFive.lean",
+      "sha256": "DC58F1821F704F5134E08FEA94F87205CF0B8CDCB45B178BC5B421844AA90420",
+      "lines": 107,
+      "imports": [
+        "Gpt.YangDimensionDual",
+        "Gpt.YangDimensionArrays"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionDigits",
+      "path": "Gpt/YangDimensionDigits.lean",
+      "sha256": "66BAEAE1D9667528D36A6F628AD048C90093AAEF86A9862150C5FA68883C22F8",
+      "lines": 57,
+      "imports": [
+        "Gpt.YangDimensionFive"
+      ],
+      "queries": [
+        "FlatContainers.Yang.Arithmetic.Five.certified",
+        "FlatContainers.Yang.Arithmetic.Five.entries_ok",
+        "FlatContainers.Yang.Arithmetic.Five.upper_ok",
+        "FlatContainers.Yang.Arithmetic.Five.energy_ok",
+        "FlatContainers.Yang.Arithmetic.Five.limit_bounds",
+        "FlatContainers.Yang.Arithmetic.Five.sum_bounds"
+      ]
+    }
+  ]
+}

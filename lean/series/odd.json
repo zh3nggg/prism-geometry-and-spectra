@@ -1,0 +1,193 @@
+{
+  "entry": "Gpt.FlatDomainOddGeometry",
+  "toolchain": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": 10,
+  "lines": 2404,
+  "queries": [
+    "FlatContainers.Riesz.Ladder.invariant",
+    "FlatContainers.Riesz.Ladder.weighted",
+    "FlatContainers.Riesz.Ladder.partial_sum",
+    "FlatContainers.Riesz.Ladder.comparison",
+    "FlatContainers.Riesz.Ladder.terminal",
+    "FlatContainers.Riesz.Ladder.characterization",
+    "FlatContainers.Riesz.Ladder.cubic",
+    "FlatContainers.Riesz.Ladder.quadratic",
+    "FlatContainers.Riesz.Ladder.slope",
+    "FlatContainers.Riesz.Ladder.witness",
+    "FlatContainers.Riesz.Ladder.asymptotic",
+    "FlatContainers.Plane.Dirichlet.Odd.yang",
+    "FlatContainers.Plane.Dirichlet.Odd.means",
+    "FlatContainers.Plane.Dirichlet.Odd.riesz",
+    "FlatContainers.Plane.Dirichlet.Odd.endpoint",
+    "FlatContainers.Riesz.Ladder.endpoints",
+    "FlatContainers.Riesz.Ladder.maximum",
+    "FlatContainers.Riesz.Ladder.upper",
+    "FlatContainers.Plane.Dirichlet.Odd.finite_ratio",
+    "FlatContainers.Riesz.Ladder.design",
+    "FlatContainers.Riesz.Ladder.Design.rows",
+    "FlatContainers.Riesz.Ladder.example_level",
+    "FlatContainers.Riesz.Ladder.coordinate_maximum",
+    "FlatContainers.Riesz.Ladder.exact_maximum",
+    "FlatContainers.Riesz.Ladder.optimal_limit",
+    "FlatContainers.Plane.Dirichlet.Odd.finite_ratio",
+    "FlatContainers.Riesz.Ladder.Fixed.limit",
+    "FlatContainers.Riesz.Ladder.Fixed.example_exact",
+    "FlatContainers.Riesz.Ladder.Fixed.order_of_limits",
+    "FlatContainers.Plane.Dirichlet.Expansion.Pull.overlap",
+    "FlatContainers.Plane.Dirichlet.Expansion.Pull.ashbaugh_benguria",
+    "FlatContainers.Plane.Dirichlet.Odd.third",
+    "FlatContainers.Plane.Dirichlet.Odd.large",
+    "FlatContainers.Plane.Dirichlet.Odd.uniform",
+    "FlatContainers.Plane.Dirichlet.Odd.separation"
+  ],
+  "sources": [
+    {
+      "module": "Gpt.FlatDomainOddReserve",
+      "path": "Gpt/FlatDomainOddReserve.lean",
+      "sha256": "BC07CFF270312BD20B5CE26D4B6BE57D472FB0D029BA3360DE383FA11FA32FF6",
+      "lines": 136,
+      "imports": [
+        "Gpt.FlatDomainRiseCap"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Ladder.invariant",
+        "FlatContainers.Riesz.Ladder.weighted",
+        "FlatContainers.Riesz.Ladder.partial_sum"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainOddTangent",
+      "path": "Gpt/FlatDomainOddTangent.lean",
+      "sha256": "97CBA646486C12A406D7A073508844BE3FA6910E0B15205732260E8A1A305992",
+      "lines": 148,
+      "imports": [
+        "Gpt.FlatDomainOddReserve"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Ladder.comparison",
+        "FlatContainers.Riesz.Ladder.terminal"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainOddClip",
+      "path": "Gpt/FlatDomainOddClip.lean",
+      "sha256": "DE3B4780AE7214ED5DAEFFDB0F42DA424FABAFAA8AC2833469505EB6615C2783",
+      "lines": 122,
+      "imports": [
+        "Gpt.FlatDomainOddTangent"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Ladder.characterization"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainOddGrowth",
+      "path": "Gpt/FlatDomainOddGrowth.lean",
+      "sha256": "E8F32A49B9F925325BB0FF4F048F7B7C6D767D8AF4C7E4837938905102E5E8EA",
+      "lines": 122,
+      "imports": [
+        "Gpt.FlatDomainOddClip"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Ladder.cubic",
+        "FlatContainers.Riesz.Ladder.quadratic",
+        "FlatContainers.Riesz.Ladder.slope",
+        "FlatContainers.Riesz.Ladder.witness",
+        "FlatContainers.Riesz.Ladder.asymptotic"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainOddPhysical",
+      "path": "Gpt/FlatDomainOddPhysical.lean",
+      "sha256": "1D5FFF40639295CABFC1653554452DB9A0F98B7CF08444FE2A905F4EC84AE35A",
+      "lines": 77,
+      "imports": [
+        "Gpt.FlatDomainOddGrowth"
+      ],
+      "queries": [
+        "FlatContainers.Plane.Dirichlet.Odd.yang",
+        "FlatContainers.Plane.Dirichlet.Odd.means",
+        "FlatContainers.Plane.Dirichlet.Odd.riesz",
+        "FlatContainers.Plane.Dirichlet.Odd.endpoint"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainOddRoot",
+      "path": "Gpt/FlatDomainOddRoot.lean",
+      "sha256": "EBB582D92C999E9D80E9CCE7DBBA72918E04E6DBCA4B055B07BC20CF0C37C1CE",
+      "lines": 275,
+      "imports": [
+        "Gpt.FlatDomainOddPhysical"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Ladder.endpoints",
+        "FlatContainers.Riesz.Ladder.maximum",
+        "FlatContainers.Riesz.Ladder.upper",
+        "FlatContainers.Plane.Dirichlet.Odd.finite_ratio",
+        "FlatContainers.Riesz.Ladder.design"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainOddMatrix",
+      "path": "Gpt/FlatDomainOddMatrix.lean",
+      "sha256": "FA0BC4263DDD30013AE7B120D23589700E01D6B733E970F6A3485B3FC1242E70",
+      "lines": 631,
+      "imports": [
+        "Gpt.FlatDomainOddRoot"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Ladder.Design.rows",
+        "FlatContainers.Riesz.Ladder.example_level",
+        "FlatContainers.Riesz.Ladder.coordinate_maximum",
+        "FlatContainers.Riesz.Ladder.exact_maximum",
+        "FlatContainers.Riesz.Ladder.optimal_limit",
+        "FlatContainers.Plane.Dirichlet.Odd.finite_ratio"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainOddFixed",
+      "path": "Gpt/FlatDomainOddFixed.lean",
+      "sha256": "39B3505F91D17D76BCFFCD5580ED84A5B01C64B2A3C71D4653640C33E4D48171",
+      "lines": 405,
+      "imports": [
+        "Gpt.FlatDomainOddMatrix",
+        "Mathlib.Topology.Order.MonotoneConvergence"
+      ],
+      "queries": [
+        "FlatContainers.Riesz.Ladder.Fixed.limit",
+        "FlatContainers.Riesz.Ladder.Fixed.example_exact",
+        "FlatContainers.Riesz.Ladder.Fixed.order_of_limits"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainOddContact",
+      "path": "Gpt/FlatDomainOddContact.lean",
+      "sha256": "3A2CFB8DCC816121E2A96ED30AEB34C2771521A849C936665FF4C8ACD2BFB51F",
+      "lines": 336,
+      "imports": [
+        "Gpt.FlatDomainOddMatrix"
+      ],
+      "queries": [
+        "FlatContainers.Plane.Dirichlet.Expansion.Pull.overlap",
+        "FlatContainers.Plane.Dirichlet.Expansion.Pull.ashbaugh_benguria"
+      ]
+    },
+    {
+      "module": "Gpt.FlatDomainOddGeometry",
+      "path": "Gpt/FlatDomainOddGeometry.lean",
+      "sha256": "6F43EF1B760C3D4C187293C7CBBBF46A9402EFB9F81CA7F9B063B613E77D229F",
+      "lines": 152,
+      "imports": [
+        "Gpt.FlatDomainOddContact",
+        "Gpt.FlatDomainOddFixed"
+      ],
+      "queries": [
+        "FlatContainers.Plane.Dirichlet.Odd.third",
+        "FlatContainers.Plane.Dirichlet.Odd.large",
+        "FlatContainers.Plane.Dirichlet.Odd.uniform",
+        "FlatContainers.Plane.Dirichlet.Odd.separation"
+      ]
+    }
+  ]
+}

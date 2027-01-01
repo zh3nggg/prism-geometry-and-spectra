@@ -1,0 +1,112 @@
+{
+  "entry": "Gpt.YangDimensionRate",
+  "toolchain": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "modules": 8,
+  "lines": 835,
+  "queries": [
+    "FlatContainers.Yang.Energy.Best.structure_bound",
+    "FlatContainers.Yang.Energy.Best.strict",
+    "FlatContainers.Yang.Certificate.finite_quadratic",
+    "FlatContainers.Yang.Certificate.sharp_prefix",
+    "FlatContainers.Yang.Certificate.fast_lower",
+    "FlatContainers.Yang.Certificate.fast_upper"
+  ],
+  "sources": [
+    {
+      "module": "Gpt.YangDimensionVariation",
+      "path": "Gpt/YangDimensionVariation.lean",
+      "sha256": "F80FBC8A2FE53ED547F67AC2A0B4246B7DFA4E9D9875F1695AFFEFD258875847",
+      "lines": 88,
+      "imports": [
+        "Gpt.YangDimensionIsolated"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionSteep",
+      "path": "Gpt/YangDimensionSteep.lean",
+      "sha256": "288FAD7A70DA67D0794114430C6ED08732A463BE2E80A09FBA5D30B35F5B70AF",
+      "lines": 137,
+      "imports": [
+        "Gpt.YangDimensionVariation"
+      ],
+      "queries": [
+        "FlatContainers.Yang.Energy.Best.structure_bound",
+        "FlatContainers.Yang.Energy.Best.strict"
+      ]
+    },
+    {
+      "module": "Gpt.YangDimensionCalculus",
+      "path": "Gpt/YangDimensionCalculus.lean",
+      "sha256": "1300D87558A5D15353E3EEF8011EA5F1406D4ADE8D0DE2D93BF92F88D3250D15",
+      "lines": 99,
+      "imports": [
+        "Gpt.YangDimensionShift",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionSymmetric",
+      "path": "Gpt/YangDimensionSymmetric.lean",
+      "sha256": "F7D7EC6392D17209CCD1BBD9C8C2E17C81DC498DE4EFCF6E406BB94382DBF3F4",
+      "lines": 127,
+      "imports": [
+        "Gpt.YangDimensionCalculus"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionContinue",
+      "path": "Gpt/YangDimensionContinue.lean",
+      "sha256": "B7A8C99C9FC4787B37EA6454023FD2B8455ACAA1DD42037384F4FDF5213FD479",
+      "lines": 97,
+      "imports": [
+        "Gpt.YangDimensionDrive",
+        "Gpt.YangDimensionLower",
+        "Gpt.YangDimensionCalculus"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionQuadratic",
+      "path": "Gpt/YangDimensionQuadratic.lean",
+      "sha256": "086068F73A82F6F9F249627D041066CA20D84C15CE7CBEF3C1215FD5212DFBC0",
+      "lines": 95,
+      "imports": [
+        "Gpt.YangDimensionContinue"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionSharp",
+      "path": "Gpt/YangDimensionSharp.lean",
+      "sha256": "7321C57172DCE38E1F5C1FA40AA3768DC71B3F6372CBDE51B092B437D9A2A240",
+      "lines": 114,
+      "imports": [
+        "Gpt.YangDimensionSteep",
+        "Gpt.YangDimensionSymmetric",
+        "Gpt.YangDimensionQuadratic"
+      ],
+      "queries": []
+    },
+    {
+      "module": "Gpt.YangDimensionRate",
+      "path": "Gpt/YangDimensionRate.lean",
+      "sha256": "7C30C1A152788C60A0F97910A82BC3B3E3BFFCE37F683B879557B39F185F0A48",
+      "lines": 78,
+      "imports": [
+        "Gpt.YangDimensionSharp",
+        "Gpt.YangDimensionFinite"
+      ],
+      "queries": [
+        "FlatContainers.Yang.Certificate.finite_quadratic",
+        "FlatContainers.Yang.Certificate.sharp_prefix",
+        "FlatContainers.Yang.Certificate.fast_lower",
+        "FlatContainers.Yang.Certificate.fast_upper"
+      ]
+    }
+  ]
+}
