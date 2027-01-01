@@ -12,6 +12,10 @@ This guide sets out research questions.
 
 When do flat surfaces and the plane have the same low spectral data for optimisation?
 
+[When Dirichlet spectra on a flat cylinder become planar](flat-domains/cylinders.md)
+
+One planar set controls the first dn levels for every rank d and twist. For a weak minimizer, a cut preserves all the untested levels as well.
+
 [Finite Dirichlet spectral vectors on flat manifolds and in Euclidean cubes](flat-domains/flat-containers.md)
 
 A thin tendril can take a set of fixed volume arbitrarily far from its centre. How much space does one actually need to match its first k eigenvalues? A common cutoff treats all the trial spaces at once. The result gives quantitative replacements in cubes and a comparison with complete flat quotients.

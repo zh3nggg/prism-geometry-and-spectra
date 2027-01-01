@@ -53,7 +53,9 @@ function source(path, range=null){
 const pin=formal?JSON.parse(input('lean/lake-manifest.json')).packages.find(p=>p.name==='mathlib').rev:null
 if(formal)assert.match(pin,/^[\da-f]{40}$/)
 const version=formal?input('lean/lean-toolchain').trim().split(':v').at(-1):''
-const base='lean/'+namespace
+const roots=config.namespaces||[namespace]
+assert(!formal||roots.every(ns=>/^[A-Z][A-Za-z]+$/.test(ns)))
+const base='lean'
 assert.equal(existsSync('lean'),formal)
 const files={}
 // Retain newlines while skipping nested block comments, line comments and strings.
@@ -74,7 +76,7 @@ function strip(src){
   return out
 }
 const modulePath=k=>'lean/'+k.replaceAll('.','/')+'.lean'
-if(formal)for(const relative of readdirSync(base,{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(s=>s.endsWith('.lean')).sort()){
+if(formal)for(const namespace of roots)for(const relative of readdirSync(base+'/'+namespace,{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(s=>s.endsWith('.lean')).sort()){
   const key=namespace+'.'+relative.slice(0,-5).replaceAll('/','.')
   const name=modulePath(key)
   const src=strip(input(name))
@@ -140,7 +142,7 @@ for(const [key,value] of Object.entries({
   ICON:asset('symbol.svg'), SOURCE:repo+'/tree/'+sha, REV:sha.slice(0,8),
   SUBTITLE:formal?' <span>&amp; Lean dependencies</span>':'',
   TOOLCHAIN:formal?'<span class="dot">·</span>Lean '+version:'',
-  FILEVIEW:formal?'<p>The file view covers every implementation module under <a href="'+repo+'/tree/'+sha+'/'+base+'">'+base+'</a> and each directly imported mathlib entry. The count excludes the umbrella import, axiom checks and library internals. Unnamed modules are counted separately.</p>':'<p>The public proofs in this edition are written arguments. No Lean certificate is claimed.</p>',
+  FILEVIEW:formal?'<p>The file view covers every implementation module in the Prism and Gpt libraries under <a href="'+repo+'/tree/'+sha+'/'+base+'">'+base+'</a> and each directly imported mathlib entry. The count excludes the umbrella import, axiom checks and library internals. Unnamed modules are counted separately.</p>':'<p>The public proofs in this edition are written arguments. No Lean certificate is claimed.</p>',
   LICENCE:repo+'/blob/'+sha+'/LICENSE',INDEX:ix,'SCRIPT-HASH':hash
 }))html=html.replaceAll('<!--'+key+'-->',()=>value)
 html=html.replace('/*DATA*/',()=>data).replace('/*STYLE*/',()=>style).replace('/*APP*/',()=>app)

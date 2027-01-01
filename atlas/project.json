@@ -2,7 +2,11 @@
   "name": "PRISM",
   "slug": "prism-geometry-and-spectra",
   "field": "Geometry and spectra",
-  "start": "containers",
+  "start": "cylinders",
   "namespace": "Prism",
-  "firstFile": "Prism.ContainerProof"
+  "firstFile": "Gpt.FlatDomainRiseCap",
+  "namespaces": [
+    "Prism",
+    "Gpt"
+  ]
 }

@@ -127,6 +127,86 @@
       "file": "Prism.ContainerProof",
       "lean": "lean/Prism/ContainerProof.lean:405-417",
       "owner": "gpt"
+    },
+    {
+      "id": "cylinders",
+      "label": "All twists on a cylinder",
+      "grade": "L",
+      "note": "If the squared circumference is at least 21 V n, one open planar replacement of area V controls every level j ≤ dn at every ambient twist of rank d. A smaller explicit threshold includes the endpoint. Weak minimizers retain their whole profile, even outside the tests.",
+      "ref": "projects/flat-domains/cylinders.md:54-83",
+      "owner": "gpt",
+      "file": "Gpt.FlatDomainRiseCap",
+      "lean": "lean/Gpt/FlatDomainRiseCap.lean:258",
+      "extras": [
+        "Gpt.FlatDomainCylCore",
+        "Gpt.FlatDomainFoldEquality"
+      ]
+    },
+    {
+      "id": "window",
+      "label": "Closed energy windows",
+      "grade": "L",
+      "note": "Take E ≥ 18 and P² ≥ DV⌈E/12⌉. One equal-area planar set in a square of squared side DV⌊E/12⌋ preserves or improves every tested value Vλ ≤ E, across all finite ranks and unitary twists.",
+      "ref": "projects/flat-domains/cylinders.md:91-108",
+      "owner": "gpt",
+      "file": "Gpt.FlatDomainTightQuota",
+      "lean": "lean/Gpt/FlatDomainTightQuota.lean:284",
+      "extras": [
+        "Gpt.FlatDomainTightAttain",
+        "Gpt.FlatDomainFoldFront"
+      ]
+    },
+    {
+      "id": "price",
+      "label": "Capping the last level",
+      "grade": "L",
+      "note": "A shifted Riesz comparison and two rectangle tests cap the last scaled planar level by 12⌊21n/5⌋ without increasing the prefix. This removes the energy cutoff.",
+      "ref": "projects/flat-domains/cylinders.md:362-443",
+      "owner": "gpt",
+      "file": "Gpt.FlatDomainRiseCompare",
+      "lean": "lean/Gpt/FlatDomainRiseCompare.lean:15",
+      "extras": [
+        "Gpt.FlatDomainRisePrices",
+        "Gpt.FlatDomainRiseCap"
+      ]
+    },
+    {
+      "id": "strips",
+      "label": "Mass near a cut",
+      "grade": "L",
+      "note": "A common cut guarantees simultaneous relative gain of at least one tenth of the mass fraction in a lightest strip, under the stated width condition. This bounds the strip mass for near minimizers.",
+      "ref": "projects/flat-domains/cylinders.md:465-519",
+      "owner": "gpt",
+      "file": "Gpt.FlatDomainParetoUnrestricted",
+      "lean": "lean/Gpt/FlatDomainParetoUnrestricted.lean:146",
+      "extras": [
+        "Gpt.FlatDomainParetoDeficit",
+        "Gpt.FlatDomainParetoWindow"
+      ]
+    },
+    {
+      "id": "front",
+      "label": "Tests on a weak minimizer",
+      "grade": "P",
+      "note": "An arbitrary nonempty family of tests at effective index ≤ n selects the very same weakly minimal domains as its untwisted scalar indices. At the comparison endpoint there is still an empty strip of positive width.",
+      "ref": "projects/flat-domains/cylinders.md:85-89",
+      "owner": "gpt",
+      "file": "Gpt.FlatDomainRiseCap",
+      "lean": "lean/Gpt/FlatDomainRiseCap.lean:258",
+      "extras": [
+        "Gpt.FlatDomainParetoObjectives"
+      ],
+      "also": "projects/flat-domains/cylinders.md:539-568"
+    },
+    {
+      "id": "single-index",
+      "label": "One effective index",
+      "grade": "L",
+      "note": "For one test of effective index n, P² ≥ 10 V n suffices to identify the infimum and transfer attainment. One competitor can approach the optimum simultaneously for all twists at this effective index.",
+      "ref": "projects/flat-domains/cylinders.md:571-597",
+      "owner": "gpt",
+      "file": "Gpt.FlatDomainTightBest",
+      "lean": "lean/Gpt/FlatDomainTightBest.lean:237"
     }
   ],
   "edges": [
@@ -248,6 +328,76 @@
       "method",
       "The profile theorem formalises the final implication given geometric inputs.",
       "projects/flat-domains/flat-containers.md:468-472"
+    ],
+    [
+      "containers",
+      "cylinders",
+      "method",
+      "The common-cut construction extends from one ambient bundle to a simultaneous comparison over all holonomies.",
+      "projects/flat-domains/cylinders.md:109-117"
+    ],
+    [
+      "slices",
+      "window",
+      "method",
+      "An equal-mass cut limits the derivative cost on every initial trial space.",
+      "projects/flat-domains/cylinders.md:194-225"
+    ],
+    [
+      "ratio",
+      "price",
+      "method",
+      "Sharpening the comparison with an earlier spectral mean lowers the energy cap.",
+      "projects/flat-domains/cylinders.md:362-378"
+    ],
+    [
+      "window",
+      "cylinders",
+      "proof",
+      "A closed energy comparison treats the controlled prefix of the cylindrical spectrum.",
+      "projects/flat-domains/cylinders.md:431-451"
+    ],
+    [
+      "price",
+      "cylinders",
+      "proof",
+      "A finite cap lets one use the window estimate without assuming a spectral bound on the input.",
+      "projects/flat-domains/cylinders.md:431-451"
+    ],
+    [
+      "window",
+      "single-index",
+      "proof",
+      "Compare at the planar infimum and use the exact integer thresholds.",
+      "projects/flat-domains/cylinders.md:571-583"
+    ],
+    [
+      "cylinders",
+      "front",
+      "proof",
+      "Equality of full profile sets transfers a finite test of weak minimality back to actual domains.",
+      "projects/flat-domains/cylinders.md:85-89"
+    ],
+    [
+      "slices",
+      "strips",
+      "method",
+      "Keep track of how much mass the common cut removes to obtain a relative estimate.",
+      "projects/flat-domains/cylinders.md:465-492"
+    ],
+    [
+      "strips",
+      "front",
+      "method",
+      "Sharpening the cut estimate yields the positive empty strip at the endpoint in the paper.",
+      "projects/flat-domains/cylinders.md:539-568"
+    ],
+    [
+      "objectives",
+      "strips",
+      "idea",
+      "Minimising a positive homogeneous objective suggests measuring a relative deficit.",
+      "projects/flat-domains/cylinders.md:495-519"
     ]
   ]
 }

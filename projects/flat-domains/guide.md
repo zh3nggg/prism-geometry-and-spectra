@@ -6,6 +6,20 @@
 
 An open set of finite area has a sequence of Dirichlet eigenvalues, counted with multiplicity. Multiply the first k by the area to remove the scale. Compare the sets of vectors that can be bounded coordinate by coordinate by these spectra.
 
+## [When Dirichlet spectra on a flat cylinder become planar](cylinders.md)
+
+Fix the area first. Can one choose an equal-area replacement before the rank, the ambient unitary twist and the spectral index are known? The cylinder paper gives three ways to set the required circumference.
+
+| Test family | Sufficient condition | What is controlled |
+| --- | --- | --- |
+| First dn levels for every rank d and twist | P² ≥ DV⌊21n/5⌋ | One planar replacement for all probes and full spectra for weak minimizers |
+| Closed energy window E ≥ 18 | P² ≥ DV⌈E/12⌉ | All probes with Vλ ≤ E |
+| One effective index n | P² ≥ 10 V n | Infima and transfer of attainment |
+
+Here P is circumference, V is area, D = (13/3)(1 + 10/(3 sinh²(9/4))) and an index j at rank d has effective index ⌈j/d⌉.
+
+[Main theorem](cylinders.md?plain=1#L54-L83) · [Quantitative gain](cylinders.md?plain=1#L465-L519) · [Lean proof](../../lean/Gpt/FlatDomainRiseCap.lean#L258) · [Verification](../../STATUS.md)
+
 ## [Finite Dirichlet spectral vectors on flat manifolds and in Euclidean cubes](flat-containers.md)
 
 A thin tendril can take a set of fixed volume arbitrarily far from its centre. How much space does one actually need to match its first k eigenvalues? A common cutoff treats all the trial spaces at once. The result gives quantitative replacements in cubes and a comparison with complete flat quotients.

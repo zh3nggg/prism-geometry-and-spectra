@@ -4,6 +4,12 @@
 
 Two questions meet here. What can one recover about periodic trajectories from a spectrum? How does the geometry of a domain constrain the spectrum itself?
 
+**[When Dirichlet spectra on a flat cylinder become planar](projects/flat-domains/cylinders.md)**
+
+On an infinite flat cylinder of circumference P, take an open set of area V. If P² ≥ 21 V n, one equal-area set in a planar square does at least as well at all the first dn Dirichlet levels, for every complex rank d and every ambient unitary twist. The actual bound is smaller and includes its endpoint.
+
+Pick any nonempty family of those tests. If no competitor lowers them all strictly, the cylinder can be opened along a missing fibre. This [preserves **every** level](lean/Gpt/FlatDomainRiseCap.lean#L258), including higher levels and twists that were never tested. The paper separates this statement from the comparison for arbitrary input sets.
+
 **[Finite Dirichlet spectral vectors on flat manifolds and in Euclidean cubes](projects/flat-domains/flat-containers.md)**
 
 For any open set of volume V in Euclidean space, a single replacement of the same volume fits into a cube and has no larger eigenvalue at any of the first k indices. In dimension D ≥ 2 the side required is at most a dimensional constant times V^(1/D) n^((D−1)/D), where n = ⌈k/d⌉ for bundle rank d. The same comparison works in both directions on complete flat manifolds with sufficiently large injectivity radius and a flat unitary bundle defined on the entire manifold.
@@ -12,10 +18,10 @@ For any open set of volume V in Euclidean space, a single replacement of the sam
 
 ## Explore the research
 
-<a href="https://zh3nggg.github.io/prism-geometry-and-spectra/#research/containers"><img src="docs/research.svg" width="49%" alt="Open the three-dimensional research map"></a>
-<a href="https://zh3nggg.github.io/prism-geometry-and-spectra/#lean/Prism.ContainerProof"><img src="docs/lean.svg" width="49%" alt="Trace direct Lean imports"></a>
+<a href="https://zh3nggg.github.io/prism-geometry-and-spectra/#research/cylinders"><img src="docs/research.svg" width="49%" alt="Open the three-dimensional research map"></a>
+<a href="https://zh3nggg.github.io/prism-geometry-and-spectra/#lean/Gpt.FlatDomainRiseCap"><img src="docs/lean.svg" width="49%" alt="Trace direct Lean imports"></a>
 
-**[Research map](https://zh3nggg.github.io/prism-geometry-and-spectra/#research/containers)** · **[Lean dependencies](https://zh3nggg.github.io/prism-geometry-and-spectra/#lean/Prism.ContainerProof)** · [Text index](https://zh3nggg.github.io/prism-geometry-and-spectra/#index) · [Offline HTML](https://github.com/zh3nggg/prism-geometry-and-spectra/raw/refs/heads/main/docs/index.html)
+**[Research map](https://zh3nggg.github.io/prism-geometry-and-spectra/#research/cylinders)** · **[Lean dependencies](https://zh3nggg.github.io/prism-geometry-and-spectra/#lean/Gpt.FlatDomainRiseCap)** · [Text index](https://zh3nggg.github.io/prism-geometry-and-spectra/#index) · [Offline HTML](https://github.com/zh3nggg/prism-geometry-and-spectra/raw/refs/heads/main/docs/index.html)
 
 Colour indicates status. Shape identifies recorded AI assistance. Choose a topic to see the argument and its sources. Unnamed points show relationships only. They make no claim to a result or to priority.
 
@@ -31,7 +37,26 @@ Colour indicates status. Shape identifies recorded AI assistance. Choose a topic
 
 ## Results at a glance
 
-The comparisons concern the first k Dirichlet eigenvalues at fixed volume V, counted with multiplicity. For a flat unitary bundle of rank d defined on the whole ambient manifold, put n = ⌈k/d⌉.
+For the cylinder paper, use circumference P, area V and effective index ⌈j/d⌉ for level j at rank d. The constant D = (13/3)(1 + 10/(3 sinh²(9/4))) is less than 5. A weak minimizer admits no simultaneous strict improvement on the chosen nonempty tests. The earlier paper uses dimension D in a separate convention.
+
+### Flat cylinders and the plane
+
+| Topic | Result | Grade and source |
+|---|---|---|
+| All ambient twists | One square replacement works at every rank d and level j ≤ dn. The squared side DV⌊21n/5⌋ is less than 21 V n. At this period threshold, weakly minimal sets retain their full spectra. | **L** · [All ranks](lean/Gpt/FlatDomainRiseCap.lean#L137) · [Slitting](lean/Gpt/FlatDomainFoldRows.lean#L109) |
+| Finite tests | Replacing a family of tests by its untwisted effective indices leaves the actual weakly minimal cylindrical domains unchanged. | **P** · [Corollary 2](projects/flat-domains/cylinders.md?plain=1#L85) |
+| Closed energy windows | For E ≥ 18 and P² ≥ DV⌈E/12⌉, one square of squared side DV⌊E/12⌋ suffices for all levels with Vλ ≤ E. | **L** · [Window](lean/Gpt/FlatDomainTightQuota.lean#L284) |
+| One effective index | For a single test of effective index n, P² ≥ 10 V n suffices for equality of the infima and transfer of attainment. | **L** · [Operators](lean/Gpt/FlatDomainTightBest.lean#L237) |
+| Common improvement | Under the strip-width condition, a shared cut yields simultaneous relative gain of at least m/(10 V), where m is the least area in a strip of the prescribed width. | **L** · [Cut](lean/Gpt/FlatDomainParetoRefine.lean#L140) · [Gain](lean/Gpt/FlatDomainParetoUnrestricted.lean#L146) |
+| Optimising the gain | Even an infinite family reduces to finitely many effective indices for the gain formula. At the comparison endpoint a weak minimizer still has an empty strip of positive width. | **P** · [§6.1](projects/flat-domains/cylinders.md?plain=1#L521) · [§6.2](projects/flat-domains/cylinders.md?plain=1#L539) |
+| Existence and limits | A full-prefix family has weak minimizers. Explicit examples give strict gain on infinitely many tests and an obstruction at small periods. | **P** · [§7.2](projects/flat-domains/cylinders.md?plain=1#L599) · [§7.3](projects/flat-domains/cylinders.md?plain=1#L611) |
+
+### Planar estimates
+
+| Topic | Result | Grade and source |
+|---|---|---|
+| Size of components | For the stated minimality test the sum of the actual component diameters is bounded, irrespective of how far apart the components lie. | **L** · [Diameter](lean/Gpt/FlatDomainSlimMinimal.lean#L212) |
+| Price of the last level | A shifted Riesz estimate and two rectangle comparisons give a cap of 12⌊21n/5⌋ on Vλₙ while keeping every lower level at least as good. | **L** · [Riesz](lean/Gpt/FlatDomainRiseCompare.lean#L15) · [Cap](lean/Gpt/FlatDomainRiseCap.lean#L58) |
 
 ### Spectral geometry
 
@@ -52,7 +77,9 @@ The comparisons concern the first k Dirichlet eigenvalues at fixed volume V, cou
 
 ## Verification
 
-Theorems A and B and Corollaries C and D have complete written proofs, graded P. The Lean supplement checks scalar inequalities, a common-level implication and an abstract comparison of spectral profiles. The analytic estimates and geometric constructions remain outside Lean.
+The cylinder paper gives Lean proofs of Theorems 1, 3 and 4 in the stated variational model. The geometric interpretation of the model, consequences for arbitrary families of tests, the endpoint strip argument and the use of external existence results are discussed separately. See the [claim register](STATUS.md).
+
+In the earlier paper on general flat manifolds, Theorems A and B and Corollaries C and D retain grade P. Its original Lean supplement verifies the listed implications under their stated hypotheses.
 
 | Grade | Meaning |
 |---|---|
@@ -68,10 +95,13 @@ Install [elan](https://github.com/leanprover/elan). The manifest pins mathlib. F
 cd lean
 lake exe cache get
 lake build Prism:elabArts
-lake env lean -j2 Check.lean
+lake env lean -j2 -DwarningAsError=true CheckCylinders.lean
+lake env lean -j2 -DwarningAsError=true Check.lean
 ```
 
-Lean 4.37.1 and the pinned mathlib revision are recorded in the source tree. The check file queries all 25 public theorems. Section 8 of the paper states the analytic hypotheses that remain external. In the formal profiles the entry at zero repeats the first entry.
+Lean 4.37.1 and the Mathlib revision are pinned in the source tree. `CheckCylinders.lean` checks 452 names in the 174-module proof, including shared lemmas. `Check.lean` checks 25 theorems from the earlier supplement. A [SHA-256 inventory](lean/CYLINDERS.sha256) identifies the implementation sources as compiled. From the `lean` directory, `sha256sum -c CYLINDERS.sha256` checks their bytes.
+
+The [cylinder paper, §8](projects/flat-domains/cylinders.md#8-formal-scope-and-reproducibility) explains the formal scope. In the earlier supplement, index zero repeats the first entry. The analytic hypotheses that remain external to that supplement are stated in [the earlier paper](projects/flat-domains/flat-containers.md).
 
 ## How this was made
 

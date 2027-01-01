@@ -17,7 +17,8 @@ export function research({source,files,config,entries}){
     assert(tag)
     if(grade==='L')assert(file)
     const links=[['Read the argument',citation(ref)]]
-    if(point.lean)links.push(['Lean statement',citation(point.lean)])
+    if(point.also)links.push(['Endpoint argument',citation(point.also)])
+    if(point.lean)links.push([grade==='L'?'Lean statement':'Lean input',citation(point.lean)])
     if(point.paper){
       assert(/^https:\/\/(?:arxiv\.org|doi\.org|hexagonmath\.org|github\.com)\//.test(point.paper))
       links.push(['Earlier work',point.paper])
