@@ -8,6 +8,8 @@ For any open set of volume V in Euclidean space, a single replacement of the sam
 
 [Original paper](https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md) · [Claim register](https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/STATUS.md) · [Research commit](https://github.com/zh3nggg/prism-geometry-and-spectra/commit/4a03644c3ca5d579db8565cd3485ba06c0c691a8)
 
+The repository and the source revision were verified publicly accessible by 2027-01-01 00:48:38 UTC. GitHub published [v0.1.0](https://github.com/zh3nggg/prism-geometry-and-spectra/releases/tag/v0.1.0) on 2027-01-01 00:49:43 UTC.
+
 ## Verifying a revision
 
 The paper, claim register and any checked sources belong to the same Git tree. Use the full commit identifier for citations. The navigation and diagrams can change independently. A commit timestamp alone is not a public release date. No priority claim is based on private drafts or unnamed points.
