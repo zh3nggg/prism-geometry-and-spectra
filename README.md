@@ -8,7 +8,7 @@ Two questions meet here. What can one recover about periodic trajectories from a
 
 For any open set of volume V in Euclidean space, a single replacement of the same volume fits into a cube and has no larger eigenvalue at any of the first k indices. In dimension D ≥ 2 the side required is at most a dimensional constant times V^(1/D) n^((D−1)/D), where n = ⌈k/d⌉ for bundle rank d. The same comparison works in both directions on complete flat manifolds with sufficiently large injectivity radius and a flat unitary bundle defined on the entire manifold.
 
-[Project directory](projects/README.md) · [Claims and grades](STATUS.md) · [Publication record](HISTORY.md) · [Corrections](CORRECTIONS.md)
+[Results at a glance](#results-at-a-glance) · [Project directory](projects/README.md) · [Claims and grades](STATUS.md) · [Publication record](HISTORY.md) · [Corrections](CORRECTIONS.md)
 
 ## Explore the research
 
@@ -28,6 +28,27 @@ Colour indicates status. Shape identifies recorded AI assistance. Choose a topic
 | **[Periodic orbits and common contacts](projects/periodic-orbits/guide.md)** | How many periodic orbits can pass through the same contact? |
 | **[Convex interpolation](projects/convex-interpolation/guide.md)** | What degree is needed to realise finite support data? |
 | **[Counting modes](projects/mode-counts/guide.md)** | Which modes decide a uniform spectral inequality? |
+
+## Results at a glance
+
+The comparisons concern the first k Dirichlet eigenvalues at fixed volume V, counted with multiplicity. For a flat unitary bundle of rank d defined on the whole ambient manifold, put n = ⌈k/d⌉.
+
+### Spectral geometry
+
+| Topic | Result | Grade and source |
+|---|---|---|
+| Euclidean cubes and flat manifolds | One equal-volume replacement fits in a cube and improves or preserves all k entries. Under the injectivity radius bound the same spectral upper set occurs on a complete flat manifold. | **P** · [Theorem A](projects/flat-domains/flat-containers.md?plain=1#L31-L42) |
+| Explicit surface bounds | For the cylinder, Möbius band, torus and Klein bottle, the unrestricted comparison holds for r²/V ≥ 375n/8 with square side √(375Vn/8). Here r is the period scale in the surface table. | **P** · [Theorem B](projects/flat-domains/flat-containers.md?plain=1#L44-L65) |
+| Shape optimisation | Under the unrestricted comparison, every coordinatewise nondecreasing objective has the same open infimum in the three models. Quasi-open domains give the closure of the open upper set. | **P** · [Corollary C](projects/flat-domains/flat-containers.md?plain=1#L67-L75) |
+| Size of minimising pieces | A weakly minimal scalar Euclidean domain admits a bound on the sum of diameters. In the quasi-open case the partition preserves the entire Dirichlet spectrum. | **P** · [Corollary D](projects/flat-domains/flat-containers.md?plain=1#L77-L81) |
+
+### Lean results with explicit hypotheses
+
+| Topic | Result | Grade and source |
+|---|---|---|
+| Common cut | The scalar trial and layer hypotheses give one level that strictly improves every entry of the family. | **L** · [Common level](lean/Prism/ContainerProof.lean#L213-L219) |
+| Eigenvalue ratios | The scalar comparison at the threshold implies j λₙ ≤ 3n λⱼ for 1 ≤ j ≤ n. | **L** · [Ratio](lean/Prism/ContainerProof.lean#L288-L290) |
+| Upper sets | The spectral profile and chart hypotheses imply equality of the three upper sets. | **L** · [Comparison](lean/Prism/ContainerProof.lean#L405-L417) |
 
 ## Verification
 
