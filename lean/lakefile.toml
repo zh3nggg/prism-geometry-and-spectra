@@ -11,3 +11,8 @@ name = "Prism"
 # This library uses legacy imports of Mathlib. Avoid repeating the module-system
 # advisory in every transitive build trace. Lean proof checks are unchanged.
 allowNonModules = true
+
+[[lean_lib]]
+name = "Gpt"
+globs = ["Gpt.+"]
+allowNonModules = true

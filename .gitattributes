@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Preserve the byte sequences of the independently compiled Lean sources.
+lean/Gpt/*.lean -text diff
