@@ -16,6 +16,8 @@ The repository and the source revision were verified publicly accessible by 2027
 
 This revision fixes the paper, the 174 implementation modules and the axiom driver. The earlier paper retains its original proof grades.
 
+The source revision was confirmed public via GitHub by 2027-01-01 08:55:22 UTC. The [online research and proof maps](https://zh3nggg.github.io/prism-geometry-and-spectra/#research/cylinders) were verified by 2027-01-01 08:56:06 UTC. GitHub published [v0.2.0](https://github.com/zh3nggg/prism-geometry-and-spectra/releases/tag/v0.2.0) on 2027-01-01 08:56:21 UTC.
+
 ## Verifying a revision
 
 The paper, claim register and any checked sources belong to the same Git tree. Use the full commit identifier for citations. The navigation and diagrams can change independently. A commit timestamp alone is not a public release date. No priority claim is based on private drafts or unnamed points.
