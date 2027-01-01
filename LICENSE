@@ -1,0 +1,5 @@
+Copyright 2027 zh3nggg
+
+Source code in lean/ (when present), atlas/ and scripts embedded in docs/ is licensed under the Apache License, Version 2.0. See LICENSE-CODE.
+Text and figures are licensed under Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/.
+The interactive map adapts the TROIKA viewer by zh3nggg, copyright 2026, https://github.com/zh3nggg/troika-three-body/tree/cfcbfc01a87ddf8145a1246273801541d2efa609/atlas. The software is adapted for PRISM and the maps and supporting text are new.

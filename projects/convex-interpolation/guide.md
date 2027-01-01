@@ -1,6 +1,6 @@
 # Convex interpolation
 
-[PRISM](../../README.md) · [Research index](../../STATUS.md) · [FORGE](https://github.com/zh3nggg/FORGE) · Geometry and spectra
+[PRISM](../../README.md) · [Project directory](../README.md) · [Claims and grades](../../STATUS.md) · [Publication record](../../HISTORY.md)
 
 **What degree is needed to realise finite support data?**
 
@@ -18,6 +18,6 @@ Extract the weighted orthogonality identities used in the argument so that they 
 
 State the normalisation of each normal and the regularity of the resulting level set. For lower bounds record the range of the geometric parameters as well as equality cases.
 
-## Related work
+## Related questions
 
 [Application to periodic contacts](../periodic-orbits/guide.md)

@@ -1,6 +1,6 @@
 # Area spectra and inverse problems
 
-[PRISM](../../README.md) · [Research index](../../STATUS.md) · [FORGE](https://github.com/zh3nggg/FORGE) · Geometry and spectra
+[PRISM](../../README.md) · [Project directory](../README.md) · [Claims and grades](../../STATUS.md) · [Publication record](../../HISTORY.md)
 
 **Which orbit data can be heard in a spectrum?**
 
@@ -18,6 +18,6 @@ Separate the smooth, positive-curvature case from low regularity. Distinguish ex
 
 The construction must be specified directly from the geometry. A result for an auxiliary operator does not automatically apply to the ordinary Laplacian on the table.
 
-## Related work
+## Related questions
 
 [Spectral comparisons on flat surfaces](../flat-domains/guide.md) · [Period, contact and winding](../periodic-orbits/guide.md)

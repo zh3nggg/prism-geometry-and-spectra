@@ -1,6 +1,6 @@
 # Periodic orbits and common contacts
 
-[PRISM](../../README.md) · [Research index](../../STATUS.md) · [FORGE](https://github.com/zh3nggg/FORGE) · Geometry and spectra
+[PRISM](../../README.md) · [Project directory](../README.md) · [Claims and grades](../../STATUS.md) · [Publication record](../../HISTORY.md)
 
 **How many periodic orbits can pass through the same contact?**
 
@@ -18,6 +18,6 @@ Keep the four-dimensional period-four question separate from the planar period-s
 
 For a construction, check the cyclic order, the supporting inequalities, the reflection law and minimal period. Existence for a finite set of contacts and existence for a continuum of orbits require separate arguments.
 
-## Related work
+## Related questions
 
 [Convex realisation of contact data](../convex-interpolation/guide.md)

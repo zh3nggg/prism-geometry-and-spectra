@@ -1,6 +1,6 @@
 # Counting modes
 
-[PRISM](../../README.md) · [Research index](../../STATUS.md) · [FORGE](https://github.com/zh3nggg/FORGE) · Geometry and spectra
+[PRISM](../../README.md) · [Project directory](../README.md) · [Claims and grades](../../STATUS.md) · [Publication record](../../HISTORY.md)
 
 **Which modes decide a uniform spectral inequality?**
 
@@ -18,6 +18,6 @@ Study the transition between valid and invalid aspect ratios. To determine a bes
 
 An energy cut-off used for computation needs a uniform tail estimate. Check multiplicities, boundary modes and equality at thresholds before drawing a conclusion for all energies.
 
-## Related work
+## Related questions
 
 [Comparisons beyond separated domains](../flat-domains/guide.md)

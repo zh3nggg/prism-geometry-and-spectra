@@ -1,0 +1,13 @@
+name = "Prism"
+defaultTargets = ["Prism"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Prism"
+# This library uses legacy imports of Mathlib. Avoid repeating the module-system
+# advisory in every transitive build trace. Lean proof checks are unchanged.
+allowNonModules = true
