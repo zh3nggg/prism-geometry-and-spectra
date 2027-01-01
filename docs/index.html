@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Explore the mathematical arguments, open questions and evidence in PRISM.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pXWgy1IV5jYmzNW8MLarcF+fonn0OTr3Pq13qZV0BCo='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Research map · PRISM</title>
+<style>/* Repository shell. All controls, fonts and data work offline. */
+:root{color-scheme:light;--green:#006757;--deep:#06483e;--text:#142f3c;--rule:#d8e2e0;--muted:#506975;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:#f3f6f5;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8bb3ad}
+a:hover{text-decoration-color:currentColor}button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #ca7829;outline-offset:3px}
+.skip{position:absolute;top:-100px;left:2%;padding:12px;background:white;z-index:5}.skip:focus{top:0}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.page{width:min(1580px,94%);margin:0 auto}
+.mast,.brand,nav,.version,.row,.links,.act,.section-head,footer{display:flex;align-items:center;gap:12px}
+.mast{padding:14px 0;gap:24px}.brand{font:bold 23px/1.2 Georgia,serif;letter-spacing:3.5px;text-decoration:none;color:#112f3a;gap:9px}
+.mast h1{font-size:17px;font-weight:580;letter-spacing:-.3px;line-height:1.35;padding:0 0 0 22px;margin:0;border-left:1px solid #c6d9d4}
+.mast h1 span{font-weight:450;color:#475f6d}
+nav{margin-left:auto;gap:22px;font-size:13px;font-weight:560}
+nav a,.version a,.help3 a{text-decoration:none}nav a:hover,.version a:hover,.help3 a:hover{text-decoration:underline}
+.repo{background:#e5f3ee;padding:7px 12px;border-radius:7px}.version{justify-content:space-between;font:12px/1.7 var(--mono);color:var(--muted);padding:11px 1px}
+.version span:first-child{font:600 11px/1.45 "Segoe UI",sans-serif;letter-spacing:1.8px;text-transform:uppercase}
+.dot{padding:0 10px}.cosmos{box-shadow:0 6px 20px #1f484207}
+.links,.row,.act{flex-wrap:wrap;gap:7px}.links a{background:#edf4f2;border-radius:5px;padding:5px 8px;text-decoration:none;font-weight:600}
+.links a:hover,.jump:hover{background:#d5ede6}.jump{color:var(--deep);font-size:13px;border:1px solid #a7c7c1;border-radius:7px;padding:6px 10px;font-weight:600}
+.inspector p{margin:10px 0 15px}.act:empty,.links:empty{display:none}.indexLink{padding:3px 7px;font-size:12px}
+.reading{padding-top:32px;scroll-margin-top:6px}
+.section-head{justify-content:space-between;margin-bottom:16px}.section-head a{font-size:13px}
+h2{font-size:23px;margin:0;letter-spacing:-.6px;line-height:1.3}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+article{border-top:1px solid #c7d7d4;padding-top:15px}article h3{margin:0;font-size:16px;font-weight:620}
+article p{font-size:14px;color:#3c5664;line-height:1.7;margin:8px 0 0}
+details{border-block-start:1px solid #cad9d6}summary{cursor:pointer;padding:14px 0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:10px 30px;padding:4px 0 20px;font-size:13px}
+.grid li{border-left:3px solid #9dbcb8;padding-left:9px;min-width:0;list-style:none;overflow-wrap:anywhere}
+.grid a{font-weight:600}.grid small{font-size:12px;color:#536975;display:block;margin:4px 0}
+.grid a+a{font-weight:400;font-size:12px}.grid p{margin:4px 0;font-size:13px;line-height:1.6}
+footer{padding:27px 0;margin-top:22px;border-top:1px solid var(--rule);font-size:12px;line-height:1.8;color:var(--muted);flex-wrap:wrap}
+footer a:last-child{margin-left:auto}
+@media(max-width:980px){
+ .mast{gap:14px}.mast h1{font-size:15px;padding-left:14px}.mast h1 span{display:block}
+ .notes{grid-template-columns:1fr;gap:20px}.page{width:96%}nav{gap:14px}
+}
+@media(max-width:660px){
+ .page{width:calc(100% - 22px)}.mast{padding:10px 0;flex-wrap:wrap;gap:8px}.mast .brand{font-size:18px;gap:5px;letter-spacing:2px}.brand svg{width:31px;height:31px}
+ .mast h1{order:3;flex:0 0 100%;font-size:16px;padding:0;margin:0;border:0}.mast h1 span{display:inline}
+ nav{gap:10px;font-size:12px}.repo{padding:5px 8px}.version span:first-child{display:none}.version{font-size:11px;justify-content:flex-end;padding:6px 0}
+ .reading{padding:25px 6px 0}.section-head h2{font-size:19px}
+ footer{display:block;padding-inline:5px}footer a:last-child{display:block}
+}
+@media(max-width:385px){.mast nav a:nth-child(2){display:none}.mast h1{font-size:14px}.mast .brand{font-size:16px}}
+.cosmos{--sky:#0e2230;border-radius:16px;background:white;border:1px solid var(--rule);overflow:hidden}.spacebar,.switcher,.locate,.tools3,.cluster,.spacekey,.help3,.stats3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spacebar{padding:10px 14px;gap:14px}.spacebar button,.help3 button{padding:6px 12px;font-size:13px;border-radius:7px;line-height:1.55}.spacebar button:hover,.help3 button:hover{background:#e5f1ed}.switcher{border-radius:8px;background:#edf3f1;padding:3px;gap:2px}.switcher button{font-weight:600}.switcher button[aria-pressed=true]{background:var(--deep);color:#fff}.locate{margin-left:auto;max-width:100%;flex-wrap:nowrap;gap:3px}.locate input{font-size:13px;min-width:0;width:clamp(200px,23vw,370px);border:1px solid #b7cbc4;border-radius:7px;background:#fcfdfc;padding:5px 10px}.locate button{color:var(--green);font-weight:600;white-space:nowrap}.spacebar>[data-cmd=expand]{color:var(--deep);background:#eff6f2}
+.spacegrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26%,385px);border-block:1px solid var(--rule);height:clamp(555px,70vh,900px)}
+.sky{background:radial-gradient(ellipse at 42% 42%,#183745 0,#102a37 49%,var(--sky) 94%);position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;min-width:0;color:#e0f0f3}
+.tools3,.spacekey{justify-content:space-between;padding:11px 19px;font-size:12px;gap:9px}.stats3{font:12px/1.6 "Segoe UI",system-ui,sans-serif;letter-spacing:.6px;color:#c5dbe4}
+.cluster{gap:4px}.cluster button,.edge3{font-size:12px;padding:3px 10px;border-radius:6px;color:#ccdde1}.cluster button:hover,.cluster button[aria-pressed=true]{color:#fff;background:#2c4d5b}.sky button:hover,.sky button:focus-visible{color:#fff}.sky button:focus-visible{outline-color:#fed783}
+#universe{width:100%;height:100%;cursor:grab;min-width:0;min-height:0;touch-action:none;display:block;user-select:none;outline-offset:-3px}
+.spaceops{position:absolute;top:50%;transform:translateY(-50%);right:10px;display:grid;overflow:hidden;border:1px solid #597783;border-radius:8px;background:#0f2735db}.spaceops button{width:32px;height:34px;text-align:center;line-height:1;font-size:19px;color:#d9eef4}.spaceops button+button{border-top:1px solid #4d6873}.spaceops button:hover{background:#2d4d5c}
+.spacekey{border-top:1px solid #31515d;justify-content:flex-start;gap:8px 18px;font-size:12px;font-weight:600}.sep3{width:1px;height:16px;background:#57737f}.edge3{padding:1px 5px;font-weight:400}.edge3:before{content:"";display:inline-block;width:25px;border-top:2px solid #c0d3d9;vertical-align:middle;margin-right:6px}.edge3.method:before{border-top-style:dashed}.edge3.idea:before{border-top-style:dotted}.edge3[aria-pressed=false]{opacity:.47;text-decoration:line-through}
+.inspector{overflow:auto;scrollbar-width:thin;padding:19px 21px;min-width:0;overscroll-behavior:contain}.inspector h2{font-size:23px;letter-spacing:-.3px;overflow-wrap:anywhere;line-height:1.45;margin:12px 0 8px}.inspector .row{justify-content:flex-start;flex-wrap:wrap;gap:7px}.inspector small,.inspector .row button{font-size:12px;color:var(--muted)}.inspector .row button{margin-left:auto;color:var(--green)}.inspector p{color:#385050;font-size:14px;line-height:1.75;overflow-wrap:anywhere}.inspector .links{margin:12px 0}.inspector .links a{font-size:12px}.inspector .act:empty{display:none}.around{margin-top:16px}.around h4{font-size:12px;font-weight:600;margin:0;color:var(--muted);letter-spacing:1px}.around h4 span{margin-left:7px;color:var(--deep);font:13px var(--mono)}.adjacent{display:block;width:100%;padding:10px 0;border-bottom:1px solid var(--rule);text-align:left}.adjacent strong{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}.adjacent>span:not(:empty){display:block;font-size:12.5px;color:#546a68;line-height:1.6;margin-top:3px}.adjacent:hover strong{color:var(--green)}.adjacent .by{font-size:10px;padding:1px 5px}
+.help3,.explain3{font-size:12px;color:var(--muted);padding:9px 15px;line-height:1.7}.help3{padding-bottom:3px}.help3>span{margin-right:auto}.help3 button{color:var(--deep);font-size:12px;padding:3px 7px}.explain3{padding-top:2px;padding-bottom:12px}
+.immersion{overflow:hidden}.cosmos.enlarged{position:fixed;inset:0;z-index:100;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border:0;border-radius:0}.cosmos.enlarged .spacegrid{height:auto;min-height:0}.enlarged .explain3{display:none}
+@media(min-width:1600px){.spacegrid{height:clamp(650px,74vh,995px)}}
+@media(max-width:1020px){.spacegrid{grid-template-columns:minmax(0,1fr) 295px}.spacekey{gap:6px 11px}.inspector{padding:16px}.sep3{display:none}}
+@media(max-width:850px){.spacegrid{display:grid;grid-template-columns:1fr;grid-template-rows:clamp(420px,65vh,700px) auto;height:auto}.spacebar{padding:8px;gap:6px}.spacekey,.tools3{padding:9px 11px}.inspector{overflow:visible}.cosmos.enlarged .spacegrid{grid-template-rows:minmax(0,1fr) minmax(128px,27vh)}.enlarged .inspector{overflow:auto}.locate input{width:28vw}.help3{gap:4px}.enlarged .help3>span{display:none}}
+@media(max-width:585px){.showspace .heading h1{font-size:24px}.showspace nav{gap:8px 15px}.spacebar button{font-size:12px;padding:5px 8px}.spacebar .locate{order:3;flex:1 1 100%;width:100%}.spacebar .locate input{flex:1;width:20px;line-height:1.55}.spacebar>[data-cmd=expand]{margin-left:auto}.spacegrid{grid-template-rows:clamp(410px,59vh,660px) auto}.cluster button{padding:2px 6px;font-size:11px}.stats3{font-size:11px;letter-spacing:0}.spaceops{right:4px}.spaceops button{width:25px;height:29px;font-size:16px}.spacekey{gap:5px 9px;font-size:11px}.edge3{padding:1px 3px;font-size:11px}.edge3:before{width:16px;margin-right:4px}.help3,.explain3{font-size:11px}.spacekey .spaceby:last-of-type{margin-right:8px}.tools3{gap:5px;padding:9px 7px}.explain3,.help3{padding-inline:10px}.inspector h2{font-size:20px}.immersion .spacegrid{grid-template-rows:minmax(0,1fr) 155px}.immersion .locate{display:none}}
+@media print{.sky{print-color-adjust:exact}.cosmos,.cosmos.enlarged{position:static;display:block}.spacegrid{display:block;height:auto}.inspector{max-height:none;overflow:visible}.spacebar,.spaceops,.help3,.tools3 button{display:none}.sky{height:480px;break-inside:avoid}}
+.orbit{min-width:0;min-height:0;position:relative}
+.spacekey{display:grid;grid-template-columns:1fr;padding-block:10px 12px;gap:7px;line-height:1.55;border-top:1px solid #335462;background:#0d2430b0}
+.colourKey,.shapeKey,.provenance{display:flex;align-items:center;gap:4px 13px;flex-wrap:wrap}
+.keytitle{font-weight:500;min-width:65px;color:#a8c0cc}
+.colourKey button{color:#f3f6f7;font-size:12px;line-height:1.6;border-radius:4px;padding:1px 3px}
+.colourKey button:before{display:inline-block;content:"";vertical-align:1px;border-radius:3px;background:var(--state);width:10px;height:10px;margin-right:6px;vertical-align:0}
+.colourKey button:hover{background:#355464}.colourKey button[aria-pressed=false]{opacity:.56;text-decoration:line-through}
+.colourKey small{color:#c6d3db;font-size:11px;font-variant-numeric:tabular-nums;margin-left:2px}
+.provenance{font-size:12px;gap:5px;font-weight:550;display:inline-flex;white-space:nowrap;line-height:1.35}
+.provenance i,.glyph{font-style:normal;font-size:15px;line-height:1.2}
+.inspector .provenance{color:#435a62}.inspector .glyph{display:none}
+.inspector h2{line-height:1.25;margin:14px 0 6px;letter-spacing:-.4px}
+.fidelity{font-size:12px;color:#536c71;margin-bottom:12px;line-height:1.5;overflow-wrap:anywhere}
+.statePill{border-radius:4px;padding:3px 7px;font-size:12px;line-height:1.4;display:inline-block;font-weight:650;white-space:nowrap}
+.statePill.published{color:#085440;background:#d1f6e8}.statePill.review{background:#fff1ce;color:#734009}
+.statePill.working{background:#ddecff;color:#154e8f}.statePill.candidate{background:#f9e3ff;color:#792686}
+.statePill.reference,.statePill.internal{background:#e5edf1;color:#374d5a}
+.kindName{font-size:11px;font-weight:600;color:#556b76;margin-left:7px}
+.adjacent .provenance{font-size:11px;margin-left:4px}.adjacent .provenance i{font-size:12px}.adjacent .statePill{font-size:11px;padding:1px 5px}
+.adjacent strong{line-height:1.3;margin-bottom:5px}.relation+.relation{border-top:1px solid var(--rule)}
+.adjacent{border-bottom:0}.adjacent:hover{background:#f5f9fa}
+.relation .links{margin:0 0 10px}.relation .links a{padding:0;background:transparent;font-weight:550}
+.readout{position:absolute;left:15px;top:3px;padding:5px 10px;max-width:80%;background:#09202ff0;color:#e2fbfc;border-left:3px solid #7ecbb8;overflow-wrap:anywhere;font-size:12px;pointer-events:none;z-index:1}
+.help3 button[aria-pressed=true]{background:#e3f2ee}
+@media(max-width:1110px){
+ .keytitle{min-width:0}.spacekey{padding-inline:13px}.colourKey,.shapeKey{gap:4px 8px}
+ .spacegrid{grid-template-columns:minmax(0,1fr) 298px}
+}
+@media(max-width:850px){
+ .spacegrid{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(450px,63vh,740px) auto}
+ .inspector{padding-inline:20px}.spacekey{gap:7px}.tools3{gap:5px 9px}
+}
+@media(max-width:585px){
+ .shapeKey,.colourKey{gap:5px 8px}.provenance,.colourKey button,.keytitle,.colourKey small{font-size:11px}
+ .colourKey button{padding:0 1px}.keytitle{display:none}.provenance i{font-size:13px}.colourKey button:before{width:8px;height:8px;margin-right:4px}
+ .spacekey{padding:8px 10px;gap:6px}.cluster{gap:2px}.cluster button{padding:3px 5px}.spacebar button{padding-inline:7px}
+ .spacegrid{grid-template-rows:clamp(435px,60svh,650px) auto}.inspector{padding:15px}.inspector p{margin-block:8px}
+ .readout{font-size:11px;left:8px}.spaceops{right:4px}.spaceops button{width:26px;height:31px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .enlarged .spacegrid{grid-template-columns:minmax(0,1fr) 235px;grid-template-rows:minmax(0,1fr)}
+ .cosmos.enlarged .help3{display:none}.enlarged .spacekey{gap:4px;padding:5px}
+}
+
+.colourKey button:disabled,.colourKey button:disabled[aria-pressed=false]{opacity:.76;text-decoration:none;cursor:default}
+.inspector .around .adjacent strong{font-weight:620}.tools3,.shapeKey,.colourKey{row-gap:5px}
+@media(min-width:1050px){.spacekey .keytitle{min-width:49px}.spacekey .colourKey{column-gap:11px}}
+
+.edge3.context:before{border:none;height:2px;background:repeating-linear-gradient(90deg,#d4bddb 0 7px, transparent 7px 10px,#d4bddb 10px 12px, transparent 12px 15px)}
+.statePill.internal{color:#7c2d10;background:#ffe4d5}
+@media(min-width:850px){.shapeKey,.colourKey{column-gap:11px}.shapeKey .provenance{font-size:11.5px}}
+@media(max-width:600px){.spacegrid{grid-template-rows:clamp(470px,64svh,700px) auto}.colourKey,.shapeKey{gap:4px 9px}.help3 button{padding:3px 4px}}</style>
+</head>
+<body>
+<a href="#index" class="skip">Skip to text index</a>
+<header><div class="page mast">
+<a href="https://github.com/zh3nggg/prism-geometry-and-spectra" class="brand" aria-label="PRISM repository">
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="46" viewBox="0 0 56 48" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 35 26 3 48 35Z M15 44 36 13 55 44Z"/><path d="M0 26 18 26 49 14M18 26 54 28M18 26 52 39" stroke-width="1.5"/><circle cx="18" cy="26" r="2.8" fill="currentColor"/></svg>PRISM</a>
+<h1>Research map <span>&amp; Lean dependencies</span></h1>
+<nav aria-label="Repository"><a href="#about">Guide</a><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/main/STATUS.md">Claims ↗</a><a href="https://github.com/zh3nggg/prism-geometry-and-spectra" class="repo">GitHub ↗</a></nav>
+</div></header>
+<main class="page">
+<div class="version"><span>Geometry and spectra</span>
+<span><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/tree/4a03644c3ca5d579db8565cd3485ba06c0c691a8">Source 4a03644c ↗</a><span class="dot">·</span>Lean 4.37.1</span></div>
+<section id="viewer" aria-label="Interactive research map">
+<noscript>Turn on JavaScript to rotate the graphs. The complete text index below works without scripts.</noscript>
+</section>
+<section class="reading" id="about">
+<div class="section-head"><h2>Reading the map</h2><a href="#index">Text index ↓</a></div>
+<div class="notes">
+<article><h3>Arrows follow the argument</h3>
+<p>Choose a topic to read its incoming and outgoing connections. Each connection links to the passage behind it. The research view is a selection of proof steps, comparisons and questions. A dash-dot line shows the direction of a recorded connection whose details remain private.</p>
+<p>The file view covers every implementation module under <a href="https://github.com/zh3nggg/prism-geometry-and-spectra/tree/4a03644c3ca5d579db8565cd3485ba06c0c691a8/lean/Prism">lean/Prism</a> and each directly imported mathlib entry. The count excludes the umbrella import, axiom checks and library internals. Unnamed modules are counted separately.</p></article>
+<article><h3>Colour records status</h3>
+<p>Published means a result or argument is public in this repository. A candidate is a question left open in the cited note. Work in progress and review are separate stages when disclosed. Counts refer only to items on this map. Unnamed points make no claim to a result, a date of discovery or priority.</p>
+<p>Grades follow the <a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/main/STATUS.md">claims register</a>. <b>L</b> means Lean verified, <b>P</b> a written argument read by an AI referee, and <b>C</b> an argument conditional on listed inputs. The project has had no external peer review.</p></article>
+<article><h3>Shape records provenance</h3>
+<p>The work is directed by <a href="https://github.com/zh3nggg">zh3nggg</a>. Circles mark GPT assistance, diamonds Claude assistance and triangles public questions. Squares denote earlier work. Hexagons mark external modules. A symbol identifies a recorded contribution and does not imply sole authorship.</p>
+<p>Focus the canvas to use arrow keys, + or −, F to centre and R to reset. Expand opens a larger view. Esc closes it. Use the text index to reach any node directly.</p></article>
+</div>
+</section>
+<section id="index" class="reading">
+<div class="section-head"><h2>Text index</h2><a href="#research">Back to map ↑</a></div>
+<details><summary>Research topics · 15</summary><ul class="grid"><li><a href="#research/bounded">Bounded replacements</a><small>E · Earlier result</small><p>Mazzoleni and Pratelli obtain simultaneous replacements inside a cube for bounded eigenvalue. Their argument also uses a reference domain.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L83-L85">Source ↗</a></li><li><a href="#research/containers">Finite spectral vectors</a><small>P · Written proof</small><p>One cube contains a replacement for all first k entries at once. In dimension D its side grows at most as n^((D−1)/D) at fixed volume. A large enough injectivity radius gives the same upper set on a flat manifold with an ambient rank-d bundle. Here n = ⌈k/d⌉.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L31-L42">Source ↗</a></li><li><a href="#research/cube">Euclidean compression</a><small>P · Written proof</small><p>Successive cuts and rescalings fit a simultaneous replacement inside a cube. The construction also gives strict room at the planar endpoint.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L280-L305">Source ↗</a></li><li><a href="#research/cutoff">Removing the window</a><small>P · Written proof</small><p>A reference-domain argument controls the entire list after improving its low initial segment. The remaining entries already exceed the threshold.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L366-L413">Source ↗</a></li><li><a href="#research/diameter-prior">Diameter and perimeter</a><small>E · Earlier result</small><p>Bucur and Mazzoleni give a diameter bound depending on dimension and the spectral window, with perimeter control.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L87-L89">Source ↗</a></li><li><a href="#research/diameters">Size of the original pieces</a><small>P · Written proof</small><p>For a weakly minimal scalar set, the sum of diameters has the same energy order as the container bound. For quasi-open sets the decomposition preserves the full Dirichlet spectrum, up to sets of zero capacity.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L429-L456">Source ↗</a></li><li><a href="#research/envelope">Abstract profile comparison</a><small>L · Lean verified</small><p>The profile identity assumes the ratio bound, the low-segment comparison, its realisation in the square, chart inclusions and a reference profile. Section 8 specifies the indexing convention.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L468-L472">Source ↗</a></li><li><a href="#research/objectives">Optimisation and closure</a><small>P · Written proof</small><p>Mutual comparison transfers open infima and attainment for monotone objectives. In the quasi-open class the common upper set is closed and lower semicontinuous monotone objectives attain a minimum.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L419-L427">Source ↗</a></li><li><a href="#research/polar">Polar splitting</a><small>P · Written proof</small><p>The deleted interfaces in the partition have zero Sobolev capacity. The Dirichlet forms split without dropping any eigenvalue.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L476-L496">Source ↗</a></li><li><a href="#research/prefixes">Common-level implication</a><small>L · Lean verified</small><p>Assume the scalar layer and trial inequalities, including E ≥ 18. A single level improves every coordinate by a common positive fraction.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L465-L467">Source ↗</a></li><li><a href="#research/profiles">Upper sets</a><small>D · Definition</small><p>A point belongs to the upper set when a competitor has no larger value in any coordinate. Each comparison uses one competitor for the whole vector.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L14-L29">Source ↗</a></li><li><a href="#research/ratio">Scalar ratio implication</a><small>L · Lean verified</small><p>Assume the stated Riesz comparison in scalar form above its threshold. The conclusion bounds j times the later entry by three times n times the earlier one.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L468-L470">Source ↗</a></li><li><a href="#research/slices">One level for all trial spaces</a><small>P · Written proof</small><p>Partition the sections into pieces of equal mass. A common level lets one cutoff control all the initial Rayleigh quotients.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L133-L164">Source ↗</a></li><li><a href="#research/spherical">Opening a flat manifold</a><small>P · Written proof</small><p>Spherical families of sections give control of volume loss in coordinates on the flat manifold. An injectivity radius bound permits the comparison with Euclidean space.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L307-L364">Source ↗</a></li><li><a href="#research/surfaces">Explicit surface constants</a><small>P · Written proof</small><p>For E &gt; 12 the spectral window comparison holds when the squared period parameter divided by area is at least 5E/8. For the entire first k entries use 375⌈k/d⌉/8.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L44-L65">Source ↗</a></li></ul></details><details><summary>Research connections · 17</summary><ul class="grid"><li><a href="#research/profiles">Upper sets</a> → <a href="#research/containers">Finite spectral vectors</a><small>Proof step</small><p>The theorem uses simultaneous domination in every coordinate.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L25-L42">Evidence ↗</a></li><li><a href="#research/bounded">Bounded replacements</a> → <a href="#research/containers">Finite spectral vectors</a><small>Comparison</small><p>An earlier simultaneous bounded replacement motivates the quantitative window and the reference-domain step.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L83-L89">Evidence ↗</a></li><li><a href="#research/diameter-prior">Diameter and perimeter</a> → <a href="#research/diameters">Size of the original pieces</a><small>Comparison</small><p>The sum of component diameters occurs in earlier work. Here the bound is applied to pieces of the original optimiser.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L87-L89">Evidence ↗</a></li><li><a href="#research/slices">One level for all trial spaces</a> → <a href="#research/cube">Euclidean compression</a><small>Proof step</small><p>Apply the common cutoff to parallel planes and repeat in each direction.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L280-L305">Evidence ↗</a></li><li><a href="#research/slices">One level for all trial spaces</a> → <a href="#research/spherical">Opening a flat manifold</a><small>Proof step</small><p>Change to spherical sections and track the available mass.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L311-L354">Evidence ↗</a></li><li><a href="#research/slices">One level for all trial spaces</a> → <a href="#research/surfaces">Explicit surface constants</a><small>Proof step</small><p>The surface section estimate and a common improving level give explicit constants.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L223-L278">Evidence ↗</a></li><li><a href="#research/cube">Euclidean compression</a> → <a href="#research/containers">Finite spectral vectors</a><small>Proof step</small><p>Compress the Euclidean vector after the replacement.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L280-L305">Evidence ↗</a></li><li><a href="#research/spherical">Opening a flat manifold</a> → <a href="#research/containers">Finite spectral vectors</a><small>Proof step</small><p>Cut and open the manifold within the injectivity radius bound.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L356-L364">Evidence ↗</a></li><li><a href="#research/cutoff">Removing the window</a> → <a href="#research/containers">Finite spectral vectors</a><small>Proof step</small><p>Complete the eigenvalue list to remove the energy window.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L411-L413">Evidence ↗</a></li><li><a href="#research/cutoff">Removing the window</a> → <a href="#research/surfaces">Explicit surface constants</a><small>Proof step</small><p>The same completion uses the explicit planar threshold 75n.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L411-L413">Evidence ↗</a></li><li><a href="#research/containers">Finite spectral vectors</a> → <a href="#research/objectives">Optimisation and closure</a><small>Proof step</small><p>Transfer into a bounded cube allows compactness for quasi-open competitors.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L419-L427">Evidence ↗</a></li><li><a href="#research/surfaces">Explicit surface constants</a> → <a href="#research/objectives">Optimisation and closure</a><small>Proof step</small><p>Use the explicit surface comparison for a monotone objective.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L413-L417">Evidence ↗</a></li><li><a href="#research/cube">Euclidean compression</a> → <a href="#research/diameters">Size of the original pieces</a><small>Proof step</small><p>A profitable cut would violate the assumed absence of simultaneous strict improvement.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L429-L445">Evidence ↗</a></li><li><a href="#research/polar">Polar splitting</a> → <a href="#research/diameters">Size of the original pieces</a><small>Proof step</small><p>The splitting step preserves the full spectrum of the quasi-open set.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L476-L496">Evidence ↗</a></li><li><a href="#research/prefixes">Common-level implication</a> → <a href="#research/slices">One level for all trial spaces</a><small>Comparison</small><p>The formal implication isolates the common-level step under scalar hypotheses.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L465-L467">Evidence ↗</a></li><li><a href="#research/ratio">Scalar ratio implication</a> → <a href="#research/cutoff">Removing the window</a><small>Comparison</small><p>The checked scalar rearrangement takes its analytic input as a hypothesis.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L468-L470">Evidence ↗</a></li><li><a href="#research/envelope">Abstract profile comparison</a> → <a href="#research/surfaces">Explicit surface constants</a><small>Comparison</small><p>The profile theorem formalises the final implication given geometric inputs.</p><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L468-L472">Evidence ↗</a></li></ul></details><details><summary>Lean modules and direct library entries · 10</summary><ul class="grid"><li><a href="#lean/Mathlib.Analysis.Complex.ExponentialBounds">Mathlib.Analysis.Complex.ExponentialBounds</a><small>Library entry</small><a href="https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Analysis/Complex/ExponentialBounds.lean">Source ↗</a></li><li><a href="#lean/Mathlib.Analysis.Real.Pi.Bounds">Mathlib.Analysis.Real.Pi.Bounds</a><small>Library entry</small><a href="https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Analysis/Real/Pi/Bounds.lean">Source ↗</a></li><li><a href="#lean/Mathlib.Analysis.SpecialFunctions.Log.Basic">Mathlib.Analysis.SpecialFunctions.Log.Basic</a><small>Library entry</small><a href="https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean">Source ↗</a></li><li><a href="#lean/Mathlib.Data.Finset.Prod">Mathlib.Data.Finset.Prod</a><small>Library entry</small><a href="https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Data/Finset/Prod.lean">Source ↗</a></li><li><a href="#lean/Mathlib.Data.Nat.Sqrt">Mathlib.Data.Nat.Sqrt</a><small>Library entry</small><a href="https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Data/Nat/Sqrt.lean">Source ↗</a></li><li><a href="#lean/Mathlib.Order.Interval.Finset.Nat">Mathlib.Order.Interval.Finset.Nat</a><small>Library entry</small><a href="https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Order/Interval/Finset/Nat.lean">Source ↗</a></li><li><a href="#lean/Mathlib.Tactic.FieldSimp">Mathlib.Tactic.FieldSimp</a><small>Library entry</small><a href="https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Tactic/FieldSimp.lean">Source ↗</a></li><li><a href="#lean/Mathlib.Tactic.IntervalCases">Mathlib.Tactic.IntervalCases</a><small>Library entry</small><a href="https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Tactic/IntervalCases.lean">Source ↗</a></li><li><a href="#lean/Mathlib.Tactic.Linarith">Mathlib.Tactic.Linarith</a><small>Library entry</small><a href="https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Tactic/Linarith.lean">Source ↗</a></li><li><a href="#lean/Prism.ContainerProof">Prism.ContainerProof</a><small>Imports Mathlib.Analysis.Complex.ExponentialBounds, Mathlib.Analysis.Real.Pi.Bounds, Mathlib.Analysis.SpecialFunctions.Log.Basic, Mathlib.Data.Nat.Sqrt, Mathlib.Order.Interval.Finset.Nat, Mathlib.Data.Finset.Prod, Mathlib.Tactic.Linarith, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.IntervalCases</small><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/lean/Prism/ContainerProof.lean">Source ↗</a></li></ul></details><details><summary>Unnamed topics · 16</summary><ul class="grid"><li><a href="#research/R01">R01</a><small>Unreleased</small></li><li><a href="#research/R02">R02</a><small>Unreleased</small></li><li><a href="#research/R03">R03</a><small>Under review</small></li><li><a href="#research/R04">R04</a><small>Unreleased</small></li><li><a href="#research/R05">R05</a><small>Unreleased</small></li><li><a href="#research/R06">R06</a><small>Unreleased</small></li><li><a href="#research/R07">R07</a><small>Unreleased</small></li><li><a href="#research/R08">R08</a><small>Unreleased</small></li><li><a href="#research/R09">R09</a><small>Unreleased</small></li><li><a href="#research/R10">R10</a><small>Unreleased</small></li><li><a href="#research/R11">R11</a><small>Unreleased</small></li><li><a href="#research/R12">R12</a><small>Unreleased</small></li><li><a href="#research/R13">R13</a><small>Unreleased</small></li><li><a href="#research/R14">R14</a><small>Unreleased</small></li><li><a href="#research/R15">R15</a><small>Unreleased</small></li><li><a href="#research/R16">R16</a><small>Unreleased</small></li></ul></details><details><summary>Unnamed modules · 76</summary><ul class="grid"><li><a href="#lean/M001">M001</a><small>M013, M006</small></li><li><a href="#lean/M002">M002</a><small>M008</small></li><li><a href="#lean/M003">M003</a><small>M012</small></li><li><a href="#lean/M004">M004</a><small>M003, M002</small></li><li><a href="#lean/M005">M005</a><small>M004, M006</small></li><li><a href="#lean/M006">M006</a><small>M002</small></li><li><a href="#lean/M007">M007</a><small>M008</small></li><li><a href="#lean/M008">M008</a><small>M016</small></li><li><a href="#lean/M009">M009</a><small>M014</small></li><li><a href="#lean/M010">M010</a><small>M005</small></li><li><a href="#lean/M011">M011</a><small>M009</small></li><li><a href="#lean/M012">M012</a><small>M007</small></li><li><a href="#lean/M013">M013</a><small>M011</small></li><li><a href="#lean/M014">M014</a><small>M008</small></li><li><a href="#lean/M015">M015</a><small></small></li><li><a href="#lean/M016">M016</a><small>M015</small></li><li><a href="#lean/M017">M017</a><small>M018</small></li><li><a href="#lean/M018">M018</a><small>M032</small></li><li><a href="#lean/M019">M019</a><small>M020</small></li><li><a href="#lean/M020">M020</a><small>M027</small></li><li><a href="#lean/M021">M021</a><small>M031</small></li><li><a href="#lean/M022">M022</a><small>M027</small></li><li><a href="#lean/M023">M023</a><small>M031</small></li><li><a href="#lean/M024">M024</a><small>M033, M029</small></li><li><a href="#lean/M025">M025</a><small>M032</small></li><li><a href="#lean/M026">M026</a><small>M031</small></li><li><a href="#lean/M027">M027</a><small>M036</small></li><li><a href="#lean/M028">M028</a><small></small></li><li><a href="#lean/M029">M029</a><small>M025</small></li><li><a href="#lean/M030">M030</a><small>M025</small></li><li><a href="#lean/M031">M031</a><small>M024</small></li><li><a href="#lean/M032">M032</a><small>M028</small></li><li><a href="#lean/M033">M033</a><small>M038, M017, M030</small></li><li><a href="#lean/M034">M034</a><small>M032</small></li><li><a href="#lean/M035">M035</a><small>M031</small></li><li><a href="#lean/M036">M036</a><small>M023, M021, M026, M039, M037, M035</small></li><li><a href="#lean/M037">M037</a><small>M031</small></li><li><a href="#lean/M038">M038</a><small>M034</small></li><li><a href="#lean/M039">M039</a><small>M031</small></li><li><a href="#lean/M040">M040</a><small>M028</small></li><li><a href="#lean/M041">M041</a><small>M040</small></li><li><a href="#lean/M042">M042</a><small>M048</small></li><li><a href="#lean/M043">M043</a><small>M042</small></li><li><a href="#lean/M044">M044</a><small>M048, M047</small></li><li><a href="#lean/M045">M045</a><small>M049, M044, M043, M046</small></li><li><a href="#lean/M046">M046</a><small>M040</small></li><li><a href="#lean/M047">M047</a><small></small></li><li><a href="#lean/M048">M048</a><small>M041</small></li><li><a href="#lean/M049">M049</a><small>M041</small></li><li><a href="#lean/M050">M050</a><small>M057, M052</small></li><li><a href="#lean/M051">M051</a><small>M040</small></li><li><a href="#lean/M052">M052</a><small>M056, M054</small></li><li><a href="#lean/M053">M053</a><small>M055</small></li><li><a href="#lean/M054">M054</a><small>M053</small></li><li><a href="#lean/M055">M055</a><small>M051</small></li><li><a href="#lean/M056">M056</a><small>M049, M046</small></li><li><a href="#lean/M057">M057</a><small>M040, M025</small></li><li><a href="#lean/M058">M058</a><small>M015</small></li><li><a href="#lean/M059">M059</a><small></small></li><li><a href="#lean/M060">M060</a><small>M015</small></li><li><a href="#lean/M061">M061</a><small></small></li><li><a href="#lean/M062">M062</a><small></small></li><li><a href="#lean/M063">M063</a><small>M065</small></li><li><a href="#lean/M064">M064</a><small></small></li><li><a href="#lean/M065">M065</a><small>M064</small></li><li><a href="#lean/M066">M066</a><small>M063</small></li><li><a href="#lean/M067">M067</a><small>M064</small></li><li><a href="#lean/M068">M068</a><small>M064</small></li><li><a href="#lean/M069">M069</a><small>M064</small></li><li><a href="#lean/M070">M070</a><small></small></li><li><a href="#lean/M071">M071</a><small>M069</small></li><li><a href="#lean/M072">M072</a><small></small></li><li><a href="#lean/M073">M073</a><small></small></li><li><a href="#lean/M074">M074</a><small></small></li><li><a href="#lean/M075">M075</a><small></small></li><li><a href="#lean/M076">M076</a><small></small></li></ul></details>
+</section>
+<footer>© zh3nggg · <a href="https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/LICENSE">Code Apache-2.0 · Text and figures CC BY 4.0</a><a href="https://github.com/zh3nggg/prism-geometry-and-spectra/tree/main/atlas">Build this map ↗</a></footer>
+</main>
+<script type="application/json" id="data">{"sha":"4a03644c3ca5d579db8565cd3485ba06c0c691a8","name":"PRISM","start":"containers","firstFile":"Prism.ContainerProof","mathlib":"58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf","graph":{"concepts":{"containers":{"label":"Finite spectral vectors","note":"One cube contains a replacement for all first k entries at once. In dimension D its side grows at most as n^((D−1)/D) at fixed volume. A large enough injectivity radius gives the same upper set on a flat manifold with an ambient rank-d bundle. Here n = ⌈k/d⌉.","tag":"P · Written proof","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L31-L42"]],"owner":"gpt","extras":[]},"profiles":{"label":"Upper sets","note":"A point belongs to the upper set when a competitor has no larger value in any coordinate. Each comparison uses one competitor for the whole vector.","tag":"D · Definition","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L14-L29"]],"owner":"gpt","extras":[]},"bounded":{"label":"Bounded replacements","note":"Mazzoleni and Pratelli obtain simultaneous replacements inside a cube for bounded eigenvalue. Their argument also uses a reference domain.","tag":"E · Earlier result","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L83-L85"],["Earlier work","https://arxiv.org/pdf/1112.0203v1#page=5"]],"owner":"lab","extras":[]},"diameter-prior":{"label":"Diameter and perimeter","note":"Bucur and Mazzoleni give a diameter bound depending on dimension and the spectral window, with perimeter control.","tag":"E · Earlier result","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L87-L89"],["Earlier work","https://arxiv.org/pdf/1410.5179v1#page=2"]],"owner":"lab","extras":[]},"slices":{"label":"One level for all trial spaces","note":"Partition the sections into pieces of equal mass. A common level lets one cutoff control all the initial Rayleigh quotients.","tag":"P · Written proof","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L133-L164"]],"owner":"gpt","extras":[]},"surfaces":{"label":"Explicit surface constants","note":"For E > 12 the spectral window comparison holds when the squared period parameter divided by area is at least 5E/8. For the entire first k entries use 375⌈k/d⌉/8.","tag":"P · Written proof","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L44-L65"]],"owner":"gpt","extras":[]},"cube":{"label":"Euclidean compression","note":"Successive cuts and rescalings fit a simultaneous replacement inside a cube. The construction also gives strict room at the planar endpoint.","tag":"P · Written proof","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L280-L305"]],"owner":"gpt","extras":[]},"spherical":{"label":"Opening a flat manifold","note":"Spherical families of sections give control of volume loss in coordinates on the flat manifold. An injectivity radius bound permits the comparison with Euclidean space.","tag":"P · Written proof","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L307-L364"]],"owner":"gpt","extras":[]},"cutoff":{"label":"Removing the window","note":"A reference-domain argument controls the entire list after improving its low initial segment. The remaining entries already exceed the threshold.","tag":"P · Written proof","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L366-L413"]],"owner":"gpt","extras":[]},"objectives":{"label":"Optimisation and closure","note":"Mutual comparison transfers open infima and attainment for monotone objectives. In the quasi-open class the common upper set is closed and lower semicontinuous monotone objectives attain a minimum.","tag":"P · Written proof","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L419-L427"]],"owner":"gpt","extras":[]},"diameters":{"label":"Size of the original pieces","note":"For a weakly minimal scalar set, the sum of diameters has the same energy order as the container bound. For quasi-open sets the decomposition preserves the full Dirichlet spectrum, up to sets of zero capacity.","tag":"P · Written proof","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L429-L456"]],"owner":"gpt","extras":[]},"polar":{"label":"Polar splitting","note":"The deleted interfaces in the partition have zero Sobolev capacity. The Dirichlet forms split without dropping any eigenvalue.","tag":"P · Written proof","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L476-L496"]],"owner":"gpt","extras":[]},"prefixes":{"label":"Common-level implication","note":"Assume the scalar layer and trial inequalities, including E ≥ 18. A single level improves every coordinate by a common positive fraction.","tag":"L · Lean verified","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L465-L467"],["Lean statement","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/lean/Prism/ContainerProof.lean#L213-L219"]],"owner":"gpt","file":"Prism.ContainerProof","extras":[]},"ratio":{"label":"Scalar ratio implication","note":"Assume the stated Riesz comparison in scalar form above its threshold. The conclusion bounds j times the later entry by three times n times the earlier one.","tag":"L · Lean verified","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L468-L470"],["Lean statement","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/lean/Prism/ContainerProof.lean#L288-L290"]],"owner":"gpt","file":"Prism.ContainerProof","extras":[]},"envelope":{"label":"Abstract profile comparison","note":"The profile identity assumes the ratio bound, the low-segment comparison, its realisation in the square, chart inclusions and a reference profile. Section 8 specifies the indexing convention.","tag":"L · Lean verified","state":"published","links":[["Read the argument","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L468-L472"],["Lean statement","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/lean/Prism/ContainerProof.lean#L405-L417"]],"owner":"gpt","file":"Prism.ContainerProof","extras":[]},"R01":{"label":"R01","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M076","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R02":{"label":"R02","tag":"Unnamed topic","owner":"gpt","state":"internal","file":null,"masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R03":{"label":"R03","tag":"Unnamed topic","owner":"gpt","state":"review","file":null,"masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R04":{"label":"R04","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M068","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R05":{"label":"R05","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M075","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R06":{"label":"R06","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M073","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R07":{"label":"R07","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M005","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R08":{"label":"R08","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M074","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R09":{"label":"R09","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M058","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R10":{"label":"R10","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M008","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R11":{"label":"R11","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M072","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R12":{"label":"R12","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M050","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R13":{"label":"R13","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M045","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R14":{"label":"R14","tag":"Unnamed topic","owner":"gpt","state":"internal","file":null,"masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R15":{"label":"R15","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M027","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."},"R16":{"label":"R16","tag":"Unnamed topic","owner":"gpt","state":"internal","file":"M032","masked":true,"links":[],"note":"Only the position, recorded assistance and current status are shown. No mathematical claim or priority statement accompanies this entry."}},"charts":[{"id":"main","focus":"containers","edges":[["profiles","containers","proof","The theorem uses simultaneous domination in every coordinate.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L25-L42"],["bounded","containers","method","An earlier simultaneous bounded replacement motivates the quantitative window and the reference-domain step.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L83-L89"],["diameter-prior","diameters","method","The sum of component diameters occurs in earlier work. Here the bound is applied to pieces of the original optimiser.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L87-L89"],["slices","cube","proof","Apply the common cutoff to parallel planes and repeat in each direction.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L280-L305"],["slices","spherical","proof","Change to spherical sections and track the available mass.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L311-L354"],["slices","surfaces","proof","The surface section estimate and a common improving level give explicit constants.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L223-L278"],["cube","containers","proof","Compress the Euclidean vector after the replacement.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L280-L305"],["spherical","containers","proof","Cut and open the manifold within the injectivity radius bound.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L356-L364"],["cutoff","containers","proof","Complete the eigenvalue list to remove the energy window.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L411-L413"],["cutoff","surfaces","proof","The same completion uses the explicit planar threshold 75n.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L411-L413"],["containers","objectives","proof","Transfer into a bounded cube allows compactness for quasi-open competitors.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L419-L427"],["surfaces","objectives","proof","Use the explicit surface comparison for a monotone objective.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L413-L417"],["cube","diameters","proof","A profitable cut would violate the assumed absence of simultaneous strict improvement.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L429-L445"],["polar","diameters","proof","The splitting step preserves the full spectrum of the quasi-open set.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L476-L496"],["prefixes","slices","method","The formal implication isolates the common-level step under scalar hypotheses.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L465-L467"],["ratio","cutoff","method","The checked scalar rearrangement takes its analytic input as a hypothesis.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L468-L470"],["envelope","surfaces","method","The profile theorem formalises the final implication given geometric inputs.","https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md?plain=1#L468-L472"],["R10","R07","context","Direction of a recorded connection. Its mathematical content is withheld."],["R16","R15","context","Direction of a recorded connection. Its mathematical content is withheld."],["R07","R09","context","Direction of a recorded connection. Its mathematical content is withheld."],["R15","R13","context","Direction of a recorded connection. Its mathematical content is withheld."],["R13","R14","context","Direction of a recorded connection. Its mathematical content is withheld."],["R13","R12","context","Direction of a recorded connection. Its mathematical content is withheld."],["R07","R06","context","Direction of a recorded connection. Its mathematical content is withheld."],["R13","R04","context","Direction of a recorded connection. Its mathematical content is withheld."],["R06","R08","context","Direction of a recorded connection. Its mathematical content is withheld."],["R06","R05","context","Direction of a recorded connection. Its mathematical content is withheld."],["R09","R11","context","Direction of a recorded connection. Its mathematical content is withheld."],["R05","R01","context","Direction of a recorded connection. Its mathematical content is withheld."],["R04","R01","context","Direction of a recorded connection. Its mathematical content is withheld."],["R04","containers","context","Direction of a recorded connection. Its mathematical content is withheld."],["R13","containers","context","Direction of a recorded connection. Its mathematical content is withheld."],["containers","R03","context","Direction of a recorded connection. Its mathematical content is withheld."],["R01","R02","context","Direction of a recorded connection. Its mathematical content is withheld."]]}],"files":{"Prism.ContainerProof":{"path":"https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/lean/Prism/ContainerProof.lean","owner":"gpt","symbol":"ContainerProof","state":"published","scope":"PRISM · 9 direct imports","deps":["Mathlib.Analysis.Complex.ExponentialBounds","Mathlib.Analysis.Real.Pi.Bounds","Mathlib.Analysis.SpecialFunctions.Log.Basic","Mathlib.Data.Nat.Sqrt","Mathlib.Order.Interval.Finset.Nat","Mathlib.Data.Finset.Prod","Mathlib.Tactic.Linarith","Mathlib.Tactic.FieldSimp","Mathlib.Tactic.IntervalCases"],"defs":["fk","full_cost","weighted","pointwise","centered","rayleigh","cutoff","arcs","arc_bounds","sinh_bound","price","price_lt","rescale","layers","NoCut","LayerInput","exists_cut","PrefixTrial","one_prefix","all_prefixes","modes","mem_modes","square_count","ratio","Profile","Below","Bounded","Upper","Below.trans","square_scalar","plane","repeat_entries","universal","index","repeated","index_bounds","surface_comparison"]},"Mathlib.Analysis.Complex.ExponentialBounds":{"path":"https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Analysis/Complex/ExponentialBounds.lean","owner":"lib","state":"reference","symbol":"ExponentialBounds","scope":"mathlib · 58f6e1ab","deps":[],"defs":[]},"Mathlib.Analysis.Real.Pi.Bounds":{"path":"https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Analysis/Real/Pi/Bounds.lean","owner":"lib","state":"reference","symbol":"Bounds","scope":"mathlib · 58f6e1ab","deps":[],"defs":[]},"Mathlib.Analysis.SpecialFunctions.Log.Basic":{"path":"https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean","owner":"lib","state":"reference","symbol":"Basic","scope":"mathlib · 58f6e1ab","deps":[],"defs":[]},"Mathlib.Data.Nat.Sqrt":{"path":"https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Data/Nat/Sqrt.lean","owner":"lib","state":"reference","symbol":"Sqrt","scope":"mathlib · 58f6e1ab","deps":[],"defs":[]},"Mathlib.Order.Interval.Finset.Nat":{"path":"https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Order/Interval/Finset/Nat.lean","owner":"lib","state":"reference","symbol":"Nat","scope":"mathlib · 58f6e1ab","deps":[],"defs":[]},"Mathlib.Data.Finset.Prod":{"path":"https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Data/Finset/Prod.lean","owner":"lib","state":"reference","symbol":"Prod","scope":"mathlib · 58f6e1ab","deps":[],"defs":[]},"Mathlib.Tactic.Linarith":{"path":"https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Tactic/Linarith.lean","owner":"lib","state":"reference","symbol":"Linarith","scope":"mathlib · 58f6e1ab","deps":[],"defs":[]},"Mathlib.Tactic.FieldSimp":{"path":"https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Tactic/FieldSimp.lean","owner":"lib","state":"reference","symbol":"FieldSimp","scope":"mathlib · 58f6e1ab","deps":[],"defs":[]},"Mathlib.Tactic.IntervalCases":{"path":"https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Tactic/IntervalCases.lean","owner":"lib","state":"reference","symbol":"IntervalCases","scope":"mathlib · 58f6e1ab","deps":[],"defs":[]},"G01":{"owner":"gpt","state":"internal","symbol":"G01","scope":"Unnamed module group","deps":["G02"],"defs":[],"masked":true,"members":["M001","M002","M003","M004","M005","M006","M007","M009","M010","M011","M012","M013","M014"]},"G02":{"owner":"gpt","state":"internal","symbol":"G02","scope":"Unnamed module group","deps":["G03"],"defs":[],"masked":true,"members":["M008","M016"]},"G03":{"owner":"gpt","state":"internal","symbol":"G03","scope":"Unnamed module group","deps":[],"defs":[],"masked":true,"members":["M015","M058","M059","M060","M061","M062"]},"G04":{"owner":"gpt","state":"internal","symbol":"G04","scope":"Unnamed module group","deps":["G06","G05"],"defs":[],"masked":true,"members":["M017","M018","M019","M020","M021","M022","M023","M024","M026","M027","M029","M030","M031","M033","M034","M035","M036","M037","M038","M039"]},"G05":{"owner":"gpt","state":"internal","symbol":"G05","scope":"Unnamed module group","deps":["G06","G07"],"defs":[],"masked":true,"members":["M025","M050","M051","M052","M053","M054","M055","M056","M057"]},"G06":{"owner":"gpt","state":"internal","symbol":"G06","scope":"Unnamed module group","deps":[],"defs":[],"masked":true,"members":["M028","M032"]},"G07":{"owner":"gpt","state":"internal","symbol":"G07","scope":"Unnamed module group","deps":["G06"],"defs":[],"masked":true,"members":["M040","M041","M042","M043","M044","M045","M046","M047","M048","M049"]},"G08":{"owner":"gpt","state":"internal","symbol":"G08","scope":"Unnamed module group","deps":[],"defs":[],"masked":true,"members":["M063","M064","M065","M066","M067","M068","M069","M070","M071"]},"G09":{"owner":"gpt","state":"internal","symbol":"G09","scope":"Unnamed module group","deps":[],"defs":[],"masked":true,"members":["M072"]},"G10":{"owner":"gpt","state":"internal","symbol":"G10","scope":"Unnamed module group","deps":[],"defs":[],"masked":true,"members":["M073"]},"G11":{"owner":"gpt","state":"internal","symbol":"G11","scope":"Unnamed module group","deps":[],"defs":[],"masked":true,"members":["M074"]},"G12":{"owner":"gpt","state":"internal","symbol":"G12","scope":"Unnamed module group","deps":[],"defs":[],"masked":true,"members":["M075"]},"G13":{"owner":"gpt","state":"internal","symbol":"G13","scope":"Unnamed module group","deps":[],"defs":[],"masked":true,"members":["M076"]}},"inventory":{"modules":10,"direct":9,"internal":1,"external":9,"anonymous":76,"relations":82,"topics":16,"connections":17},"expanded":{"M001":{"owner":"gpt","state":"internal","symbol":"M001","scope":"Unnamed module","deps":["M013","M006"],"defs":[],"masked":true,"group":"G01"},"M002":{"owner":"gpt","state":"internal","symbol":"M002","scope":"Unnamed module","deps":["M008"],"defs":[],"masked":true,"group":"G01"},"M003":{"owner":"gpt","state":"internal","symbol":"M003","scope":"Unnamed module","deps":["M012"],"defs":[],"masked":true,"group":"G01"},"M004":{"owner":"gpt","state":"internal","symbol":"M004","scope":"Unnamed module","deps":["M003","M002"],"defs":[],"masked":true,"group":"G01"},"M005":{"owner":"gpt","state":"internal","symbol":"M005","scope":"Unnamed module","deps":["M004","M006"],"defs":[],"masked":true,"group":"G01"},"M006":{"owner":"gpt","state":"internal","symbol":"M006","scope":"Unnamed module","deps":["M002"],"defs":[],"masked":true,"group":"G01"},"M007":{"owner":"gpt","state":"internal","symbol":"M007","scope":"Unnamed module","deps":["M008"],"defs":[],"masked":true,"group":"G01"},"M008":{"owner":"gpt","state":"internal","symbol":"M008","scope":"Unnamed module","deps":["M016"],"defs":[],"masked":true,"group":"G02"},"M009":{"owner":"gpt","state":"internal","symbol":"M009","scope":"Unnamed module","deps":["M014"],"defs":[],"masked":true,"group":"G01"},"M010":{"owner":"gpt","state":"internal","symbol":"M010","scope":"Unnamed module","deps":["M005"],"defs":[],"masked":true,"group":"G01"},"M011":{"owner":"gpt","state":"internal","symbol":"M011","scope":"Unnamed module","deps":["M009"],"defs":[],"masked":true,"group":"G01"},"M012":{"owner":"gpt","state":"internal","symbol":"M012","scope":"Unnamed module","deps":["M007"],"defs":[],"masked":true,"group":"G01"},"M013":{"owner":"gpt","state":"internal","symbol":"M013","scope":"Unnamed module","deps":["M011"],"defs":[],"masked":true,"group":"G01"},"M014":{"owner":"gpt","state":"internal","symbol":"M014","scope":"Unnamed module","deps":["M008"],"defs":[],"masked":true,"group":"G01"},"M015":{"owner":"gpt","state":"internal","symbol":"M015","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G03"},"M016":{"owner":"gpt","state":"internal","symbol":"M016","scope":"Unnamed module","deps":["M015"],"defs":[],"masked":true,"group":"G02"},"M017":{"owner":"gpt","state":"internal","symbol":"M017","scope":"Unnamed module","deps":["M018"],"defs":[],"masked":true,"group":"G04"},"M018":{"owner":"gpt","state":"internal","symbol":"M018","scope":"Unnamed module","deps":["M032"],"defs":[],"masked":true,"group":"G04"},"M019":{"owner":"gpt","state":"internal","symbol":"M019","scope":"Unnamed module","deps":["M020"],"defs":[],"masked":true,"group":"G04"},"M020":{"owner":"gpt","state":"internal","symbol":"M020","scope":"Unnamed module","deps":["M027"],"defs":[],"masked":true,"group":"G04"},"M021":{"owner":"gpt","state":"internal","symbol":"M021","scope":"Unnamed module","deps":["M031"],"defs":[],"masked":true,"group":"G04"},"M022":{"owner":"gpt","state":"internal","symbol":"M022","scope":"Unnamed module","deps":["M027"],"defs":[],"masked":true,"group":"G04"},"M023":{"owner":"gpt","state":"internal","symbol":"M023","scope":"Unnamed module","deps":["M031"],"defs":[],"masked":true,"group":"G04"},"M024":{"owner":"gpt","state":"internal","symbol":"M024","scope":"Unnamed module","deps":["M033","M029"],"defs":[],"masked":true,"group":"G04"},"M025":{"owner":"gpt","state":"internal","symbol":"M025","scope":"Unnamed module","deps":["M032"],"defs":[],"masked":true,"group":"G05"},"M026":{"owner":"gpt","state":"internal","symbol":"M026","scope":"Unnamed module","deps":["M031"],"defs":[],"masked":true,"group":"G04"},"M027":{"owner":"gpt","state":"internal","symbol":"M027","scope":"Unnamed module","deps":["M036"],"defs":[],"masked":true,"group":"G04"},"M028":{"owner":"gpt","state":"internal","symbol":"M028","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G06"},"M029":{"owner":"gpt","state":"internal","symbol":"M029","scope":"Unnamed module","deps":["M025"],"defs":[],"masked":true,"group":"G04"},"M030":{"owner":"gpt","state":"internal","symbol":"M030","scope":"Unnamed module","deps":["M025"],"defs":[],"masked":true,"group":"G04"},"M031":{"owner":"gpt","state":"internal","symbol":"M031","scope":"Unnamed module","deps":["M024"],"defs":[],"masked":true,"group":"G04"},"M032":{"owner":"gpt","state":"internal","symbol":"M032","scope":"Unnamed module","deps":["M028"],"defs":[],"masked":true,"group":"G06"},"M033":{"owner":"gpt","state":"internal","symbol":"M033","scope":"Unnamed module","deps":["M038","M017","M030"],"defs":[],"masked":true,"group":"G04"},"M034":{"owner":"gpt","state":"internal","symbol":"M034","scope":"Unnamed module","deps":["M032"],"defs":[],"masked":true,"group":"G04"},"M035":{"owner":"gpt","state":"internal","symbol":"M035","scope":"Unnamed module","deps":["M031"],"defs":[],"masked":true,"group":"G04"},"M036":{"owner":"gpt","state":"internal","symbol":"M036","scope":"Unnamed module","deps":["M023","M021","M026","M039","M037","M035"],"defs":[],"masked":true,"group":"G04"},"M037":{"owner":"gpt","state":"internal","symbol":"M037","scope":"Unnamed module","deps":["M031"],"defs":[],"masked":true,"group":"G04"},"M038":{"owner":"gpt","state":"internal","symbol":"M038","scope":"Unnamed module","deps":["M034"],"defs":[],"masked":true,"group":"G04"},"M039":{"owner":"gpt","state":"internal","symbol":"M039","scope":"Unnamed module","deps":["M031"],"defs":[],"masked":true,"group":"G04"},"M040":{"owner":"gpt","state":"internal","symbol":"M040","scope":"Unnamed module","deps":["M028"],"defs":[],"masked":true,"group":"G07"},"M041":{"owner":"gpt","state":"internal","symbol":"M041","scope":"Unnamed module","deps":["M040"],"defs":[],"masked":true,"group":"G07"},"M042":{"owner":"gpt","state":"internal","symbol":"M042","scope":"Unnamed module","deps":["M048"],"defs":[],"masked":true,"group":"G07"},"M043":{"owner":"gpt","state":"internal","symbol":"M043","scope":"Unnamed module","deps":["M042"],"defs":[],"masked":true,"group":"G07"},"M044":{"owner":"gpt","state":"internal","symbol":"M044","scope":"Unnamed module","deps":["M048","M047"],"defs":[],"masked":true,"group":"G07"},"M045":{"owner":"gpt","state":"internal","symbol":"M045","scope":"Unnamed module","deps":["M049","M044","M043","M046"],"defs":[],"masked":true,"group":"G07"},"M046":{"owner":"gpt","state":"internal","symbol":"M046","scope":"Unnamed module","deps":["M040"],"defs":[],"masked":true,"group":"G07"},"M047":{"owner":"gpt","state":"internal","symbol":"M047","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G07"},"M048":{"owner":"gpt","state":"internal","symbol":"M048","scope":"Unnamed module","deps":["M041"],"defs":[],"masked":true,"group":"G07"},"M049":{"owner":"gpt","state":"internal","symbol":"M049","scope":"Unnamed module","deps":["M041"],"defs":[],"masked":true,"group":"G07"},"M050":{"owner":"gpt","state":"internal","symbol":"M050","scope":"Unnamed module","deps":["M057","M052"],"defs":[],"masked":true,"group":"G05"},"M051":{"owner":"gpt","state":"internal","symbol":"M051","scope":"Unnamed module","deps":["M040"],"defs":[],"masked":true,"group":"G05"},"M052":{"owner":"gpt","state":"internal","symbol":"M052","scope":"Unnamed module","deps":["M056","M054"],"defs":[],"masked":true,"group":"G05"},"M053":{"owner":"gpt","state":"internal","symbol":"M053","scope":"Unnamed module","deps":["M055"],"defs":[],"masked":true,"group":"G05"},"M054":{"owner":"gpt","state":"internal","symbol":"M054","scope":"Unnamed module","deps":["M053"],"defs":[],"masked":true,"group":"G05"},"M055":{"owner":"gpt","state":"internal","symbol":"M055","scope":"Unnamed module","deps":["M051"],"defs":[],"masked":true,"group":"G05"},"M056":{"owner":"gpt","state":"internal","symbol":"M056","scope":"Unnamed module","deps":["M049","M046"],"defs":[],"masked":true,"group":"G05"},"M057":{"owner":"gpt","state":"internal","symbol":"M057","scope":"Unnamed module","deps":["M040","M025"],"defs":[],"masked":true,"group":"G05"},"M058":{"owner":"gpt","state":"internal","symbol":"M058","scope":"Unnamed module","deps":["M015"],"defs":[],"masked":true,"group":"G03"},"M059":{"owner":"gpt","state":"internal","symbol":"M059","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G03"},"M060":{"owner":"gpt","state":"internal","symbol":"M060","scope":"Unnamed module","deps":["M015"],"defs":[],"masked":true,"group":"G03"},"M061":{"owner":"gpt","state":"internal","symbol":"M061","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G03"},"M062":{"owner":"gpt","state":"internal","symbol":"M062","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G03"},"M063":{"owner":"gpt","state":"internal","symbol":"M063","scope":"Unnamed module","deps":["M065"],"defs":[],"masked":true,"group":"G08"},"M064":{"owner":"gpt","state":"internal","symbol":"M064","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G08"},"M065":{"owner":"gpt","state":"internal","symbol":"M065","scope":"Unnamed module","deps":["M064"],"defs":[],"masked":true,"group":"G08"},"M066":{"owner":"gpt","state":"internal","symbol":"M066","scope":"Unnamed module","deps":["M063"],"defs":[],"masked":true,"group":"G08"},"M067":{"owner":"gpt","state":"internal","symbol":"M067","scope":"Unnamed module","deps":["M064"],"defs":[],"masked":true,"group":"G08"},"M068":{"owner":"gpt","state":"internal","symbol":"M068","scope":"Unnamed module","deps":["M064"],"defs":[],"masked":true,"group":"G08"},"M069":{"owner":"gpt","state":"internal","symbol":"M069","scope":"Unnamed module","deps":["M064"],"defs":[],"masked":true,"group":"G08"},"M070":{"owner":"gpt","state":"internal","symbol":"M070","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G08"},"M071":{"owner":"gpt","state":"internal","symbol":"M071","scope":"Unnamed module","deps":["M069"],"defs":[],"masked":true,"group":"G08"},"M072":{"owner":"gpt","state":"internal","symbol":"M072","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G09"},"M073":{"owner":"gpt","state":"internal","symbol":"M073","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G10"},"M074":{"owner":"gpt","state":"internal","symbol":"M074","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G11"},"M075":{"owner":"gpt","state":"internal","symbol":"M075","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G12"},"M076":{"owner":"gpt","state":"internal","symbol":"M076","scope":"Unnamed module","deps":[],"defs":[],"masked":true,"group":"G13"}},"positions":{"topics":{"R01":[-0.56987,-0.52712,-0.29403],"R02":[-0.68478,-0.92686,-0.49449],"R03":[0.55281,-0.27936,-0.68743],"R04":[-0.17552,-0.18266,-0.42678],"R05":[-0.88609,-0.55235,0.08081],"R06":[-1.13339,-0.47636,0.48354],"R07":[-1.00505,-0.28765,0.93373],"R08":[-1.55647,-0.45255,0.3705],"R09":[-0.98838,0.11209,1.13247],"R10":[-0.8361,-0.59852,1.22396],"R11":[-0.93117,0.51765,1.26831],"R12":[-0.08576,0.58257,-1.04227],"R13":[-0.12656,0.2096,-0.75108],"R14":[-0.21373,0.01269,-1.19921],"R15":[-0.60653,0.41259,-0.83358],"R16":[-0.9954,0.62173,-0.91385],"bounded":[0.3136,-0.43609,-0.25515],"containers":[0.34831,0.06294,-0.34226],"cube":[0.77583,-0.14895,0.07006],"cutoff":[0.31342,0.6167,-0.09993],"diameter-prior":[1.23652,-0.9184,0.30816],"diameters":[0.98197,-0.55084,0.37381],"envelope":[0.57071,0.81388,0.72185],"objectives":[0.24623,0.2385,0.14589],"polar":[0.96484,-0.69019,0.80921],"prefixes":[1.39424,0.48412,0.25161],"profiles":[0.58245,0.21943,-0.77218],"ratio":[0.15838,1.07314,-0.06869],"slices":[0.99611,0.32896,0.15997],"spherical":[0.83574,0.22793,-0.27157],"surfaces":[0.5665,0.56156,0.31695]},"code":{"G01":[0.35174,-0.30115,1.259],"G02":[0.46084,-0.60191,1.02743],"G03":[0.5624,-0.88487,0.76763],"G04":[1.11968,0.61334,-0.21252],"G05":[1.22973,0.31025,0.08704],"G06":[1.12605,0.75308,0.16415],"G07":[1.22408,0.45747,0.46209],"G08":[-0.73914,-1.26078,0.14721],"G09":[1.00902,-0.73774,-0.62844],"G10":[0.36716,-0.24436,-1.42583],"G11":[-0.85191,-0.54156,1.12972],"G12":[-1.61833,0.63826,-0.5295],"G13":[-0.12141,-1.22925,-0.73668],"Mathlib.Analysis.Complex.ExponentialBounds":[-0.0219,0.19049,0.07314],"Mathlib.Analysis.Real.Pi.Bounds":[-0.51628,-0.04594,0.12639],"Mathlib.Analysis.SpecialFunctions.Log.Basic":[-0.53511,0.49818,0.28116],"Mathlib.Data.Finset.Prod":[-0.15152,0.71087,-0.02109],"Mathlib.Data.Nat.Sqrt":[-0.25509,-0.07929,-0.35357],"Mathlib.Order.Interval.Finset.Nat":[-0.61249,0.73922,-0.27173],"Mathlib.Tactic.FieldSimp":[-0.12317,0.4684,-0.50976],"Mathlib.Tactic.IntervalCases":[-0.61835,0.21463,-0.57984],"Mathlib.Tactic.Linarith":[-0.87124,0.23116,-0.10949],"Prism.ContainerProof":[-0.39519,0.34506,-0.15234]}},"overview":{"G01":[0.35174,-0.30115,1.259],"G02":[0.46084,-0.60191,1.02743],"G03":[0.5624,-0.88487,0.76763],"G04":[1.11968,0.61334,-0.21252],"G05":[1.22973,0.31025,0.08704],"G06":[1.12605,0.75308,0.16415],"G07":[1.22408,0.45747,0.46209],"G08":[-0.73914,-1.26078,0.14721],"G09":[1.00902,-0.73774,-0.62844],"G10":[0.36716,-0.24436,-1.42583],"G11":[-0.85191,-0.54156,1.12972],"G12":[-1.61833,0.63826,-0.5295],"G13":[-0.12141,-1.22925,-0.73668],"Mathlib.Analysis.Complex.ExponentialBounds":[-0.0219,0.19049,0.07314],"Mathlib.Analysis.Real.Pi.Bounds":[-0.51628,-0.04594,0.12639],"Mathlib.Analysis.SpecialFunctions.Log.Basic":[-0.53511,0.49818,0.28116],"Mathlib.Data.Finset.Prod":[-0.15152,0.71087,-0.02109],"Mathlib.Data.Nat.Sqrt":[-0.25509,-0.07929,-0.35357],"Mathlib.Order.Interval.Finset.Nat":[-0.61249,0.73922,-0.27173],"Mathlib.Tactic.FieldSimp":[-0.12317,0.4684,-0.50976],"Mathlib.Tactic.IntervalCases":[-0.61835,0.21463,-0.57984],"Mathlib.Tactic.Linarith":[-0.87124,0.23116,-0.10949],"Prism.ContainerProof":[-0.39519,0.34506,-0.15234]},"detailed":{"M001":[-0.51855,0.31334,0.2465],"M002":[-0.58316,0.6252,0.34257],"M003":[-0.7322,1.08704,0.16241],"M004":[-0.64031,0.92971,0.14045],"M005":[-0.34022,0.6522,-0.00273],"M006":[-0.49281,0.48928,0.15959],"M007":[-0.85469,0.86438,0.56254],"M008":[-0.46043,0.73598,0.61811],"M009":[-0.70262,0.3321,0.82323],"M010":[-0.23845,0.83694,-0.16207],"M011":[-0.75728,0.02896,0.66087],"M012":[-0.97053,1.04698,0.37615],"M013":[-0.67309,0.1791,0.42843],"M014":[-0.73839,0.49354,0.76889],"M015":[-0.10091,0.88333,0.89984],"M016":[-0.33981,0.86325,0.76777],"M017":[0.09371,-0.87849,0.06901],"M018":[0.27579,-0.73728,0.10578],"M019":[-1.04611,-0.18877,-0.65304],"M020":[-1.05708,-0.3789,-0.49541],"M021":[-0.55419,-0.82974,-0.19057],"M022":[-1.16286,-0.7567,-0.45915],"M023":[-0.51255,-0.47183,-0.16768],"M024":[-0.29725,-0.68184,0.20469],"M025":[0.08488,-0.36318,0.35744],"M026":[-0.75675,-0.50614,0.12653],"M027":[-1.09015,-0.55779,-0.33415],"M028":[0.35815,-0.3578,0.22734],"M029":[-0.20712,-0.44549,0.34324],"M030":[0.02262,-0.53911,0.22782],"M031":[-0.5545,-0.62828,0.04211],"M032":[0.29241,-0.5451,0.27943],"M033":[-0.17836,-0.85015,0.2238],"M034":[0.34358,-0.86173,0.43455],"M035":[-0.69337,-0.966,-0.05182],"M036":[-0.82554,-0.70157,-0.10958],"M037":[-0.90221,-0.84245,0.1012],"M038":[0.01805,-0.9952,0.41435],"M039":[-0.70607,-0.34072,-0.00139],"M040":[0.42764,-0.06386,0.27762],"M041":[0.61844,0.07103,0.09021],"M042":[1.16641,0.35533,-0.17237],"M043":[1.06202,0.52055,0.02749],"M044":[0.71301,0.53635,-0.07921],"M045":[0.85907,0.38205,0.14651],"M046":[0.59236,0.34207,0.30305],"M047":[0.70401,0.73218,-0.20911],"M048":[0.80438,0.22088,-0.11285],"M049":[1.0217,0.17114,0.26541],"M050":[0.48005,-0.20593,0.6567],"M051":[0.30728,0.077,0.41659],"M052":[0.64684,-0.07971,0.72098],"M053":[0.3772,0.42637,0.85693],"M054":[0.42656,0.18876,0.9087],"M055":[0.26594,0.31363,0.63212],"M056":[0.83129,0.04302,0.50219],"M057":[0.23667,-0.18964,0.44267],"M058":[0.02798,0.72553,1.09283],"M059":[0.85628,0.99427,0.55499],"M060":[0.04867,1.01799,0.84842],"M061":[1.03422,-0.51208,0.89936],"M062":[0.57824,1.04538,-0.60472],"M063":[0.98715,-0.92385,0.04204],"M064":[0.9571,-0.65699,-0.40809],"M065":[0.83798,-0.81521,-0.17548],"M066":[0.96979,-1.06529,0.2516],"M067":[1.05972,-0.47458,-0.41904],"M068":[1.16794,-0.81819,-0.52603],"M069":[0.68263,-0.72139,-0.5705],"M070":[-0.85845,0.86119,-0.61298],"M071":[0.62414,-0.55101,-0.73174],"M072":[-1.34679,0.03961,0.28676],"M073":[0.48486,0.77266,-1.15246],"M074":[0.91888,-0.29764,-1.0748],"M075":[-0.03638,-0.83483,-1.03459],"M076":[-1.10272,0.28036,-0.80907],"Mathlib.Analysis.Complex.ExponentialBounds":[-0.26192,0.55601,-1.06371],"Mathlib.Analysis.Real.Pi.Bounds":[0.0655,0.0384,-1.06276],"Mathlib.Analysis.SpecialFunctions.Log.Basic":[-0.10994,-0.13394,-0.88024],"Mathlib.Data.Finset.Prod":[0.0348,0.6004,-0.82169],"Mathlib.Data.Nat.Sqrt":[-0.47025,0.18506,-0.92291],"Mathlib.Order.Interval.Finset.Nat":[-0.26742,0.03999,-1.16193],"Mathlib.Tactic.FieldSimp":[0.16901,0.22701,-0.79386],"Mathlib.Tactic.IntervalCases":[-0.28661,0.34257,-0.69554],"Mathlib.Tactic.Linarith":[0.01479,0.41273,-1.06577],"Prism.ContainerProof":[-0.11454,0.209,-0.94115]},"labels":{"groups":["G01","G02","G03","G04","G05","G06","G07","G08","G09","G10","G11","G12","G13"],"modules":["M001","M002","M003","M004","M005","M006","M007","M008","M009","M010","M011","M012","M013","M014","M015","M016","M017","M018","M019","M020","M021","M022","M023","M024","M025","M026","M027","M028","M029","M030","M031","M032","M033","M034","M035","M036","M037","M038","M039","M040","M041","M042","M043","M044","M045","M046","M047","M048","M049","M050","M051","M052","M053","M054","M055","M056","M057","M058","M059","M060","M061","M062","M063","M064","M065","M066","M067","M068","M069","M070","M071","M072","M073","M074","M075","M076"]}}}</script>
+<script>// An interactive 3D graph. The camera, layout, adjacency and filters are separate.
+// The host supplies labels, navigation and links. The renderer makes no requests.
+let disposeSpace=()=>{}
+let savedSpace=null
+const spatialModes=['map','lean']
+const stateKeys=['published','review','working','candidate','reference','internal']
+const ink=['#58e2bb','#ffbd5b','#68b9ff','#ebafff','#b7c8d6','#f5a296']
+const mark={claude:'◆',gpt:'●',lab:'□',lib:'⬡',open:'△'}
+const statusLabel=st=>ui.status[stateKeys.indexOf(st)]
+const colour=st=>ink[stateKeys.indexOf(st)]
+const stateBadge=st=>`<span class="statePill ${st}">${e(statusLabel(st))}</span>`
+const identity=k=>`<span class="provenance"><i aria-hidden="true">${mark[k]}</i> ${e(who[k])}</span>`
+function space(c,remember=false){
+ const isCode=mode==='lean'
+ const {charts,concepts,files,positions}=d.graph
+ const initial=charts.find(g=>g.id===mapKey)||charts[0]
+ const data=isCode?files:concepts
+ const layout=isCode?positions.code:positions.topics
+ const label=k=>isCode?data[k].symbol:data[k].label
+ const all=Object.keys(layout)
+ const inv=d.graph.inventory
+ const hasMasks=!!inv&&(isCode?inv.anonymous>0:inv.topics>0), grouped=!!inv&&!!data[d.graph.labels.groups[0]]
+ const nonPublic=k=>data[k]?.masked
+ let masks=true
+ const arcs=isCode?all.flatMap(b=>data[b].deps.map(a=>[a,b,nonPublic(b)?'context':'proof',nonPublic(b)?ui.context:ui.direct])):charts.flatMap(v=>v.edges)
+ let chosen=isCode?(Object.hasOwn(data,leanKey)?leanKey:defaultLean):(Object.hasOwn(data,focusNode)?focusNode:initial.focus)
+ const history=[],touches=new Map()
+ const graph=Object.fromEntries(all.map(k=>[k,new Set()]))
+ for(const [a,b] of arcs){graph[a].add(b);graph[b].add(a)}
+ const pointName=k=>isCode?k:label(k)
+ const camera={yaw:0,pitch:0,magnify:1,tx:0,ty:0,centre:[0,0,0]}
+ const pos=structuredClone(layout)
+ const present=stateKeys.filter(s=>all.some(k=>data[k].state===s))
+ const visible=new Set(present)
+ let scope=0,labels=1,showState=false,hovered='',prev=null,boxes=[],hits=[],frame=0,alive=true,allKinds=new Set(['proof','method','idea','context'])
+ if(remember&&savedSpace&&savedSpace.kind===mode){
+   if(data[savedSpace.anchor])chosen=savedSpace.anchor
+   Object.assign(camera,savedSpace.camera);scope=savedSpace.scope
+   labels=savedSpace.labels;showState=savedSpace.showState
+   for(const k in savedSpace.pos)if(pos[k])pos[k]=savedSpace.pos[k]
+ }
+ let width=0,height=0,ratio=1,startPinch=0
+ const extButton=(t,v,attr='')=>`<button type="button" data-cmd="${v}" ${attr}>${t}</button>`
+ const called=Object.values(files).filter(f=>f.owner!=='lib').length
+ const autocomplete=all.slice().sort((a,b)=>pointName(a).localeCompare(pointName(b))).map(k=>`<option value="${e(pointName(k))}"></option>`).join('')
+ const keyStates=isCode?present:stateKeys.filter((s,i)=>i<4||present.includes(s))
+ const colourKey=keyStates.map(st=>{
+   const n=all.filter(k=>data[k].state===st).length
+   return `<button data-state="${st}" ${n?'':'disabled'} aria-pressed="${n>0}" style="--state:${colour(st)}">${e(statusLabel(st))} <small>${n}</small></button>`
+ }).join('')
+ const byline=Object.keys(mark).filter(t=>all.some(k=>data[k].owner===t)).map(k=>identity(k)).join('')
+ const modes3=['all','one','two','up','down'].slice(0,isCode?5:3)
+ const maskControls=hasMasks?extButton(ui.masked,'masked','aria-pressed="true"')+(isCode?extButton(grouped?ui.expandUnits:ui.groupUnits,'grouping'):''):''
+ const modeButtons=modes3.map((key,i)=>extButton(ui.group[i],key,`aria-pressed="${i===scope}" title="${e(ui.paths[i])}"`)).join('')
+ const area=`<section class="cosmos" id="cosmos">
+ <div class="spacebar"><div class="switcher"><button aria-pressed="${!isCode}" data-route="map/main">${ui.research}</button>${defaultLean?`<button aria-pressed="${isCode}" data-route="lean/${e(isCode?chosen:concepts[chosen].file||defaultLean)}">${ui.imports}</button>`:''}</div>
+ <div class="locate"><input id="findNode" list="nodeNames" placeholder="${e(ui.lookup[+isCode])}" aria-label="${ui.locate}" autocomplete="off"><datalist id="nodeNames">${autocomplete}</datalist>${extButton(ui.locate,'find')}</div>
+ ${extButton(ui.open,'expand',`aria-pressed="false" title="${e(ui.exitHint)}"`)}</div>
+ <div class="spacegrid">
+ <div class="sky"><div class="tools3"><div class="stats3" aria-live="polite"></div><div class="cluster">${modeButtons}</div></div>
+ <div class="orbit"><canvas id="universe" tabindex="0" role="application" aria-label="${ui.keys}"></canvas>
+ <div class="spaceops">${extButton('＋','inc',`aria-label="${ui.plus}" title="${ui.plus}"`)}${extButton('−','dec',`aria-label="${ui.minus}" title="${ui.minus}"`)}${extButton('◎','centre',`aria-label="${ui.centre}" title="${ui.centre}"`)}${extButton('↶','reset',`aria-label="${ui.reset}" title="${ui.reset}"`)}</div>
+ <output class="readout" hidden></output></div>
+ <div class="spacekey">
+ <div class="colourKey" role="group" aria-label="${ui.legendTitle}" title="${ui.legendTitle}"><span class="keytitle">${ui.statusKey}</span>${colourKey}</div>
+ <div class="shapeKey"><span class="keytitle">${ui.authorKey}</span>${byline}<span class="sep3"></span>
+ ${(isCode?(hasMasks?['proof','context']:['proof']):(hasMasks?['proof','method','idea','context']:['proof','method','idea'])).map(k=>`<button class="edge3 ${k}" data-kind="${k}" aria-pressed="true">${isCode&&k==='proof'?ui.imported:kinds[k]}</button>`).join('')}</div>
+ </div></div>
+ <section class="inspector" id="inspect" aria-label="${ui.inView}"></section>
+ </div>
+ <div class="help3"><span>${ui.help}</span>${maskControls}${extButton(ui.tagToggle,'states',`aria-pressed="${showState}"`)}${extButton(ui.captions[labels],'labels')}${extButton(ui.reset,'reset')}${spaceFoot(initial)}</div>
+ <div class="explain3">${hasMasks?inventoryText(isCode,inv):(isCode?ui.codeCount+called+ui.codeDesc.replace('{n}',all.length-called):ui.graphDesc)} ${ui.pin} ${ui.credits} ${creditLink()}</div>
+ </section>`
+ c.innerHTML=area
+ const host=get("cosmos"),canvas=get("universe"),ctx=canvas.getContext('2d')
+ const inspector=get('inspect'),status=host.querySelector('.stats3'),input=get('findNode')
+ const readout=host.querySelector('.readout')
+ const enabled=k=>visible.has(data[k].state)&&(masks||!nonPublic(k))
+ const passes=([a,b,t])=>enabled(a)&&enabled(b)&&allKinds.has(t)
+ const incident=k=>arcs.filter(q=>(q[0]===k||q[1]===k)&&passes(q))
+ function describe(){
+   const f=data[chosen],related=incident(chosen)
+   const jump=(k,ref,explain,url)=>`<div class="relation"><button data-entry="${e(k)}" class="adjacent"><strong><i class="glyph" style="color:${colour(data[k].state)}" aria-hidden="true">${mark[data[k].owner]}</i><span>${e(pointName(k))}</span></strong><span>${stateBadge(data[k].state)} ${identity(data[k].owner)} ${!isCode?`<b class="kindName">${e(kinds[ref])}</b>`:''}</span><span>${e(explain)}</span></button>${url?links([[ui.edgeSource,url]]):''}</div>`
+   const rel=(inward,title)=>{
+     const vals=related.filter(([a,b])=>(inward?b:a)===chosen)
+     if(!vals.length)return ''
+     return `<div class="around"><h4>${title}<span>${vals.length}</span></h4>`+vals.map(([a,b,t,msg,url])=>jump(inward?a:b,t,isCode?'':msg,url)).join('')+'</div>'
+   }
+   const other=isCode?Object.entries(concepts).filter(([,n])=>n.file===chosen||n.extras?.includes(chosen)||f.members?.includes(n.file)).map(([z])=>mapBtn(z,concepts[z].label)).join(""):''
+   const doc=f.masked?[]:isCode?[[f.owner==='lib'?ui.mathSource:ui.source,f.path]]:f.links.length?f.links:f.file?[[ui.fallback,files[f.file].path]]:[]
+   const text=isCode&&f.masked?maskText(f):isCode?f.owner==='lib'?ui.mathNote:f.defs.slice(0,7).join(' · ')||ui.empty:f.note
+   const info=isCode?f.scope:f.tag
+   const goBack=history.length?extButton(ui.back,'back'):''
+   inspector.innerHTML=`<div class="row">${stateBadge(f.state)}${identity(f.owner)}${goBack}</div>
+   <h2 tabindex="-1">${e(pointName(chosen))}</h2><div class="fidelity">${e(info)}</div><p>${e(text)}</p><div class="act">${f.item?`<button class="solid" data-select="${f.item}">${ui.whole} →</button>`:''}${!isCode&&f.file?`<button class="jump" data-route="lean/${e(f.file)}">${ui.trace}</button>`:''}${other}${isCode&&f.masked?extButton(grouped?ui.expandUnits:ui.groupUnits,'grouping','class="jump"'):''}</div>
+   ${links(doc)}${rel(true,isCode&&!f.masked?ui.codeIn:ui.thingsIn)}${rel(false,isCode&&!f.masked?ui.codeOut:ui.thingsOut)}`
+   inspector.scrollTop=0
+   host.querySelectorAll('.cluster button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===scope)))
+   host.querySelectorAll('[data-state]').forEach(el=>el.setAttribute('aria-pressed',String(visible.has(el.dataset.state))))
+   if(defaultLean)host.querySelector('.switcher button:nth-child(2)').dataset.route="lean/"+(isCode?chosen:f.file||defaultLean)
+   host.querySelector('.switcher button:first-child').dataset.route=reverseRoute(chosen,isCode)
+ }
+ function matrix(){
+   const co=Math.cos(camera.yaw),so=Math.sin(camera.yaw),cp=Math.cos(camera.pitch),sp=Math.sin(camera.pitch)
+   return [[co,0,so],[so*sp,cp,-sp*co],[-so*cp,sp,co*cp]]
+ }
+ function project(v,m){
+   const [x,y,z]=v.map((q,j)=>q-camera.centre[j])
+   const [a,b,c]=m.map(([h,i,j])=>h*x+i*y+j*z)
+   const depth=6.9/Math.max(2.1,6.9-c),s=Math.min(width/3.65,height/2.5)*depth*camera.magnify
+   return {x:width/2+camera.tx+a*s,y:height/2+camera.ty+b*s,z:c,s,depth}
+ }
+ function available(){
+   if(scope===0)return new Set(all.filter(enabled))
+   let set=new Set([chosen])
+   const steps=scope<3?scope:all.length
+   for(let j=0;j<steps;j++){
+     let next=new Set(set)
+     for(const [a,b,t] of arcs)if(passes([a,b,t])){
+       if(scope!==3&&set.has(a))next.add(b)
+       if(scope!==4&&set.has(b))next.add(a)
+     }
+     if(set.size===next.size)break
+     set=next
+   }
+   return set
+ }
+ function paint(){
+   if(!alive||!width||!height)return
+   const m=matrix(),vis=available()
+   const focus=hovered||chosen,near=new Set(incident(focus).flatMap(([a,b])=>[a,b]))
+   const coords=Object.fromEntries([...vis].map(k=>{
+     const q=project(pos[k],m)
+     const rad=(isCode?3.2:width<580?4.7:5.7)+Math.min(3,Math.log2(graph[k].size+1)*.92)
+     return [k,{...q,k,hot:k===focus,near:near.has(k),r:(k===focus||k===chosen?rad+3:rad)*Math.max(.75,Math.min(1.38,q.depth))}]
+   }))
+   hits=Object.values(coords).sort((a,b)=>a.z-b.z)
+   const shown=arcs.filter(([a,b,t])=>vis.has(a)&&vis.has(b)&&allKinds.has(t))
+   const counts=hasMasks?inventoryStats(isCode,vis,shown,data,grouped):vis.size+(isCode?ui.units:ui.nodes)+'  ·  '+shown.length+ui.edges
+   if(status.textContent!==counts)status.textContent=counts
+   readout.hidden=!hovered
+   if(hovered){
+     readout.textContent=pointName(hovered)+'   ·   '+statusLabel(data[hovered].state)+'   ·   '+who[data[hovered].owner]
+     readout.style.borderLeftColor=colour(data[hovered].state)
+   }
+   ctx.setTransform(ratio,0,0,ratio,0,0)
+   ctx.clearRect(0,0,width,height)
+   function arrow(x,y,dx,dy,size,color){
+     const n=Math.hypot(dx,dy)||1,ux=dx*size/n,uy=dy*size/n
+     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-ux+uy*.46,y-uy-ux*.46);ctx.lineTo(x-ux-uy*.46,y-uy+ux*.46);ctx.closePath();ctx.fillStyle=color;ctx.fill()
+   }
+   const layer=([a,b])=>a===focus||b===focus?1:0
+   for(const edge of shown.sort((a,b)=>layer(a)-layer(b))){
+     const [a,b,t]=edge,p=coords[a],q=coords[b],highlight=layer(edge)
+     const dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy)||1
+     if(l<p.r+q.r+6)continue
+     const bend=Math.min(18,l*.06),cx=(p.x+q.x)/2-dy/l*bend,cy=(p.y+q.y)/2+dx/l*bend
+     const da=Math.hypot(cx-p.x,cy-p.y),db=Math.hypot(cx-q.x,cy-q.y)
+     const x1=p.x+(p.r+2)*(cx-p.x)/da,y1=p.y+(p.r+2)*(cy-p.y)/da
+     const x2=q.x+(q.r+3)*(cx-q.x)/db,y2=q.y+(q.r+3)*(cy-q.y)/db
+     const shade=highlight?(a===focus?'#93e7fb':'#fff3cf'):(t==='context'?'#c3a9d8':t==='idea'?'#9caed0':'#97bbca')
+     ctx.globalAlpha=highlight?.96:Math.min(.7,(isCode?.28:weak(.5))*(p.depth+q.depth)/2)
+     ctx.lineWidth=highlight?2.45:isCode?.85:1.55;ctx.strokeStyle=shade
+     ctx.setLineDash(t==='proof'?[]:t==='method'?[7,5]:t==='context'?[7,4,1.4,4]:[1.4,5]);ctx.lineCap='round'
+     ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(cx,cy,x2,y2);ctx.stroke();ctx.setLineDash([])
+     const head=Math.min((l-p.r-q.r)*.35,highlight?10:isCode?5:7)
+     arrow(x2,y2,x2-cx,y2-cy,head,shade)
+
+   }
+   function weak(a){return hovered?a*.49:a}
+   for(const p of hits){
+     const {x,y,k,r}=p,owner=data[k].owner,color=colour(data[k].state)
+     if(x<-20||y<-20||x>width+20||y>height+20)continue
+     ctx.globalAlpha=p.hot||p.near||k===chosen?1:Math.max(.42,Math.min(1,weak(.84)*p.depth))
+     if(p.hot||k===chosen||p.near){
+       ctx.fillStyle=color+'23';ctx.beginPath();ctx.arc(x,y,r+(p.hot||k===chosen?9:5),0,Math.PI*2);ctx.fill()
+     }
+     if(k===chosen||p.hot){ctx.strokeStyle='#fcfffc';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,r+4.4,0,Math.PI*2);ctx.stroke()}
+     const grad=ctx.createRadialGradient(x-.32*r,y-.38*r,r*.12,x,y,r*1.1)
+     grad.addColorStop(0,'#fbfff4');grad.addColorStop(.38,color);grad.addColorStop(1,color+'99')
+     ctx.fillStyle=grad;ctx.strokeStyle=color;ctx.lineWidth=1.3;ctx.beginPath()
+     if(owner==='claude'){ctx.moveTo(x,y-r*1.18);ctx.lineTo(x+r*1.08,y);ctx.lineTo(x,y+r*1.18);ctx.lineTo(x-r*1.08,y);ctx.closePath()}
+     else if(owner==='lab')ctx.rect(x-r*.86,y-r*.86,r*1.72,r*1.72)
+     else if(owner==='lib'||owner==='open'){
+       const sides=owner==='lib'?6:3,rr=owner==='open'?r*1.29:r*1.04
+       for(let j=0;j<sides;j++){
+         const a=j*Math.PI*2/sides-Math.PI/2
+         ctx[j?'lineTo':'moveTo'](x+rr*Math.cos(a),y+rr*Math.sin(a))
+       }
+       ctx.closePath()
+     }else ctx.arc(x,y,r,0,Math.PI*2)
+     if(owner!=='lab'&&owner!=='lib'&&owner!=='open')ctx.fill()
+     else{ctx.fillStyle=color+'2f';ctx.fill();ctx.lineWidth=owner==='open'?2.4:1.75}
+     ctx.stroke()
+   }
+   ctx.globalAlpha=1
+   // Place readable labels in camera space. A hidden label is restored on hover or selection.
+   boxes=[]
+   const priority=p=>p.hot?6000:p.k===chosen?5000:p.near?2500:(data[p.k].item?800:0)+graph[p.k].size*10+p.z
+   const candidates=hits.slice().sort((a,b)=>priority(b)-priority(a))
+   for(const p of candidates){
+     const {x,y,k,r}=p,important=p.hot||k===chosen||p.near
+     if(x<0||y<0||x>width||y>height)continue
+     if(!important&&labels===0)continue
+     if(!important&&labels===1&&nonPublic(k)&&isCode&&!showState&&vis.size>18)continue
+     if(!important&&labels===1&&isCode&&graph[k].size<4&&vis.size>38)continue
+     const size=important?(width<570?12.5:14):width<580?11:isCode?11.8:13
+     ctx.font=(important?'600 ':'500 ')+size+'px "Segoe UI","Microsoft YaHei UI",sans-serif'
+     const caption=label(k)+(showState?' · '+statusLabel(data[k].state):''),w=Math.ceil(ctx.measureText(caption).width)+10,h=size+9,gap=r+(k===chosen||p.hot?9:5)
+     const placements=[[x-w/2,y-gap-h],[x+gap,y-h/2],[x-w/2,y+gap],[x-gap-w,y-h/2],[x-gap-w+4,y-gap-h+2],[x+gap-4,y-gap-h+2]]
+     let pick=null,best=Infinity
+     for(const [u,v] of placements){
+       if(u<3||v<4||u+w>width-3||v+h>height-2)continue
+       if(u+w>width-(width<585?36:50)&&v<height/2+74&&v+h>height/2-74)continue
+       if(u+w>width-80&&v+h>height-82&&width>520)continue
+       const overlap=(x1,y1,x2,y2)=>x1<u+w+2&&u<x2+2&&y1<v+h+2&&v<y2+2
+       let penalty=0
+       for(const b of boxes)if(overlap(b.x,b.y,b.x+b.w,b.y+b.h))penalty+=140
+       for(const other of hits)if(other.k!==k&&overlap(other.x-other.r,other.y-other.r,other.x+other.r,other.y+other.r))penalty+=80
+       for(const [a,b] of shown){
+          const q=coords[a],z=coords[b],vx=z.x-q.x,vy=z.y-q.y,l2=vx*vx+vy*vy||1
+          const t=Math.max(0,Math.min(1,((u+w/2-q.x)*vx+(v+h/2-q.y)*vy)/l2))
+          if(overlap(q.x+t*vx-1,q.y+t*vy-1,q.x+t*vx+1,q.y+t*vy+1))penalty+=a===focus||b===focus?9:2
+       }
+       if(penalty<best){best=penalty;pick={x:u,y:v,w,h,k}}
+       if(!penalty)break
+     }
+     if(!pick&&(p.hot||k===chosen)&&w<=width-14){
+       pick={x:Math.min(width-w-7,Math.max(7,x-w/2)),y:Math.min(height-h-6,Math.max(6,y<height/2?y+gap:y-gap-h)),w,h,k}
+     }
+     if(!pick||best>=80&&!p.hot&&k!==chosen)continue
+     const {x:u,y:v}=pick
+     boxes.push(pick)
+     ctx.globalAlpha=important?1:weak(.96)
+     ctx.fillStyle=p.hot||k===chosen?'#f0fcf8':'#102636ee'
+     ctx.beginPath();ctx.roundRect(u,v,w,h,4);ctx.fill()
+     ctx.fillStyle=p.hot||k===chosen?'#102b32':important?'#ffffff':'#e0e9ed'
+     ctx.textBaseline='middle';ctx.fillText(caption,u+5,v+h/2+.5)
+   }
+   ctx.globalAlpha=1
+   if(width>520){
+     const x=width-41,y=height-40
+     ctx.font='10px "Segoe UI"';ctx.textBaseline='middle'
+     for(let j=0;j<3;j++){
+       const col=['#89adca','#86d1bc','#deac83'][j],a=m[0][j],b=m[1][j]
+       ctx.strokeStyle=ctx.fillStyle=col;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+a*20,y+b*20);ctx.stroke()
+       if(Math.hypot(a,b)>.36)ctx.fillText(['x','y','z'][j],x+a*26-2,y+b*26)
+       else {ctx.beginPath();ctx.arc(x+a*20,y+b*20,2.7,0,Math.PI*2);ctx.fill()}
+     }
+   }
+ }
+
+ function redraw(){
+   if(alive&&!frame)frame=requestAnimationFrame(()=>{frame=0;paint()})
+ }
+ function size(){
+   width=canvas.clientWidth;height=canvas.clientHeight
+   ratio=Math.min(2,window.devicePixelRatio||1)
+   if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){
+     canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio)
+   }
+   redraw()
+ }
+ const observer=new ResizeObserver(()=>{const old=width;size();if(old&&Math.abs(width-old)>30)fit(false)})
+ observer.observe(canvas)
+ function fit(local=false){
+   const list=Array.from(available())
+   if(!list.length)return
+   const c0=local?pos[chosen]:[0,1,2].map(j=>list.reduce((s,k)=>s+pos[k][j],0)/list.length)
+   const m=matrix()
+   Object.assign(camera,{centre:c0.slice(),tx:0,ty:0,magnify:1})
+   const qs=list.map(k=>project(pos[k],m))
+   const xs=qs.map(q=>q.x-width/2),ys=qs.map(q=>q.y-height/2)
+   const midX=(Math.min(...xs)+Math.max(...xs))/2,midY=(Math.min(...ys)+Math.max(...ys))/2
+   const xx=Math.max(.5,(Math.max(...xs)-Math.min(...xs))/2),yy=Math.max(.5,(Math.max(...ys)-Math.min(...ys))/2)
+   camera.magnify=Math.max(.15,Math.min(7,(width*.5-Math.min(width*.13,66))/xx,(height*.5-39)/yy))
+   camera.tx=-midX*camera.magnify;camera.ty=-midY*camera.magnify
+   redraw()
+ }
+ function centre(){
+   camera.centre=pos[chosen].slice()
+   camera.tx=camera.ty=0
+   redraw()
+ }
+ function choose(k,entry=true,move=false){
+   if(!Object.hasOwn(data,k))return
+   if(entry&&k!==chosen)history.push(chosen)
+   chosen=k;hovered=''
+   visible.add(data[k].state)
+   if(nonPublic(k)&&!masks){masks=true;host.querySelector('[data-cmd=masked]')?.setAttribute('aria-pressed','true')}
+   if(isCode)leanKey=chosen;else {focusNode=chosen;mapKey=locate(chosen)?.id||'main'}
+   const route=spaceRoute(k,isCode,mapKey)
+   try{window.history.replaceState(null,'',route)}catch{}
+   if(scope)fit(false)
+   else if(move){
+     const q=project(pos[k],matrix())
+     if(q.x<60||q.y<36||q.x>width-60||q.y>height-36)centre()
+   }
+   describe();redraw()
+ }
+ function zoom(mult,px=width/2,py=height/2){
+   const s=camera.magnify,v=Math.max(.16,Math.min(24,s*mult))
+   camera.tx=(camera.tx+width/2-px)*v/s+px-width/2
+   camera.ty=(camera.ty+height/2-py)*v/s+py-height/2
+   camera.magnify=v;redraw()
+ }
+ function position(ev){
+   const b=canvas.getBoundingClientRect()
+   return {x:ev.clientX-b.left,y:ev.clientY-b.top}
+ }
+ function hit(p){
+   for(const a of hits.slice().reverse())if(Math.hypot(p.x-a.x,p.y-a.y)<a.r+5)return a.k
+   for(const a of boxes)if(p.x>=a.x&&p.x<=a.x+a.w&&p.y>=a.y&&p.y<=a.y+a.h)return a.k
+   return ''
+ }
+ function pinchDistance(){
+   const [a,b]=Array.from(touches.values())
+   return a&&b?Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)):0
+ }
+ function rotate(x,y){camera.yaw+=x;camera.pitch+=y;redraw()}
+ canvas.addEventListener('pointerdown',ev=>{
+   if(ev.button!==0&&ev.button!==1&&ev.button!==2)return
+   const p=position(ev)
+   canvas.focus({preventScroll:true});canvas.setPointerCapture(ev.pointerId)
+   touches.set(ev.pointerId,p)
+   if(touches.size>=2){startPinch=pinchDistance();prev=null;return}
+   prev={...p,key:hit(p),pan:ev.shiftKey||ev.button!==0,slip:0}
+   canvas.style.cursor='grabbing'
+ })
+ canvas.addEventListener('pointermove',ev=>{
+   const p=position(ev)
+   if(touches.has(ev.pointerId))touches.set(ev.pointerId,p)
+   if(touches.size>1){
+     const n=pinchDistance()
+     if(startPinch>0)zoom(n/startPinch)
+     startPinch=n;return
+   }
+   if(!prev){
+     if(touches.size)return
+     const z=hit(p)
+     if(z!==hovered){hovered=z;canvas.style.cursor=z?'pointer':'grab';redraw()}
+     return
+   }
+   const dx=p.x-prev.x,dy=p.y-prev.y
+   prev.x=p.x;prev.y=p.y;prev.slip+=Math.hypot(dx,dy)
+   if(prev.slip<4)return
+   if(prev.pan){camera.tx+=dx;camera.ty+=dy}
+   else if(prev.key){
+     const m=matrix(),v=pos[prev.key],s=project(v,m).s
+     for(let i=0;i<3;i++)v[i]+=(dx*m[0][i]+dy*m[1][i])/s
+   }else{hovered='';rotate(dx*.008,-dy*.008)}
+   redraw()
+ })
+ function up(ev){
+   touches.delete(ev.pointerId)
+   if(ev.type==='pointerup'&&prev&&prev.slip<4&&prev.key)choose(prev.key)
+   prev=null;canvas.style.cursor='grab'
+   if(canvas.hasPointerCapture(ev.pointerId))canvas.releasePointerCapture(ev.pointerId)
+ }
+ canvas.addEventListener('pointerup',up)
+ canvas.addEventListener('pointercancel',up)
+ canvas.addEventListener('pointerleave',()=>{if(!prev){hovered='';redraw()}})
+ canvas.addEventListener('contextmenu',ev=>ev.preventDefault())
+ canvas.addEventListener('wheel',ev=>{ev.preventDefault();const p=position(ev);zoom(Math.exp(Math.max(-.35,Math.min(.35,-ev.deltaY*.0018))),p.x,p.y)},{passive:false})
+ const controls=()=>{
+   const q=input.value.trim().toLowerCase()
+   if(!q)return
+   const k=all.find(k=>pointName(k).toLowerCase()===q)||all.find(k=>[k,pointName(k),...(data[k].defs||[])].some(a=>a.toLowerCase().includes(q)))||all.find(k=>[who[data[k].owner],data[k].note||''].join(' ').toLowerCase().includes(q))
+   if(!k){status.textContent=ui.none;return}
+   input.value=pointName(k);choose(k,true,true)
+ }
+ input.addEventListener('keydown',ev=>{if(ev.key==='Enter')controls()})
+ input.onchange=()=>{if(all.some(k=>pointName(k)===input.value))controls()}
+ function reset(){
+   Object.assign(camera,{yaw:0,pitch:0,magnify:1,tx:0,ty:0,centre:[0,0,0]})
+   Object.assign(pos,structuredClone(layout));scope=0;hovered='';input.value=''
+   allKinds=new Set(['proof','method','idea','context'])
+   present.forEach(g=>visible.add(g))
+   masks=true
+   host.querySelector('[data-cmd=masked]')?.setAttribute('aria-pressed','true')
+   showState=false;labels=1
+   host.querySelector('[data-cmd=states]').setAttribute('aria-pressed','false')
+   host.querySelector('[data-cmd=labels]').textContent=ui.captions[1]
+   host.querySelectorAll('[data-kind]').forEach(x=>x.setAttribute('aria-pressed','true'))
+   fit();describe()
+ }
+ function expand(toggle){
+   host.classList.toggle('enlarged',toggle)
+   document.body.classList.toggle('immersion',toggle)
+   const b=host.querySelector('[data-cmd=expand]')
+   b.setAttribute('aria-pressed',String(toggle))
+   b.textContent=toggle?ui.exit:ui.open;size();fit(false)
+ }
+ host.addEventListener('click',ev=>{
+   const btn=ev.target.closest('button')
+   if(!btn)return
+   const {cmd,entry,kind,state}=btn.dataset
+   if(cmd==='grouping')return changeGrouping(chosen)
+   if(cmd==='masked'){
+     masks=!masks
+     btn.setAttribute('aria-pressed',String(masks))
+     if(!all.some(enabled))visible.add('published')
+     if(!enabled(chosen))choose(all.find(enabled))
+     hovered='';fit();describe();return
+   }
+   if(state){
+     if(!masks&&!all.some(k=>!nonPublic(k)&&data[k].state===state)){
+       masks=true;host.querySelector('[data-cmd=masked]').setAttribute('aria-pressed','true')
+     }
+     if(visible.has(state)){
+       if(visible.size===1||!all.some(k=>enabled(k)&&data[k].state!==state)){status.textContent=ui.allHidden;return}
+       visible.delete(state)
+     }else visible.add(state)
+     hovered=''
+     if(!enabled(chosen))choose(all.find(enabled))
+     fit(false);describe();return
+   }
+   if(cmd==='states'){showState=!showState;btn.setAttribute('aria-pressed',String(showState));redraw();return}
+   if(entry)return choose(entry,true,true)
+   if(kind){
+     if(allKinds.has(kind))allKinds.delete(kind);else allKinds.add(kind)
+     btn.setAttribute('aria-pressed',String(allKinds.has(kind)));describe();if(scope)fit(false);redraw();return
+   }
+   if(cmd==='reset')return reset()
+   if(cmd==='back'&&history.length)return choose(history.pop(),false,true)
+   if(cmd==='expand')return expand(!host.classList.contains('enlarged'))
+   if(cmd==='inc'||cmd==='dec')return zoom(cmd==='inc'?1.35:1/1.35)
+   if(cmd==='centre')return centre()
+   if(cmd==='find')return controls()
+   if(cmd==='labels'){labels=(labels+1)%3;btn.textContent=ui.captions[labels];redraw()}
+   if(modes3.includes(cmd)){
+     scope=modes3.indexOf(cmd)
+     fit(false);describe()
+   }
+ })
+ const esc=ev=>{if(ev.key==='Escape'&&host.classList.contains('enlarged'))expand(false)}
+ document.addEventListener('keydown',esc)
+ canvas.addEventListener('keydown',ev=>{
+   const actions={ArrowUp:()=>rotate(0,.15),ArrowDown:()=>rotate(0,-.15),ArrowLeft:()=>rotate(-.15,0),ArrowRight:()=>rotate(.15,0),'+':()=>zoom(1.25),'=':()=>zoom(1.25),'-':()=>zoom(.8),'r':reset,'R':reset,'f':centre,'F':centre}
+   if(Object.hasOwn(actions,ev.key)){ev.preventDefault();actions[ev.key]()}
+ })
+ function cleanup(){
+   alive=false;observer.disconnect();cancelAnimationFrame(frame)
+   document.removeEventListener('keydown',esc);document.body.classList.remove('immersion')
+   savedSpace={kind:isCode?'lean':'map',anchor:chosen,pos,scope,labels,showState,camera:{...camera}}
+ }
+ disposeSpace=cleanup
+ size()
+ if(!remember||!savedSpace||savedSpace.kind!==mode)fit(false)
+ describe();redraw()
+}
+'use strict'
+const get=id=>document.getElementById(id)
+const e=x=>String(x??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
+const d=JSON.parse(get('data').textContent)
+const who={claude:"Claude",gpt:"GPT",lib:"mathlib",open:"Open question",lab:"Earlier work"}
+const kinds={proof:"Proof",method:"Comparison",idea:"Question",context:"Undisclosed"}
+const ui={
+ "context":"Undisclosed connection",
+ "masked":"Unnamed points",
+ "expandUnits":"Expand groups",
+ "groupUnits":"Fold groups",
+  "status": [
+    "Published",
+    "Under review",
+    "In progress",
+    "Candidate",
+    "External",
+    "Unreleased"
+  ],
+  "legendTitle": "Colour shows status. Select to hide or restore a group.",
+  "group": [
+    "All",
+    "1 hop",
+    "2 hops",
+    "All inputs",
+    "Dependents"
+  ],
+  "research": "Research",
+  "imports": "Lean imports",
+  "paths": [
+    "Within the current graph",
+    "Only direct neighbours",
+    "Direct neighbours and their neighbours",
+    "Follow arrows backwards to all inputs",
+    "Follow arrows forwards to all dependent modules"
+  ],
+  "lookup": [
+    "Find a topic or contributor",
+    "Find a module or declaration"
+  ],
+  "locate": "Find",
+  "open": "Expand",
+  "exit": "Collapse",
+  "exitHint": "Enlarge the graph. Use Esc to return.",
+  "keys": "Interactive three-dimensional graph. Arrow keys rotate, plus and minus zoom, F centres, R resets. The adjacent list also supports keyboard navigation.",
+  "plus": "Zoom in",
+  "minus": "Zoom out",
+  "centre": "Centre on selection",
+  "reset": "Reset",
+  "imported": "Imports",
+  "statusKey": "Status",
+  "authorKey": "Source",
+  "direct": "Direct import",
+  "help": "Drag to rotate. Shift-drag to pan. Scroll or pinch to zoom. Drag a node to move it.",
+  "captions": [
+    "Near labels",
+    "Key labels",
+    "More labels"
+  ],
+  "tagToggle": "Show status",
+  "none": "No match",
+  "back": "← Back",
+  "whole": "Full result",
+  "trace": "Lean imports →",
+  "source": "Lean source",
+  "mathSource": "Pinned mathlib source",
+  "mathNote": "Direct library entry. Imports inside mathlib are outside this graph.",
+  "codeIn": "Direct imports",
+  "codeOut": "Imported by",
+  "thingsIn": "Incoming",
+  "thingsOut": "Outgoing",
+  "nodes": " nodes",
+  "units": " modules",
+  "edges": " edges",
+  "empty": "No labelled declarations",
+  "pin": "Spatial distance has no mathematical meaning.",
+  "fallback": "Read the argument",
+  "credits": "Shapes identify recorded AI assistance under the direction of zh3nggg.",
+  "allHidden": "Keep one group visible",
+  "codeDesc": " implementation modules and {n} direct mathlib entries. Each arrow goes from a dependency to the file importing it. This view does not trace uses of individual theorems.",
+  "graphDesc": "Solid arrows mark uses in an argument. Dashes connect methods or comparisons. Dotted arrows lead to questions. Select a node to see the evidence.",
+  "more": "How to read this map",
+  "edgeSource": "Source",
+  "codeCount": "Showing ",
+  "inView": "Selected",
+  "title": d.name
+}
+let mode, focusNode='', leanKey='', mapKey='main'
+const defaultLean=d.firstFile
+const locate=()=>d.graph.charts[0]
+const spaceFoot=()=>'<a href="#index" class="indexLink">Text index ↓</a>'
+const creditLink=()=>'<a href="#about">Read the key ↓</a>'
+const spaceRoute=(k,code)=>code?'#lean/'+k:'#research/'+k
+function reverseRoute(k,isCode){
+  if(!isCode)return 'map/'+k
+  const entries=Object.entries(d.graph.concepts)
+  const topic=entries.find(([,n])=>n.file===k)||entries.find(([,n])=>n.extras?.includes(k)||folded[k]?.members?.includes(n.file))
+  return 'map/'+(topic?.[0]||focusNode||d.start)
+}
+const mapBtn=(k,v)=>`<button class="jump" data-route="map/${e(k)}">${e(v)} →</button>`
+function links(items){
+ return `<div class="links">${items.map(([t,u])=>`<a href="${e(u)}" target="_blank" rel="noopener noreferrer">${e(t)} ↗</a>`).join('')}</div>`
+}
+const graph=get('viewer')
+let detail=false
+const folded=d.graph.files
+const detailed={...folded,...d.graph.expanded}
+for(const key of d.graph.labels.groups)delete detailed[key]
+const maskText=f=>f.members
+ ? f.members.length+' unnamed modules are folded into this group. Expand the groups to inspect their internal connections. The group is marked in progress if any member is still being developed.'
+ : 'Only an anonymous position in the module graph is shown. Library names and source identifiers are withheld. These links are outside the verified public import count.'
+function inventoryText(code,q){
+ if(!code)return ui.graphDesc+' '+q.topics+' unnamed points show '+q.connections+' connections to ongoing work.'
+ return q.internal+' published modules, '+q.external+' mathlib entries and '+q.direct+' direct imports. Arrows run from an imported module to the importing file.'+(q.anonymous?' The '+q.anonymous+' unlisted modules have separate counts.':'')
+}
+function inventoryStats(code,visible,edges,data,grouped){
+ const n=[...visible].filter(k=>data[k].masked).length
+ const m=edges.filter(x=>x[2]==='context').length
+ const word=code?(grouped?'groups':'unnamed'):'unnamed'
+ return (visible.size-n)+(code?' modules':' nodes')+' · '+(edges.length-m)+(code?' imports':' links')+(n?'  +  '+n+' '+word:'')
+}
+function changeGrouping(chosen){
+ const n=d.graph.files[chosen]
+ detail=!detail
+ navigate('lean/'+(n.masked?(detail?n.members[0]:n.group):chosen))
+}
+function render(){
+  let [route,key]=location.hash.slice(1).split('/')
+  if(['about','index'].includes(route)&&mode)return
+  disposeSpace()
+  mode=route==='lean'&&defaultLean?'lean':'map'
+  if(mode==='lean'){
+    if(d.graph.labels.groups.includes(key))detail=false
+    if(d.graph.labels.modules.includes(key))detail=true
+    d.graph.files=detail?detailed:folded
+    d.graph.positions.code=detail?d.graph.detailed:d.graph.overview
+    leanKey=Object.hasOwn(d.graph.files,key)?key:defaultLean
+  }
+  else focusNode=Object.hasOwn(d.graph.concepts,key)?key:d.start
+  document.title=(mode==='lean'?'Lean dependencies':'Research map')+' · '+d.name
+  space(graph)
+}
+function navigate(route){
+  const [name,key]=route.split('/')
+  const destination=spaceRoute(key||d.start,name==='lean')
+  if(location.hash===destination)render()
+  else location.hash=destination
+}
+graph.addEventListener('click',ev=>{
+ const a=ev.target.closest('[data-route]')
+ if(a)navigate(a.dataset.route)
+})
+function openIndex(){
+ const list=get('index').querySelector('details')
+ if(list)list.open=true
+ get('index').scrollIntoView({block:'start'})
+}
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#index'){openIndex();return}
+  if(location.hash==='#about')return
+  render()
+  if(graph.getBoundingClientRect().top<0)graph.scrollIntoView({block:'start'})
+})
+get('index').addEventListener('click',ev=>{
+ const a=ev.target.closest('a[href^="#"]')
+ if(a&&location.hash===a.getAttribute('href'))graph.scrollIntoView()
+})
+render()
+if(location.hash==='#index')requestAnimationFrame(openIndex)</script>
+</body>
+</html>

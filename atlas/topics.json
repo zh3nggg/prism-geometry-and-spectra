@@ -1,0 +1,253 @@
+{
+  "topics": [
+    {
+      "id": "containers",
+      "label": "Finite spectral vectors",
+      "grade": "P",
+      "note": "One cube contains a replacement for all first k entries at once. In dimension D its side grows at most as n^((D−1)/D) at fixed volume. A large enough injectivity radius gives the same upper set on a flat manifold with an ambient rank-d bundle. Here n = ⌈k/d⌉.",
+      "ref": "projects/flat-domains/flat-containers.md:31-42",
+      "owner": "gpt"
+    },
+    {
+      "id": "profiles",
+      "label": "Upper sets",
+      "grade": "D",
+      "note": "A point belongs to the upper set when a competitor has no larger value in any coordinate. Each comparison uses one competitor for the whole vector.",
+      "ref": "projects/flat-domains/flat-containers.md:14-29",
+      "owner": "gpt"
+    },
+    {
+      "id": "bounded",
+      "label": "Bounded replacements",
+      "grade": "E",
+      "note": "Mazzoleni and Pratelli obtain simultaneous replacements inside a cube for bounded eigenvalue. Their argument also uses a reference domain.",
+      "ref": "projects/flat-domains/flat-containers.md:83-85",
+      "paper": "https://arxiv.org/pdf/1112.0203v1#page=5",
+      "owner": "lab"
+    },
+    {
+      "id": "diameter-prior",
+      "label": "Diameter and perimeter",
+      "grade": "E",
+      "note": "Bucur and Mazzoleni give a diameter bound depending on dimension and the spectral window, with perimeter control.",
+      "ref": "projects/flat-domains/flat-containers.md:87-89",
+      "paper": "https://arxiv.org/pdf/1410.5179v1#page=2",
+      "owner": "lab"
+    },
+    {
+      "id": "slices",
+      "label": "One level for all trial spaces",
+      "grade": "P",
+      "note": "Partition the sections into pieces of equal mass. A common level lets one cutoff control all the initial Rayleigh quotients.",
+      "ref": "projects/flat-domains/flat-containers.md:133-164",
+      "owner": "gpt"
+    },
+    {
+      "id": "surfaces",
+      "label": "Explicit surface constants",
+      "grade": "P",
+      "note": "For E > 12 the spectral window comparison holds when the squared period parameter divided by area is at least 5E/8. For the entire first k entries use 375⌈k/d⌉/8.",
+      "ref": "projects/flat-domains/flat-containers.md:44-65",
+      "owner": "gpt"
+    },
+    {
+      "id": "cube",
+      "label": "Euclidean compression",
+      "grade": "P",
+      "note": "Successive cuts and rescalings fit a simultaneous replacement inside a cube. The construction also gives strict room at the planar endpoint.",
+      "ref": "projects/flat-domains/flat-containers.md:280-305",
+      "owner": "gpt"
+    },
+    {
+      "id": "spherical",
+      "label": "Opening a flat manifold",
+      "grade": "P",
+      "note": "Spherical families of sections give control of volume loss in coordinates on the flat manifold. An injectivity radius bound permits the comparison with Euclidean space.",
+      "ref": "projects/flat-domains/flat-containers.md:307-364",
+      "owner": "gpt"
+    },
+    {
+      "id": "cutoff",
+      "label": "Removing the window",
+      "grade": "P",
+      "note": "A reference-domain argument controls the entire list after improving its low initial segment. The remaining entries already exceed the threshold.",
+      "ref": "projects/flat-domains/flat-containers.md:366-413",
+      "owner": "gpt"
+    },
+    {
+      "id": "objectives",
+      "label": "Optimisation and closure",
+      "grade": "P",
+      "note": "Mutual comparison transfers open infima and attainment for monotone objectives. In the quasi-open class the common upper set is closed and lower semicontinuous monotone objectives attain a minimum.",
+      "ref": "projects/flat-domains/flat-containers.md:419-427",
+      "owner": "gpt"
+    },
+    {
+      "id": "diameters",
+      "label": "Size of the original pieces",
+      "grade": "P",
+      "note": "For a weakly minimal scalar set, the sum of diameters has the same energy order as the container bound. For quasi-open sets the decomposition preserves the full Dirichlet spectrum, up to sets of zero capacity.",
+      "ref": "projects/flat-domains/flat-containers.md:429-456",
+      "owner": "gpt"
+    },
+    {
+      "id": "polar",
+      "label": "Polar splitting",
+      "grade": "P",
+      "note": "The deleted interfaces in the partition have zero Sobolev capacity. The Dirichlet forms split without dropping any eigenvalue.",
+      "ref": "projects/flat-domains/flat-containers.md:476-496",
+      "owner": "gpt"
+    },
+    {
+      "id": "prefixes",
+      "label": "Common-level implication",
+      "grade": "L",
+      "note": "Assume the scalar layer and trial inequalities, including E ≥ 18. A single level improves every coordinate by a common positive fraction.",
+      "ref": "projects/flat-domains/flat-containers.md:465-467",
+      "file": "Prism.ContainerProof",
+      "lean": "lean/Prism/ContainerProof.lean:213-219",
+      "owner": "gpt"
+    },
+    {
+      "id": "ratio",
+      "label": "Scalar ratio implication",
+      "grade": "L",
+      "note": "Assume the stated Riesz comparison in scalar form above its threshold. The conclusion bounds j times the later entry by three times n times the earlier one.",
+      "ref": "projects/flat-domains/flat-containers.md:468-470",
+      "file": "Prism.ContainerProof",
+      "lean": "lean/Prism/ContainerProof.lean:288-290",
+      "owner": "gpt"
+    },
+    {
+      "id": "envelope",
+      "label": "Abstract profile comparison",
+      "grade": "L",
+      "note": "The profile identity assumes the ratio bound, the low-segment comparison, its realisation in the square, chart inclusions and a reference profile. Section 8 specifies the indexing convention.",
+      "ref": "projects/flat-domains/flat-containers.md:468-472",
+      "file": "Prism.ContainerProof",
+      "lean": "lean/Prism/ContainerProof.lean:405-417",
+      "owner": "gpt"
+    }
+  ],
+  "edges": [
+    [
+      "profiles",
+      "containers",
+      "proof",
+      "The theorem uses simultaneous domination in every coordinate.",
+      "projects/flat-domains/flat-containers.md:25-42"
+    ],
+    [
+      "bounded",
+      "containers",
+      "method",
+      "An earlier simultaneous bounded replacement motivates the quantitative window and the reference-domain step.",
+      "projects/flat-domains/flat-containers.md:83-89"
+    ],
+    [
+      "diameter-prior",
+      "diameters",
+      "method",
+      "The sum of component diameters occurs in earlier work. Here the bound is applied to pieces of the original optimiser.",
+      "projects/flat-domains/flat-containers.md:87-89"
+    ],
+    [
+      "slices",
+      "cube",
+      "proof",
+      "Apply the common cutoff to parallel planes and repeat in each direction.",
+      "projects/flat-domains/flat-containers.md:280-305"
+    ],
+    [
+      "slices",
+      "spherical",
+      "proof",
+      "Change to spherical sections and track the available mass.",
+      "projects/flat-domains/flat-containers.md:311-354"
+    ],
+    [
+      "slices",
+      "surfaces",
+      "proof",
+      "The surface section estimate and a common improving level give explicit constants.",
+      "projects/flat-domains/flat-containers.md:223-278"
+    ],
+    [
+      "cube",
+      "containers",
+      "proof",
+      "Compress the Euclidean vector after the replacement.",
+      "projects/flat-domains/flat-containers.md:280-305"
+    ],
+    [
+      "spherical",
+      "containers",
+      "proof",
+      "Cut and open the manifold within the injectivity radius bound.",
+      "projects/flat-domains/flat-containers.md:356-364"
+    ],
+    [
+      "cutoff",
+      "containers",
+      "proof",
+      "Complete the eigenvalue list to remove the energy window.",
+      "projects/flat-domains/flat-containers.md:411-413"
+    ],
+    [
+      "cutoff",
+      "surfaces",
+      "proof",
+      "The same completion uses the explicit planar threshold 75n.",
+      "projects/flat-domains/flat-containers.md:411-413"
+    ],
+    [
+      "containers",
+      "objectives",
+      "proof",
+      "Transfer into a bounded cube allows compactness for quasi-open competitors.",
+      "projects/flat-domains/flat-containers.md:419-427"
+    ],
+    [
+      "surfaces",
+      "objectives",
+      "proof",
+      "Use the explicit surface comparison for a monotone objective.",
+      "projects/flat-domains/flat-containers.md:413-417"
+    ],
+    [
+      "cube",
+      "diameters",
+      "proof",
+      "A profitable cut would violate the assumed absence of simultaneous strict improvement.",
+      "projects/flat-domains/flat-containers.md:429-445"
+    ],
+    [
+      "polar",
+      "diameters",
+      "proof",
+      "The splitting step preserves the full spectrum of the quasi-open set.",
+      "projects/flat-domains/flat-containers.md:476-496"
+    ],
+    [
+      "prefixes",
+      "slices",
+      "method",
+      "The formal implication isolates the common-level step under scalar hypotheses.",
+      "projects/flat-domains/flat-containers.md:465-467"
+    ],
+    [
+      "ratio",
+      "cutoff",
+      "method",
+      "The checked scalar rearrangement takes its analytic input as a hypothesis.",
+      "projects/flat-domains/flat-containers.md:468-470"
+    ],
+    [
+      "envelope",
+      "surfaces",
+      "method",
+      "The profile theorem formalises the final implication given geometric inputs.",
+      "projects/flat-domains/flat-containers.md:468-472"
+    ]
+  ]
+}

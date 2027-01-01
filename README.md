@@ -10,6 +10,15 @@ For any open set of volume V in Euclidean space, a single replacement of the sam
 
 [Project directory](projects/README.md) · [Claims and grades](STATUS.md) · [Publication record](HISTORY.md) · [Corrections](CORRECTIONS.md)
 
+## Explore the research
+
+<a href="https://zh3nggg.github.io/prism-geometry-and-spectra/#research/containers"><img src="docs/research.svg" width="49%" alt="Open the three-dimensional research map"></a>
+<a href="https://zh3nggg.github.io/prism-geometry-and-spectra/#lean/Prism.ContainerProof"><img src="docs/lean.svg" width="49%" alt="Trace direct Lean imports"></a>
+
+**[Research map](https://zh3nggg.github.io/prism-geometry-and-spectra/#research/containers)** · **[Lean dependencies](https://zh3nggg.github.io/prism-geometry-and-spectra/#lean/Prism.ContainerProof)** · [Text index](https://zh3nggg.github.io/prism-geometry-and-spectra/#index) · [Offline HTML](https://github.com/zh3nggg/prism-geometry-and-spectra/raw/refs/heads/main/docs/index.html)
+
+Colour indicates status. Shape identifies recorded AI assistance. Choose a topic to see the argument and its sources. Unnamed points show relationships only. They make no claim to a result or to priority.
+
 ## Research projects
 
 | Project | Central question |

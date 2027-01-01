@@ -6,7 +6,7 @@
 
 For any open set of volume V in Euclidean space, a single replacement of the same volume fits into a cube and has no larger eigenvalue at any of the first k indices. In dimension D ≥ 2 the side required is at most a dimensional constant times V^(1/D) n^((D−1)/D), where n = ⌈k/d⌉ for bundle rank d. The same comparison works in both directions on complete flat manifolds with sufficiently large injectivity radius and a flat unitary bundle defined on the entire manifold.
 
-The paper and its claim register are in this revision.
+[Original paper](https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/projects/flat-domains/flat-containers.md) · [Claim register](https://github.com/zh3nggg/prism-geometry-and-spectra/blob/4a03644c3ca5d579db8565cd3485ba06c0c691a8/STATUS.md) · [Research commit](https://github.com/zh3nggg/prism-geometry-and-spectra/commit/4a03644c3ca5d579db8565cd3485ba06c0c691a8)
 
 ## Verifying a revision
 

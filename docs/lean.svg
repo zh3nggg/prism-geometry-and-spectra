@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="434" viewBox="0 0 840 434" role="img" aria-labelledby="tit desc">
+  <title id="tit">PRISM · Lean dependencies</title><desc id="desc">1 modules  ·  9 imports. Select to open the interactive three-dimensional view.</desc>
+  <defs><radialGradient id="bg" cy="50%" r="80%"><stop stop-color="#193e4d"/><stop offset="1" stop-color="#0b202e"/></radialGradient></defs>
+  <rect x="1" y="1" width="838" height="432" rx="24" fill="url(#bg)"/>
+  <text x="31" y="53" font-family="Segoe UI,Arial,sans-serif" font-size="39" font-weight="650" fill="#fff">Lean dependencies</text><text x="32" y="87" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="450" fill="#bcd5df">1 modules  ·  9 imports</text>
+  <circle cx="783" cy="51" r="26" fill="#284c59"/><path d="M772 62l22-22m-20 0h20v20" fill="none" stroke="#dcfff4" stroke-width="3.5" stroke-linecap="round"/>
+<g opacity="0.32"><path d="M576.8 189.7L555.7 218.7" stroke="#93b7c8" stroke-width="1.4" /><path d="M555.7 218.7l3.8 -2.2l-3 -2.2Z" fill="#93b7c8"/></g>
+<g opacity="0.32"><path d="M600.5 156.2L583.7 180" stroke="#93b7c8" stroke-width="1.4" /><path d="M583.7 180l3.8 -2.2l-3 -2.1Z" fill="#93b7c8"/></g>
+<g opacity="0.32"><path d="M734.8 354.2L724.5 342" stroke="#93b7c8" stroke-width="1.4" /><path d="M724.5 342l1.2 4.2l2.8 -2.4Z" fill="#93b7c8"/></g>
+<g opacity="0.32"><path d="M757.9 307.8L725.3 333.7" stroke="#93b7c8" stroke-width="1.4" /><path d="M725.3 333.7l4.3 -1l-2.3 -2.9Z" fill="#93b7c8"/></g>
+<g opacity="0.32"><path d="M740 353.4L758.9 311.1" stroke="#93b7c8" stroke-width="1.4" /><path d="M758.9 311.1l-3.3 2.9l3.4 1.5Z" fill="#93b7c8"/></g>
+<g opacity="0.32"><path d="M775.8 321.4L766.3 310.1" stroke="#93b7c8" stroke-width="1.4" /><path d="M766.3 310.1l1.2 4.2l2.8 -2.4Z" fill="#93b7c8"/></g>
+<g opacity="0.32"><path d="M741.9 354.9L773.5 329.6" stroke="#93b7c8" stroke-width="1.4" /><path d="M773.5 329.6l-4.3 1.1l2.3 2.9Z" fill="#93b7c8"/></g>
+<g opacity="1"><path d="M427.1 291.7L354.5 304.8" stroke="#ffedcd" stroke-width="3.8" /><path d="M354.5 304.8l10.7 2.8l-1.6 -9.1Z" fill="#ffedcd"/></g>
+<g opacity="1"><path d="M308.1 268.2L330.3 295.7" stroke="#ffedcd" stroke-width="3.8" /><path d="M330.3 295.7l-2.7 -10.7l-7.2 5.8Z" fill="#ffedcd"/></g>
+<g opacity="1"><path d="M301.7 325.6L326.2 313.9" stroke="#ffedcd" stroke-width="3.8" /><path d="M326.2 313.9l-11 0.2l4 8.3Z" fill="#ffedcd"/></g>
+<g opacity="1"><path d="M372.6 264.8L348.9 295.5" stroke="#ffedcd" stroke-width="3.8" /><path d="M348.9 295.5l9.8 -5.1l-7.3 -5.6Z" fill="#ffedcd"/></g>
+<g opacity="1"><path d="M292.7 346.5L328.2 317" stroke="#ffedcd" stroke-width="3.8" /><path d="M328.2 317l-10.6 2.9l5.9 7.1Z" fill="#ffedcd"/></g>
+<g opacity="1"><path d="M394.9 346.6L351.9 316.1" stroke="#ffedcd" stroke-width="3.8" /><path d="M351.9 316.1l5.5 9.5l5.3 -7.5Z" fill="#ffedcd"/></g>
+<g opacity="1"><path d="M224.9 295.3L324.8 305.8" stroke="#ffedcd" stroke-width="3.8" /><path d="M324.8 305.8l-9.5 -5.6l-1 9.1Z" fill="#ffedcd"/></g>
+<g opacity="1"><path d="M403.1 317.8L354.5 309.8" stroke="#ffedcd" stroke-width="3.8" /><path d="M354.5 309.8l9.1 6.2l1.5 -9.1Z" fill="#ffedcd"/></g>
+<g opacity="1"><path d="M297.9 293.1L325.5 302.6" stroke="#ffedcd" stroke-width="3.8" /><path d="M325.5 302.6l-8 -7.6l-3 8.7Z" fill="#ffedcd"/></g>
+<path d="M427 290.5l3.5 -7h7l3.5 7-3.5 7h-7Z" stroke="#c0d0e0" stroke-width="2" fill="none"/>
+<path d="M296.7 262.7l3.5 -7h7l3.5 7-3.5 7h-7Z" stroke="#c0d0e0" stroke-width="2" fill="none"/>
+<path d="M288.4 328.6l3.5 -7h7l3.5 7-3.5 7h-7Z" stroke="#c0d0e0" stroke-width="2" fill="none"/>
+<path d="M369.9 259.3l3.5 -7h7l3.5 7-3.5 7h-7Z" stroke="#c0d0e0" stroke-width="2" fill="none"/>
+<path d="M280.3 351l3.5 -7h7l3.5 7-3.5 7h-7Z" stroke="#c0d0e0" stroke-width="2" fill="none"/>
+<path d="M393.6 350.7l3.5 -7h7l3.5 7-3.5 7h-7Z" stroke="#c0d0e0" stroke-width="2" fill="none"/>
+<path d="M210.9 294.6l3.5 -7h7l3.5 7-3.5 7h-7Z" stroke="#c0d0e0" stroke-width="2" fill="none"/>
+<path d="M403 318.9l3.5 -7h7l3.5 7-3.5 7h-7Z" stroke="#c0d0e0" stroke-width="2" fill="none"/>
+<path d="M286.2 291.2l3 -6h6l3 6-3 6h-6Z" stroke="#c0d0e0" stroke-width="2" fill="none"/>
+<circle cx="551" cy="225.2" r="6" fill="#f5a296"/>
+<circle cx="579.7" cy="185.7" r="5" fill="#f5a296"/>
+<circle cx="603.4" cy="152.1" r="5" fill="#f5a296"/>
+<circle cx="720.6" cy="337.4" r="4" fill="#f5a296"/>
+<circle cx="761.8" cy="304.7" r="5" fill="#f5a296"/>
+<circle cx="738" cy="358" r="5" fill="#f5a296"/>
+<circle cx="779" cy="325.2" r="5" fill="#f5a296"/>
+<circle cx="244.4" cy="118" r="5" fill="#f5a296"/>
+<circle cx="678.9" cy="189.3" r="4" fill="#f5a296"/>
+<circle cx="518.4" cy="244.5" r="4" fill="#f5a296"/>
+<circle cx="176.2" cy="192.7" r="5" fill="#f5a296"/>
+<circle cx="51" cy="337.2" r="4" fill="#f5a296"/>
+<circle cx="411.3" cy="138.7" r="4" fill="#f5a296"/>
+<circle cx="339.7" cy="307.4" r="19" fill="#082132" stroke="white" stroke-width="3"/>
+<circle cx="339.7" cy="307.4" r="13" fill="#54dfbc"/>
+<path d="M31 382H809" stroke="#3b5967"/><text x="31" y="416" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="500" fill="#e1f4ef">●  GPT       ⬡  mathlib</text>
+   <rect x="414" y="400" width="15" height="15" rx="3" fill="#54dfbc"/><text x="440" y="416" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="500" fill="#d3e2e8">Published</text>
+   <rect x="610" y="400" width="15" height="15" rx="3" fill="#f5a296"/><text x="636" y="416" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="500" fill="#d3e2e8">Unreleased</text></svg>

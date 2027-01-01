@@ -1,0 +1,8 @@
+{
+  "name": "PRISM",
+  "slug": "prism-geometry-and-spectra",
+  "field": "Geometry and spectra",
+  "start": "containers",
+  "namespace": "Prism",
+  "firstFile": "Prism.ContainerProof"
+}
