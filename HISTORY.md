@@ -24,6 +24,8 @@ The source revision was confirmed public via GitHub by 2027-01-01 08:55:22 UTC. 
 
 The revision fixes the papers, the integer witnesses and all 314 implementation modules. The [verification record](VERIFICATION.md) distinguishes the four planar hypotheses from the unconditional numerical theorems.
 
+The source revision was confirmed public via GitHub by 2027-01-01 11:41:46 UTC. The [online research and proof maps](https://zh3nggg.github.io/prism-geometry-and-spectra/#research/yang-ladder) were verified by 2027-01-01 11:42:40 UTC. GitHub published [v0.3.0](https://github.com/zh3nggg/prism-geometry-and-spectra/releases/tag/v0.3.0) on 2027-01-01 11:42:54 UTC.
+
 ## Verifying a revision
 
 The paper, claim register and any checked sources belong to the same Git tree. Use the full commit identifier for citations. The navigation and diagrams can change independently. A commit timestamp alone is not a public release date. No priority claim is based on private drafts or unnamed points.
