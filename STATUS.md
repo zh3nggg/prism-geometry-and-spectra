@@ -2,11 +2,45 @@
 
 [PRISM](README.md) · [Project directory](projects/README.md) · [Dated source versions](HISTORY.md) · [Corrections](CORRECTIONS.md)
 
+## Optimal growth under Yang’s inequalities
+
+[Optimal growth under Yang’s inequalities](projects/yang-inequalities/extremal.md) · [Row moments](projects/yang-inequalities/moments.md) · [Plane](projects/yang-inequalities/plane.md) · [Certificate](projects/yang-inequalities/certificate.md)
+
+Here d > 0 is real and a₀ = 1. K is the largest possible limit of aₙ/n^(2/d), and Tₙ is the best sum of n ordered entries. The numerical results do not assert that a domain has the extremal spectrum.
+
+| Claim | Grade | Where |
+|---|---|---|
+| With a₀ = 1 and d > 0, every feasible real sequence has a limiting coefficient. It has a unique maximizer, which is strictly increasing. | L | [Argument](projects/yang-inequalities/extremal.md?plain=1#L36) · [sharp_weyl](lean/Gpt/YangDimensionWeyl.lean#L66) · [structure_bound](lean/Gpt/YangDimensionSteep.lean#L103) |
+| The upper-root sequence maximizes exactly for d ≤ 4. For d > 4 one strict inequality at any sufficiently large odd index suffices to beat it. | L | [Argument](projects/yang-inequalities/extremal.md?plain=1#L48) · [critical_dimension](lean/Gpt/YangDimensionTransition.lean#L103) · [defect_identity](lean/Gpt/YangDimensionForm.lean#L114) |
+| With equality at every index, even allowing repeated levels in nondecreasing sequences, the upper-root sequence uniquely maximizes the limiting coefficient. | L | [Argument](projects/yang-inequalities/extremal.md?plain=1#L55) · [rigidity_with_repetitions](lean/Gpt/YangDimensionRepeated.lean#L94) |
+| Each ordered maximizing prefix is unique. Its last entry divided by m^(2/d) decreases strictly to ρ K, where ρ = 2((d+4)/(2d+4))^(1+2/d). | L | [Argument](projects/yang-inequalities/extremal.md?plain=1#L57) · [order_of_optimization](lean/Gpt/YangDimensionRealization.lean#L101) · [prefix_unique](lean/Gpt/YangDimensionRealization.lean#L76) |
+| Every array of asymptotically maximizing rows converges at each fixed coordinate to the one-sequence maximizer. | L | [Argument](projects/yang-inequalities/extremal.md?plain=1#L64) · [stable](lean/Gpt/YangDimensionStability.lean#L61) |
+| For d ≥ 4, explicit bounds for K from an optimal N-term sum have endpoint ratio at most 1 + 2/N². | L | [Argument](projects/yang-inequalities/extremal.md?plain=1#L68) · [finite_quadratic](lean/Gpt/YangDimensionRate.lean#L52) · [sharp_prefix](lean/Gpt/YangDimensionSymmetric.lean#L104) |
+| At d = 5, 4667.832780505 < T₄₀₀ < 4667.832780599 and 1.48716097 < K < 1.48716668. Lean checks the integer witnesses. | L | [Argument](projects/yang-inequalities/extremal.md?plain=1#L461) · [certified](lean/Gpt/YangDimensionDigits.lean#L21) |
+| The upper-root sequence is a known Delannoy polynomial sequence. Its coefficient is 2ˢ/Γ(1+s), with s = 2/d. | P | [Argument](projects/yang-inequalities/extremal.md?plain=1#L151) |
+| For positive, ordered, divergent sequences, Yang inequalities are equivalent to exact symmetric nonnegative row moments and to the finite multiplier tests. | L | [Argument](projects/yang-inequalities/moments.md?plain=1#L40) · [equivalence](lean/Gpt/FlatDomainRowsMatrix.lean#L189) · [dual_iff](lean/Gpt/FlatDomainRowsDual.lean#L177) |
+| One matrix realizes every permitted edge. Every feasible finite nondecreasing prefix of positive levels has an exact extension. | L | [Argument](projects/yang-inequalities/moments.md?plain=1#L50) · [maximal](lean/Gpt/FlatDomainRowsMax.lean#L134) · [finite_exact](lean/Gpt/FlatDomainRowsExtend.lean#L239) |
+| An explicit finite envelope in dimension two. The best single sequence gives coefficient 2. Maximizing anew gives 9/4. | L | [Argument](projects/yang-inequalities/plane.md?plain=1#L20) · [exact_maximum](lean/Gpt/FlatDomainOddMatrix.lean#L604) · [order_of_limits](lean/Gpt/FlatDomainOddFixed.lean#L391) |
+| For an open set in the plane of finite positive area, λₘ₊₁ ≤ (19/9)mλ₁ for m ≥ 2 and λₘ₊₁ ≤ (361/192)mλ₁ for m ≥ 6. | L | [Argument](projects/yang-inequalities/plane.md?plain=1#L47) · [uniform](lean/Gpt/FlatDomainOddGeometry.lean#L123) · [large](lean/Gpt/FlatDomainOddGeometry.lean#L116) · [separation](lean/Gpt/FlatDomainOddGeometry.lean#L137) |
+
+## A different unitary phase at every rank
+
+[A different unitary phase at every rank](projects/flat-domains/phases.md) · [Planar inputs](projects/flat-domains/phases.md#remaining-input-from-the-plane) · [Verification](VERIFICATION.md)
+
+The circumference is P, the area V. The scalar levels are minimized separately over unitary phases and multiplied by V/π. The last three statements are Lean implications with the four displayed planar bounds as hypotheses. There is no assertion of a Pólya inequality at every index.
+
+| Claim | Grade | Where |
+|---|---|---|
+| For unitary holonomies of rank d allowed to vary with the index, the minimum profile repeats each scalar phase minimum d times. No planar estimate is needed. | L | [Argument](projects/flat-domains/phases.md?plain=1#L50) · [exact_min](lean/Gpt/FlatDomainPhaseMatrix.lean#L75) · [optimum](lean/Gpt/FlatDomainPhaseOrders.lean#L60) |
+| Assuming the four planar estimates and P² ≥ 10πV, the sum through k is at least 2k(k+1), plus 0.15k√k from k = 6 onwards. | L | [Argument](projects/flat-domains/phases.md?plain=1#L35) · [prefix_bound](lean/Gpt/FlatDomainWideMain.lean#L55) · [Stock.all](lean/Gpt/FlatDomainWideBase.lean#L80) |
+| With the same inputs, the discrete Weyl comparison holds for every Riesz order ≥ 0.97, strictly for E > 4. | L | [Argument](projects/flat-domains/phases.md?plain=1#L36) · [comparison](lean/Gpt/FlatDomainWideMain.lean#L51) · [global](lean/Gpt/FlatDomainWideMain.lean#L62) |
+| With the same inputs, each [N,16N] for integer N ≥ 2²⁰ contains disjoint runs of ⌈√N/512⌉+1 ranks covering at least N/1000 integers. The accompanying windows work for all orders, ranks and holonomies. | L | [Argument](projects/flat-domains/phases.md?plain=1#L43) · [simultaneous](lean/Gpt/FlatDomainWideMain.lean#L76) · [blocks](lean/Gpt/FlatDomainWideMarks.lean#L171) |
+
 ## When Dirichlet spectra on a flat cylinder become planar
 
 [Paper](projects/flat-domains/cylinders.md) · [Lean entry](lean/Gpt/FlatDomainRiseCap.lean) · [Source checksums](lean/CYLINDERS.sha256)
 
-The new paper treats open sets of fixed positive area. A probe specifies an ambient unitary operator of finite complex rank d and an index j. Its effective index is ⌈j/d⌉. The circumference is P, the constant D is (13/3)(1 + 10/(3 sinh²(9/4))), and Lₙ² = DV⌊21n/5⌋ for area V. A weak minimizer admits no strict simultaneous improvement for the chosen nonempty family of tests.
+The cylinder paper treats open sets of fixed positive area. A probe specifies an ambient unitary operator of finite complex rank d and an index j. Its effective index is ⌈j/d⌉. The circumference is P, the constant D is (13/3)(1 + 10/(3 sinh²(9/4))), and Lₙ² = DV⌊21n/5⌋ for area V. A weak minimizer admits no strict simultaneous improvement for the chosen nonempty family of tests.
 
 | Claim | Grade | Where |
 |---|---|---|

@@ -2,9 +2,9 @@
   "name": "PRISM",
   "slug": "prism-geometry-and-spectra",
   "field": "Geometry and spectra",
-  "start": "cylinders",
+  "start": "yang-ladder",
   "namespace": "Prism",
-  "firstFile": "Gpt.FlatDomainRiseCap",
+  "firstFile": "Gpt.YangDimensionDigits",
   "namespaces": [
     "Prism",
     "Gpt"

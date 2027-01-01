@@ -18,6 +18,12 @@ This revision fixes the paper, the 174 implementation modules and the axiom driv
 
 The source revision was confirmed public via GitHub by 2027-01-01 08:55:22 UTC. The [online research and proof maps](https://zh3nggg.github.io/prism-geometry-and-spectra/#research/cylinders) were verified by 2027-01-01 08:56:06 UTC. GitHub published [v0.2.0](https://github.com/zh3nggg/prism-geometry-and-spectra/releases/tag/v0.2.0) on 2027-01-01 08:56:21 UTC.
 
+## Growth and phase minima
+
+[Optimal growth under Yang’s inequalities](projects/yang-inequalities/extremal.md) · [A different unitary phase at every rank](projects/flat-domains/phases.md) · [Source revision 09890d3212f3](https://github.com/zh3nggg/prism-geometry-and-spectra/commit/09890d3212f37f538875ec404257bfb992bbe388)
+
+The revision fixes the papers, the integer witnesses and all 314 implementation modules. The [verification record](VERIFICATION.md) distinguishes the four planar hypotheses from the unconditional numerical theorems.
+
 ## Verifying a revision
 
 The paper, claim register and any checked sources belong to the same Git tree. Use the full commit identifier for citations. The navigation and diagrams can change independently. A commit timestamp alone is not a public release date. No priority claim is based on private drafts or unnamed points.

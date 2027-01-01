@@ -6,6 +6,10 @@
 
 An open set of finite area has a sequence of Dirichlet eigenvalues, counted with multiplicity. Multiply the first k by the area to remove the scale. Compare the sets of vectors that can be bounded coordinate by coordinate by these spectra.
 
+## [A different unitary phase at every rank](phases.md)
+
+Four planar estimates imply a discrete Weyl comparison on a cylinder even if the minimizing phase changes with each index. [The proof](phase-methods.md) opens a long cover and averages over phases. [The main theorem](phases.md#1-statement) takes P² ≥ 10πV and states the hypotheses left explicit in Lean.
+
 ## [When Dirichlet spectra on a flat cylinder become planar](cylinders.md)
 
 Fix the area first. Can one choose an equal-area replacement before the rank, the ambient unitary twist and the spectral index are known? The cylinder paper gives three ways to set the required circumference.
@@ -40,7 +44,7 @@ Find a single competing domain that improves all the first k entries simultaneou
 
 ## Sums and phases
 
-At fixed circumference, ask how the domain area controls the sum of the first k eigenvalues. All modes see the same ambient phase.
+At fixed circumference, ask how the domain area controls the sum of the first k eigenvalues. A common phase is one option. Minimizing separately at every index gives the stronger comparison in the [phase paper](phases.md).
 
 ## What to check
 

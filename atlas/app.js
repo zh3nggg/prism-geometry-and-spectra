@@ -126,6 +126,9 @@ function changeGrouping(chosen){
 }
 function render(){
   let [route,key]=location.hash.slice(1).split('/')
+  const former={"research":{"R17":"yang-ladder","R18":"phase-envelope"},"lean":{"G14":"Gpt.FlatDomainRowsDual","M077":"Gpt.FlatDomainOddReserve","M078":"Gpt.FlatDomainOddTangent","M079":"Gpt.FlatDomainOddClip","M080":"Gpt.FlatDomainOddGrowth","M081":"Gpt.FlatDomainOddPhysical","M082":"Gpt.FlatDomainOddRoot","M083":"Gpt.FlatDomainOddMatrix","M084":"Gpt.FlatDomainOddFixed","M085":"Gpt.FlatDomainOddContact","M086":"Gpt.FlatDomainOddGeometry","M087":"Gpt.FlatDomainRowsFlow","M088":"Gpt.FlatDomainRowsMatrix","M089":"Gpt.FlatDomainRowsMax","M090":"Gpt.FlatDomainRowsExtend","M091":"Gpt.FlatDomainRowsDual"}}
+  const old=route==='lean'?former.lean:former.research
+  if(Object.hasOwn(old,key))key=old[key]
   if(['about','index'].includes(route)&&mode)return
   disposeSpace()
   mode=route==='lean'&&defaultLean?'lean':'map'

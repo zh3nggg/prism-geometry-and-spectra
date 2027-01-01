@@ -2,6 +2,12 @@
 
 [Overview](../README.md) · [Claims and grades](../STATUS.md) · [Publication record](../HISTORY.md)
 
+## [Yang inequalities](yang-inequalities/guide.md)
+
+[Optimal growth under Yang’s inequalities](yang-inequalities/extremal.md)
+
+The upper root wins through dimension four. Optimizing one rank at a time changes the limiting coefficient in every dimension.
+
 ## [Area spectra and inverse problems](area-spectrum/guide.md)
 
 Which orbit data can be heard in a spectrum?
@@ -11,6 +17,10 @@ This guide sets out research questions.
 ## [Spectral comparison on flat domains](flat-domains/guide.md)
 
 When do flat surfaces and the plane have the same low spectral data for optimisation?
+
+[A different unitary phase at every rank](flat-domains/phases.md)
+
+Four planar estimates imply a discrete Weyl comparison on a cylinder even if the minimizing phase changes with each index.
 
 [When Dirichlet spectra on a flat cylinder become planar](flat-domains/cylinders.md)
 

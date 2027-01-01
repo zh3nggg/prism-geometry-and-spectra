@@ -207,6 +207,122 @@
       "owner": "gpt",
       "file": "Gpt.FlatDomainTightBest",
       "lean": "lean/Gpt/FlatDomainTightBest.lean:237"
+    },
+    {
+      "id": "yang-ladder",
+      "label": "A critical dimension",
+      "note": "The largest allowed root at each step gives the best limiting coefficient precisely up to dimension four. Above four, one strict step at any sufficiently late odd index beats the equality sequence. The maximizing sequence is always unique.",
+      "ref": "projects/yang-inequalities/extremal.md:34-55",
+      "owner": "gpt",
+      "grade": "L",
+      "file": "Gpt.YangDimensionWeyl",
+      "lean": "lean/Gpt/YangDimensionWeyl.lean:66",
+      "extras": [
+        "Gpt.YangDimensionTransition",
+        "Gpt.YangDimensionSteep",
+        "Gpt.YangDimensionRepeated"
+      ]
+    },
+    {
+      "id": "yang-ranks",
+      "label": "Reoptimizing at each rank",
+      "note": "Maximizing each entry separately raises the limiting coefficient by an explicit factor greater than one. The rows approach the unique one-sequence maximizer on every fixed prefix. The same factor occurs in a spectral mean bound of Harrell and Hermi.",
+      "ref": "projects/yang-inequalities/extremal.md:57-66",
+      "owner": "gpt",
+      "grade": "L",
+      "file": "Gpt.YangDimensionRealization",
+      "lean": "lean/Gpt/YangDimensionRealization.lean:101",
+      "extras": [
+        "Gpt.YangDimensionStability",
+        "Gpt.YangDimensionPeak"
+      ],
+      "paper": "https://arxiv.org/pdf/0705.3673#page=14"
+    },
+    {
+      "id": "yang-digits",
+      "label": "Certified finite approximation",
+      "note": "For d ≥ 4, the optimal sum of N terms gives relative interval width at most 2/N². At d = 5, integer witnesses for 400 terms give 1.48716097 < K < 1.48716668 for the best limiting coefficient.",
+      "ref": "projects/yang-inequalities/extremal.md:459-473",
+      "owner": "gpt",
+      "grade": "L",
+      "file": "Gpt.YangDimensionDigits",
+      "lean": "lean/Gpt/YangDimensionDigits.lean:21",
+      "extras": [
+        "Gpt.YangDimensionRate",
+        "Gpt.YangDimensionSymmetric"
+      ]
+    },
+    {
+      "id": "yang-moments",
+      "label": "Reconstructing moment matrices",
+      "note": "For ordered positive divergent levels, the scalar inequalities are necessary and sufficient for exact row moments of a nonnegative symmetric matrix. One such matrix realizes every permissible edge. Additional constraints would be needed for a geometric realization.",
+      "ref": "projects/yang-inequalities/moments.md:9-52",
+      "owner": "gpt",
+      "grade": "L",
+      "file": "Gpt.FlatDomainRowsMatrix",
+      "lean": "lean/Gpt/FlatDomainRowsMatrix.lean:189",
+      "extras": [
+        "Gpt.FlatDomainRowsMax",
+        "Gpt.FlatDomainRowsExtend",
+        "Gpt.FlatDomainRowsDual"
+      ]
+    },
+    {
+      "id": "yang-plane",
+      "label": "The planar gap",
+      "note": "The optimal fixed sequence has slope 2. Maximizing each rank separately gives 9/4 in the limit. Actual plane domains face an additional restriction that separates their spectra from the numerical envelope already at the third level.",
+      "ref": "projects/yang-inequalities/plane.md:11-51",
+      "owner": "gpt",
+      "grade": "L",
+      "file": "Gpt.FlatDomainOddGeometry",
+      "lean": "lean/Gpt/FlatDomainOddGeometry.lean:137",
+      "extras": [
+        "Gpt.FlatDomainOddMatrix",
+        "Gpt.FlatDomainOddFixed"
+      ]
+    },
+    {
+      "id": "phase-ranks",
+      "label": "Twists chosen independently",
+      "note": "For any circumference, minimize each scalar level over phases separately. Repeating each minimum d times gives the least achievable profile for independent ambient unitaries of rank d.",
+      "ref": "projects/flat-domains/phases.md:50-54",
+      "owner": "gpt",
+      "grade": "L",
+      "file": "Gpt.FlatDomainPhaseMatrix",
+      "lean": "lean/Gpt/FlatDomainPhaseMatrix.lean:75",
+      "extras": [
+        "Gpt.FlatDomainPhaseOrders"
+      ]
+    },
+    {
+      "id": "phase-envelope",
+      "label": "Summing phase minima",
+      "note": "Assume four planar estimates and P² ≥ 10πV. The phase minima scaled by V/π satisfy the discrete Weyl comparison for every Riesz order ≥ 0.97. Their sum through k is at least 2k(k+1), plus 0.15k√k from k = 6 onwards.",
+      "ref": "projects/flat-domains/phases.md:15-56",
+      "owner": "gpt",
+      "grade": "L",
+      "file": "Gpt.FlatDomainWideMain",
+      "lean": "lean/Gpt/FlatDomainWideMain.lean:51",
+      "extras": [
+        "Gpt.FlatDomainWideAverage",
+        "Gpt.FlatDomainPhasePlanar",
+        "Gpt.FlatDomainWideBase"
+      ],
+      "paper": "https://hexagonmath.org/pdf/2612.09833v1#page=12"
+    },
+    {
+      "id": "phase-windows",
+      "label": "Runs of individual ranks",
+      "note": "With the same four planar estimates and P² ≥ 10πV, runs of ⌈√N/512⌉+1 consecutive ranks in [N,16N] cover at least N/1000 integers for N ≥ 2²⁰. Their energy windows apply to all orders, including closed counts.",
+      "ref": "projects/flat-domains/phases.md:43-52",
+      "owner": "gpt",
+      "grade": "L",
+      "file": "Gpt.FlatDomainWideMain",
+      "lean": "lean/Gpt/FlatDomainWideMain.lean:76",
+      "extras": [
+        "Gpt.FlatDomainWideMarks",
+        "Gpt.FlatDomainPhaseRecord"
+      ]
     }
   ],
   "edges": [
@@ -398,6 +514,83 @@
       "idea",
       "Minimising a positive homogeneous objective suggests measuring a relative deficit.",
       "projects/flat-domains/cylinders.md:495-519"
+    ],
+    [
+      "price",
+      "yang-ladder",
+      "idea",
+      "The upper estimate on one level leads to the question of what happens when the same inequalities are imposed at every rank.",
+      "projects/yang-inequalities/extremal.md:77-83"
+    ],
+    [
+      "ratio",
+      "yang-plane",
+      "method",
+      "A comparison of two Riesz means converts information on the first few levels into a restriction on geometric spectra.",
+      "projects/yang-inequalities/plane.md:283-310"
+    ],
+    [
+      "yang-plane",
+      "yang-ranks",
+      "idea",
+      "The two slopes in dimension two suggest comparing the two orders of optimization for arbitrary dimension.",
+      "projects/yang-inequalities/extremal.md:57-66"
+    ],
+    [
+      "yang-plane",
+      "yang-moments",
+      "method",
+      "The planar arrays lead to a converse construction for any real dimension.",
+      "projects/yang-inequalities/moments.md:219-223"
+    ],
+    [
+      "yang-moments",
+      "yang-ranks",
+      "proof",
+      "Matrix reconstruction transfers the results for scalar inequalities to exact row moments.",
+      "projects/yang-inequalities/moments.md:38-52"
+    ],
+    [
+      "yang-ladder",
+      "yang-ranks",
+      "proof",
+      "Uniqueness for one sequence identifies the limit of asymptotically maximizing rows on each fixed prefix.",
+      "projects/yang-inequalities/extremal.md:341-363"
+    ],
+    [
+      "yang-ladder",
+      "yang-digits",
+      "method",
+      "Extending an optimal finite prefix and bounding the energy of an infinite maximizer give the two sides of the interval.",
+      "projects/yang-inequalities/extremal.md:391-420"
+    ],
+    [
+      "window",
+      "phase-envelope",
+      "method",
+      "An opening argument on long covers lets planar estimates control phase averages.",
+      "projects/flat-domains/phases.md:135-165"
+    ],
+    [
+      "cylinders",
+      "phase-ranks",
+      "method",
+      "Diagonalize the ambient unitary and repeat a minimizing scalar phase at the requested index.",
+      "projects/flat-domains/phases.md:50-54"
+    ],
+    [
+      "phase-ranks",
+      "phase-envelope",
+      "proof",
+      "The least realizable profile determines the largest Riesz response, even when the unitary varies with the index.",
+      "projects/flat-domains/phases.md:50-54"
+    ],
+    [
+      "phase-envelope",
+      "phase-windows",
+      "proof",
+      "A surplus in the cumulative estimate supplies individual records and common energy intervals.",
+      "projects/flat-domains/phases.md:356-385"
     ]
   ]
 }
